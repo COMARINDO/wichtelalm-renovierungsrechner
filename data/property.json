@@ -24,8 +24,8 @@
   "location": {
     "latitude": null,
     "longitude": null,
-    "altitude_m": null,
-    "exposure": "Bergblick, Fernblick, Grünblick; absolute Ruhelage",
+    "altitude_m": 461,
+    "exposure": "Bergblick, Fernblick, Grünblick; absolute Ruhelage; Hauptansicht Südost/Südwest (Terrassenseite)",
     "access": "Güterweg mit Benützungsbeitrag; Realrecht des Gehens und Fahrens auf Gst 482/5 für Gst 477/11",
     "poi": {
       "arzt_m": 3500,
@@ -39,6 +39,8 @@
     }
   },
   "buildYear": 1990,
+  "buildYearFromEnergyCertificate": 1992,
+  "buildYearNote": "Exposé: 1990; Energieausweis: 1992. Vermutlich 1990 Baubeginn / Errichtung, 1992 Fertigstellung/Abrechnung.",
   "lastRenovationYear": null,
   "heritageProtected": false,
   "ownershipForm": "Wohnungseigentum",
@@ -47,19 +49,29 @@
     "zoning": ""
   },
   "building": {
-    "construction": "Ostteil Blockbauweise (Holz), Westteil Ziegelbauweise, Stahlbeton (Keller)",
-    "roof": { "shape": "Walmdach", "material": "Bramac Ziegelsteine" },
-    "windows": "Holzfenster mit 2-fach Isolierglas",
+    "construction": "Ostteil Blockbauweise (16 cm Nutzholz), Westteil Ziegelbauweise (30 cm Betonhohlstein + Putz), Stahlbeton-Decken und -Keller",
+    "roof": { "shape": "Walmdach", "material": "Bramac Ziegelsteine", "ridgeHeight_m": 9.80 },
+    "windows": "20 Holz-Fenster/Türen mit 2-fach Isolierglas, Uw 1,59 W/m²K (siehe energetik.json)",
     "floors": 3,
     "hasBasement": true,
-    "atticType": "Rohdachboden (nicht ausgebaut, Anschlüsse vorhanden)",
+    "basementPartial": true,
+    "basementCoverage_m2": 75,
+    "atticType": "Rohdachboden (nicht ausgebaut, Anschlüsse vorhanden, Apartment-Planung existiert)",
     "livingArea_m2": 400,
     "salesArea_m2": 200,
     "usableArea_m2": 400,
     "rawAtticArea_m2": 400,
     "terraceArea_m2": 100,
-    "grossFloorArea_m2": null,
-    "grossVolume_m3": null,
+    "grossFloorArea_m2": 376.27,
+    "grossVolume_m3": 1234.43,
+    "envelopeArea_m2": 1046.12,
+    "compactness_AV_1perM": 0.85,
+    "clearHeightEG_east_m": 2.80,
+    "clearHeightEG_west_m": 2.60,
+    "totalHeight_m": 10.20,
+    "totalSectionLength_m": 28.45,
+    "outerDimensionsEG_east": { "length_m": 13.28, "width_m": 12.13 },
+    "outerDimensionsEG_west": { "length_m": 11.80, "width_m": 14.40 },
     "completionStage": "Ausbauhaus (Dachgeschoß nicht ausgebaut)"
   },
   "units": {
@@ -89,7 +101,7 @@
     "benefits": [
       { "type": "Realrecht des Gehens und Fahrens", "onParcel": "482/5 (fremd)", "forParcel": "477/11 (Kaufobjekt)" }
     ],
-    "superaedificat": { "onParcel": ".94", "basis": "1123/1957" },
+    "superaedificat": { "onParcel": ".94", "basis": "1123/1957", "description": "Bergstation des ehemaligen Sessellifts Eibl (laut Lageplan). Separate Parzelle 20 m². Eigentum des Lift-Errichters. Nach Abbau der Liftanlage offen: steht die Bergstation noch? Rückbaupflicht?" },
     "wegAggreement": "Vereinbarung über die Aufteilung der Aufwendungen gem. § 19 WEG (Eintragung 31, TZ 684/1996)"
   },
   "utilities": {
@@ -127,12 +139,22 @@
     "noteNebenkosten": "8.640 € inkl. 20% USt = 7.200 € netto (3% von 240.000 €)"
   },
   "energy": {
-    "hwb_kWh_m2a": 188,
+    "hwb_kWh_m2a": 188.2,
     "hwbClass": "E",
     "fGEE": 1.53,
-    "fGEEClass": "G",
+    "fGEE_class_certificate": "C",
+    "fGEE_class_expose": "G",
+    "fGEE_note": "Exposé gibt Klasse G an, Energieausweis tatsächlich Klasse C. Der Ausweis ist maßgeblich.",
+    "PEB_kWh_m2a": 480,
+    "CO2_kg_m2a": 104.6,
     "heatingType": "Öl-Zentralheizung",
-    "energyCertificateValidUntil": "2027-09-17"
+    "heatingDegreeDays_Kd": 3766,
+    "normOutdoorTemperature_C": -15.8,
+    "totalHeatLoad_kW": 41.2,
+    "energyCertificateIssued": "2017-09-18",
+    "energyCertificateValidUntil": "2027-09-17",
+    "energyCertificateIssuer": "RoB Energie Beratung & Technik e.U. (Ronald Blamauer)",
+    "detailsRef": "data/energetik.json"
   },
   "history": {
     "originalUse": "Schutzhütte / Labe-Station für Skifahrer und Wanderer während des Winter-Tourismus am Eibl",

@@ -1,21 +1,96 @@
 {
-  "$schema": "Liste aller Räume laut Exposé. Flächen sind Schätzungen/Platzhalter — werden nach Studium der Grundrisse präzisiert.",
+  "$schema": "Raumliste mit allen Maßen aus den Grundrissen (Bauplan, handgezeichnet, in docs/grundrisse/extracted). Maße in Metern, Flächen in m². Raumhöhen: EG-Ost 3,01 m; EG-West 2,92 m; DG ca. 2,50-4,40 m (Dachschrägen).",
+  "buildingGeometry": {
+    "egEastBlock": {
+      "name": "EG Holzriegel (Ost-Teil, Blockbau)",
+      "length_a_m": 13.28,
+      "width_b_m": 12.13,
+      "clearHeight_m": 2.80,
+      "ceilingThickness_m": 0.21,
+      "geschossHoehe_m": 3.01,
+      "grossFloorArea_m2": 161.09,
+      "grossVolume_m3": 484.87
+    },
+    "egWestBlock": {
+      "name": "EG Massiv (West-Teil, Ziegel)",
+      "length_a_m": 11.80,
+      "width_b_m": 14.40,
+      "clearHeight_m": 2.60,
+      "ceilingThickness_m": 0.32,
+      "geschossHoehe_m": 2.92,
+      "grossFloorArea_m2": 169.92,
+      "grossVolume_m3": 495.32
+    },
+    "egWashroomAnnex": {
+      "name": "EG Waschräume-Anbau",
+      "length_a_m": 10.25,
+      "width_b_m": 4.75,
+      "clearHeight_m": 2.60,
+      "grossFloorArea_m2": 48.69,
+      "grossVolume_m3": 141.92
+    },
+    "egCornerReceded": {
+      "name": "EG Rechteck einspringend am Eck",
+      "length_a_m": 3.80,
+      "width_b_m": 0.90,
+      "grossFloorArea_m2": -3.42,
+      "grossVolume_m3": -9.97
+    },
+    "totals": {
+      "grossFloorArea_m2": 376.27,
+      "grossVolume_m3": 1234.43,
+      "envelopeArea_m2": 1046.12,
+      "sectionTotalLength_m": 28.45,
+      "sectionTotalHeight_m": 10.20,
+      "ridgeHeight_m": 9.80,
+      "basementDepth_m": 2.80,
+      "garageBasementDepth_m": 3.50
+    }
+  },
   "rooms": [
-    { "id": "eg-gastraum",           "floor": "EG",  "name": "Gastraum",              "area_m2": null, "condition": null, "notes": "Teil der Verkaufsfläche ~200 m²" },
-    { "id": "eg-extrazimmer",        "floor": "EG",  "name": "Extrazimmer",           "area_m2": null, "condition": null, "notes": "" },
-    { "id": "eg-selbstbedienung",    "floor": "EG",  "name": "Selbstbedienungsraum",  "area_m2": null, "condition": null, "notes": "" },
-    { "id": "eg-kueche",             "floor": "EG",  "name": "Küche",                 "area_m2": null, "condition": null, "notes": "" },
-    { "id": "eg-flur",               "floor": "EG",  "name": "Flur",                  "area_m2": null, "condition": null, "notes": "Anschluss an WC-Anlagen" },
-    { "id": "eg-wc-damen",           "floor": "EG",  "name": "WC Damen",              "area_m2": null, "condition": null, "notes": "verfliest" },
-    { "id": "eg-wc-herren",          "floor": "EG",  "name": "WC Herren",             "area_m2": null, "condition": null, "notes": "verfliest, inkl. Pissoir" },
-    { "id": "eg-lager-1",            "floor": "EG",  "name": "Lagerraum 1",           "area_m2": null, "condition": null, "notes": "einer von 'diversen Lagerräumen'" },
-    { "id": "eg-terrasse",           "floor": "EG",  "name": "Terrasse",              "area_m2": 100,  "condition": null, "notes": "ca. 100 m² Terrassenfläche" },
-    { "id": "dg-rohdachboden",       "floor": "DG",  "name": "Rohdachboden",          "area_m2": 400,  "condition": null, "notes": "geplant: Zimmer, Lager, Apartments; Anschlüsse Strom/Wasser/Abwasser vorhanden" },
-    { "id": "kg-heizraum",           "floor": "KG",  "name": "Heizraum",              "area_m2": null, "condition": null, "notes": "Ölzentralheizung mit 6000 L Tank" },
-    { "id": "kg-wassertechnik",      "floor": "KG",  "name": "Wassertechnik",         "area_m2": null, "condition": null, "notes": "Regenwassertanks ~40.000 L, UV-Anlagen" },
-    { "id": "kg-elektronikraum",     "floor": "KG",  "name": "Elektronikraum",        "area_m2": null, "condition": null, "notes": "großer Raum, ehemals Versorgung Liftanlage" },
-    { "id": "kg-lager-1",            "floor": "KG",  "name": "Lagerraum Keller",      "area_m2": null, "condition": null, "notes": "'diverse Lagerräume'" },
-    { "id": "kg-klaeranlagen",       "floor": "KG",  "name": "Kläranlagen-Bereich",   "area_m2": null, "condition": null, "notes": "2 Purator Kläranlagen für Abwasser" },
-    { "id": "kg-garagen",            "floor": "KG",  "name": "Garagen (NICHT im Kauf)", "area_m2": null, "condition": null, "notes": "Top 2, Eigentum EIBL Lifte GmbH — gehört NICHT zum Kaufobjekt. Ehemals Einstellplatz Pistenraupen." }
-  ]
+    { "id": "eg-gastraum",           "floor": "EG",  "name": "Gastraum",              "area_m2": 105.85, "floorMaterial": "Holz (Block)",     "condition": null, "notes": "Hauptraum Ost-Teil in Blockbauweise. Höhe 3,01 m." },
+    { "id": "eg-extrazimmer",        "floor": "EG",  "name": "Extrazimmer",           "area_m2":  32.45, "floorMaterial": "Holz (Block)",     "condition": null, "notes": "Ost-Teil Blockbau." },
+    { "id": "eg-selbstbedienung",    "floor": "EG",  "name": "Selbstbedienungsraum",  "area_m2":  18.10, "floorMaterial": "Platten",          "condition": null, "notes": "West-Teil massiv. Verbindet Gastraum und Küche." },
+    { "id": "eg-kueche",             "floor": "EG",  "name": "Küche",                 "area_m2":  39.28, "floorMaterial": "Platten",          "condition": null, "notes": "Gewerbeküche. Alle Anschlüsse vorhanden." },
+    { "id": "eg-flur",               "floor": "EG",  "name": "Flur",                  "area_m2":  14.66, "floorMaterial": "Platten",          "condition": null, "notes": "Zu WCs." },
+    { "id": "eg-wc-damen",           "floor": "EG",  "name": "WC Damen",              "area_m2":  null,   "floorMaterial": "Fliesen",         "condition": null, "notes": "geschätzt ~10 m²" },
+    { "id": "eg-wc-herren",          "floor": "EG",  "name": "WC Herren",             "area_m2":  14.70, "floorMaterial": "Fliesen",         "condition": null, "notes": "inkl. Pissoir" },
+    { "id": "eg-wc-vorraum",         "floor": "EG",  "name": "Vorraum WCs",           "area_m2":   6.00, "floorMaterial": "Fliesen",         "condition": null, "notes": "Waschräume-Anbau NW" },
+    { "id": "eg-lager-1",            "floor": "EG",  "name": "Lager (bei Küche)",     "area_m2":   3.20, "floorMaterial": "Beton",            "condition": null, "notes": "1,00 × 3,20 m, direkt an Heizraum" },
+    { "id": "eg-lager-2",            "floor": "EG",  "name": "Lager (oben Küche)",    "area_m2":   4.10, "floorMaterial": "Beton",            "condition": null, "notes": "1,00 × 4,10 m" },
+    { "id": "eg-heizraum",           "floor": "EG",  "name": "Heizraum",              "area_m2":  15.50, "floorMaterial": "Beton",            "condition": null, "notes": "nicht im Keller sondern im EG — ungewöhnlich" },
+    { "id": "eg-terrasse",           "floor": "EG",  "name": "Terrasse",              "area_m2":  100.00,"floorMaterial": "Holz",             "condition": null, "notes": "ca. 100 m² gemäß Exposé, nicht beheizt" },
+
+    { "id": "kg-garage",             "floor": "KG",  "name": "Garage (Top 2 EIBL)",   "area_m2": 129.80, "floorMaterial": "Beton",            "condition": null, "notes": "NICHT TEIL DES KAUFS! Eigentum EIBL Lifte Türnitz GmbH. 5,40+8,40 m breit × ~9 m tief." },
+    { "id": "kg-montagegrube",       "floor": "KG",  "name": "Montagegrube",          "area_m2":   null,  "floorMaterial": "Beton",           "condition": null, "notes": "In der Garage, Länge 12 m" },
+    { "id": "kg-wasserspeicher-1",   "floor": "KG",  "name": "Wasserspeicher 1",      "area_m2":   null,  "floorMaterial": "Beton",           "condition": null, "notes": "Regenwassertank Teil 1 (insges. 40.000 L)" },
+    { "id": "kg-wasserspeicher-2",   "floor": "KG",  "name": "Wasserspeicher 2",      "area_m2":   null,  "floorMaterial": "Beton",           "condition": null, "notes": "Regenwassertank Teil 2" },
+    { "id": "kg-wasserspeicher-3",   "floor": "KG",  "name": "Wasserspeicher 3",      "area_m2":   null,  "floorMaterial": "Beton",           "condition": null, "notes": "Regenwassertank Teil 3" },
+    { "id": "kg-wasserspeicher-4",   "floor": "KG",  "name": "Wasserspeicher 4",      "area_m2":   null,  "floorMaterial": "Beton",           "condition": null, "notes": "Regenwassertank Teil 4 mit UV-Anlage" },
+    { "id": "kg-keller-lehme",       "floor": "KG",  "name": "Keller (Lager)",        "area_m2":  25.00, "floorMaterial": "Beton",            "condition": null, "notes": "KELLER LEHME 25 m² lt. Plan" },
+    { "id": "kg-evn-trafo",          "floor": "KG",  "name": "EVN-Trafo / Elektronikraum", "area_m2":   7.00, "floorMaterial": "Beton",       "condition": null, "notes": "Ehem. Versorgung Liftanlage; jetzt überdimensioniert" },
+    { "id": "kg-senkgrube-1",        "floor": "KG",  "name": "Senkgrube 1 (außen)",   "area_m2":   null,  "floorMaterial": "Beton",           "condition": null, "notes": "außerhalb Gebäude; alte Senkgrube (vor Purator-Kläranlagen?)" },
+    { "id": "kg-senkgrube-2",        "floor": "KG",  "name": "Senkgrube 2 (außen)",   "area_m2":   null,  "floorMaterial": "Beton",           "condition": null, "notes": "außerhalb Gebäude" },
+
+    { "id": "dg-zimmer-w1",          "floor": "DG",  "name": "Zimmer W1 (Teppich)",   "area_m2":  31.20, "floorMaterial": "Teppich",          "condition": null, "notes": "DG West-Teil (geplanter Apartment-Ausbau). Blockbau, Rohzustand." },
+    { "id": "dg-zimmer-w2",          "floor": "DG",  "name": "Zimmer W2 (Teppich)",   "area_m2":  16.00, "floorMaterial": "Teppich",          "condition": null, "notes": "" },
+    { "id": "dg-zimmer-w3",          "floor": "DG",  "name": "Zimmer W3 (Teppich)",   "area_m2":  24.80, "floorMaterial": "Teppich",          "condition": null, "notes": "" },
+    { "id": "dg-zimmer-w4",          "floor": "DG",  "name": "Zimmer W4 (Teppich)",   "area_m2":  19.50, "floorMaterial": "Teppich",          "condition": null, "notes": "" },
+    { "id": "dg-kammer",             "floor": "DG",  "name": "Kammer",                "area_m2":   8.80, "floorMaterial": "",                 "condition": null, "notes": "" },
+    { "id": "dg-flur-dl",            "floor": "DG",  "name": "Flur DL",               "area_m2":   6.70, "floorMaterial": "",                 "condition": null, "notes": "West-Teil Flur" },
+    { "id": "dg-flur-mitte",         "floor": "DG",  "name": "Flur Pflaster",         "area_m2":  40.30, "floorMaterial": "Pflaster",         "condition": null, "notes": "Zentraler Erschließungsbereich" },
+    { "id": "dg-flur-center",        "floor": "DG",  "name": "Flur West 63,5 m²",     "area_m2":  63.50, "floorMaterial": "",                 "condition": null, "notes": "großer zusammenhängender Bereich (kann für Apartments aufgeteilt werden)" },
+    { "id": "dg-zimmer-ost-large",   "floor": "DG",  "name": "Zimmer Ost (groß)",     "area_m2":  52.00, "floorMaterial": "Teppich",          "condition": null, "notes": "DG Ost-Teil (Ziegelbau), 5,25 × 4,40 mit Dachschrägen" },
+    { "id": "dg-zimmer-ost-mid",     "floor": "DG",  "name": "Zimmer Ost (mittel)",   "area_m2":  16.50, "floorMaterial": "Teppich",          "condition": null, "notes": "" },
+    { "id": "dg-dusch-wc-w",         "floor": "DG",  "name": "Dusche/WC West",        "area_m2":   4.00, "floorMaterial": "Fliesen",          "condition": null, "notes": "" },
+    { "id": "dg-dusch-wc-o",         "floor": "DG",  "name": "Dusche/WC Ost",         "area_m2":   null, "floorMaterial": "Fliesen",          "condition": null, "notes": "" },
+    { "id": "dg-kochn-1",            "floor": "DG",  "name": "Kochnische 1",          "area_m2":   5.85, "floorMaterial": "",                 "condition": null, "notes": "" },
+    { "id": "dg-kochn-2",            "floor": "DG",  "name": "Kochnische 2",          "area_m2":   null, "floorMaterial": "",                 "condition": null, "notes": "" }
+  ],
+  "summary": {
+    "egSumRooms_m2": 367.74,
+    "dgPlannedRooms_m2_rough": 289,
+    "terrace_m2": 100,
+    "note": "Dachgeschoss-Flächen entsprechen dem historischen Ausbauplan (vorgesehene Apartments), ist aber aktuell Rohdachboden laut Exposé. Summe Netto-Zimmerflächen DG ist kleiner als BGF wegen Dachschrägen und Flur-Anteilen."
+  }
 }

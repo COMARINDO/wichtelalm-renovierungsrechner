@@ -1,0 +1,283 @@
+{
+  "$schema": "Energetische Kennzahlen und Bauteil-U-Werte aus dem Energieausweis 18.09.2017 von RoB Energie Beratung & Technik e.U. (Ronald Blamauer). Alle Werte beziehen sich auf den Ist-Zustand.",
+  "certificate": {
+    "type": "Energieausweis für Nicht-Wohngebäude",
+    "standard": "OIB-Richtlinie 6, Ausgabe März 2015",
+    "usageProfile": "Gaststätte",
+    "issuer": {
+      "company": "RoB Energie Beratung & Technik e.U.",
+      "person": "Ronald Blamauer",
+      "street": "Kellerstraße 8",
+      "zip": "3110",
+      "city": "Flinsbach / Neidling",
+      "phone": "0043 680 300 8496",
+      "email": "office@rob-energie.at"
+    },
+    "issuedOn": "2017-09-18",
+    "validUntil": "2027-09-17",
+    "projectNumber": "2004"
+  },
+  "buildingData": {
+    "buildYearFromCertificate": 1992,
+    "altitude_m": 461,
+    "grossFloorArea_m2": 376.27,
+    "referenceArea_m2": 301,
+    "grossVolume_m3": 1234.43,
+    "envelopeArea_m2": 1046.12,
+    "compactness_AV_1perM": 0.85,
+    "characteristicLength_m": 1.18,
+    "normOutdoorTemp_C": -15.8,
+    "setIndoorTemp_C": 20,
+    "heatingDays": 365,
+    "heatingDegreeDays_Kd": 3766,
+    "climateRegion": "N",
+    "constructionType": "schwer",
+    "ventilationType": "Fensterlüftung",
+    "airChangeRate_1perH": 2.0,
+    "meanUValue_WperM2K": 0.59,
+    "LEK_T": 55.7
+  },
+  "demands": {
+    "referenceClimate": {
+      "HWB_Ref_RK_kWhPerM2a": 147.9,
+      "fGEE": 1.53
+    },
+    "siteClimate": {
+      "HWB_kWhPerYear": 70808,
+      "HWB_kWhPerM2a": 188.2,
+      "WWWB_kWhPerYear": 2403,
+      "WWWB_kWhPerM2a": 6.4,
+      "heatEnergyDemand_HEB_kWhPerYear": 101246,
+      "heatEnergyDemand_HEB_kWhPerM2a": 269.1,
+      "heatSystemEfficiency_eAWZ_H": 1.38,
+      "lightingEnergyDemand_kWhPerYear": 10197,
+      "lightingEnergyDemand_kWhPerM2a": 27.1,
+      "operationalElectricity_BSB_kWhPerYear": 18541,
+      "operationalElectricity_BSB_kWhPerM2a": 49.3,
+      "finalEnergyDemand_EEB_kWhPerYear": 129984,
+      "finalEnergyDemand_EEB_kWhPerM2a": 345.5,
+      "primaryEnergyDemand_PEB_kWhPerYear": 180629,
+      "primaryEnergyDemand_PEB_kWhPerM2a": 480,
+      "primaryEnergyNonRenewable_kWhPerYear": 162627,
+      "primaryEnergyNonRenewable_kWhPerM2a": 432.2,
+      "primaryEnergyRenewable_kWhPerYear": 18003,
+      "primaryEnergyRenewable_kWhPerM2a": 47.8,
+      "CO2_kgPerYear": 39357,
+      "CO2_kgPerM2a": 104.6,
+      "fGEE_SK": 1.53,
+      "coolingDemand_kBRK_kWhPerM3a": 0
+    },
+    "classes": {
+      "HWB_Ref_SK": "E",
+      "PEB_SK": "G",
+      "CO2_SK": "G",
+      "fGEE": "C"
+    }
+  },
+  "heatLoad": {
+    "transmissionLoad_LT_WperK": 617.65,
+    "thermalBridges_WperK": 56,
+    "ventilationLoad_LV_WperK": 532.20,
+    "totalHeatLoad_kW": 41.2,
+    "specificHeatLoad_WperM2BGF": 109.40
+  },
+  "buildingComponents": [
+    {
+      "id": "AD01",
+      "name": "Fertigteil-Decke zu unkonditioniertem geschlossenem Dachraum",
+      "location": "EG-Decke im Massiv-Teil (Ost-Teil)",
+      "area_m2": 215.19,
+      "uValue_WperM2K": 0.543,
+      "correctionFactor": 0.90,
+      "conductance_WperK": 105.13,
+      "layers": [
+        { "material": "Kalkzementmauermörtel", "thickness_m": 0.015, "lambda": 0.800 },
+        { "material": "Beton Spanndecke Fertigteil", "thickness_m": 0.200, "lambda": 0.650 },
+        { "material": "Dämmung", "thickness_m": 0.050, "lambda": 0.039 },
+        { "material": "Estrichbeton (1.202.06)", "thickness_m": 0.050, "lambda": 1.480 }
+      ],
+      "totalThickness_m": 0.315
+    },
+    {
+      "id": "AD02",
+      "name": "Holzriegel-Decke zu unkonditioniertem geschlossenem Dachraum",
+      "location": "EG-Decke im Holz-/Blockbau-Teil (West-Teil)",
+      "area_m2": 161.09,
+      "uValue_WperM2K": 0.246,
+      "correctionFactor": 0.90,
+      "conductance_WperK": 35.66,
+      "layers": [
+        { "material": "Holzriegel 12 cm + Steinwolle MW 30 kg/m³ dazwischen (90%)", "thickness_m": 0.180, "lambda": 0.042 },
+        { "material": "Holz (1.402.02)", "thickness_m": 0.030, "lambda": 0.140 }
+      ],
+      "totalThickness_m": 0.210,
+      "notes": "Riegelabstand 0,800 m, Breite 0,080 m"
+    },
+    {
+      "id": "AW01",
+      "name": "Massiv-Außenwand",
+      "location": "West-Teil, verputzt",
+      "area_m2": 80.09,
+      "uValue_WperM2K": 1.089,
+      "correctionFactor": 1.00,
+      "conductance_WperK": 87.22,
+      "layers": [
+        { "material": "Kalkzementputz", "thickness_m": 0.020, "lambda": 0.700 },
+        { "material": "Betonhohlsteinmauerwerk 1.106.02", "thickness_m": 0.300, "lambda": 0.440 },
+        { "material": "Kalkzementputz", "thickness_m": 0.025, "lambda": 0.700 },
+        { "material": "Reibputz", "thickness_m": 0.002, "lambda": 0.910 }
+      ],
+      "totalThickness_m": 0.347,
+      "notes": "KEINE Wärmedämmung. Priorität 1 für thermische Sanierung."
+    },
+    {
+      "id": "AW02",
+      "name": "Holz-Außenwand (Blockbau)",
+      "location": "Ost-Teil (Gastraum, Extrazimmer)",
+      "area_m2": 114.93,
+      "uValue_WperM2K": 0.616,
+      "correctionFactor": 1.00,
+      "conductance_WperK": 70.75,
+      "layers": [
+        { "material": "Nutzholz (425 kg/m³) gehobelt, techn. getrocknet", "thickness_m": 0.160, "lambda": 0.110 }
+      ],
+      "totalThickness_m": 0.160,
+      "notes": "Reiner Blockbau 16 cm ohne Dämmung. Bei Sanierung: Innendämmung mit dampfbremsfähigen Materialien (z.B. Holzfaserdämmplatte 8-10 cm) → U ~0,25. Außendämmung zerstört Blockbau-Charakter."
+    },
+    {
+      "id": "AW03",
+      "name": "Massiv-Außenwand, ohne Außenputz",
+      "location": "vermutlich Waschräume-Anbau (Nord-West)",
+      "area_m2": 46.16,
+      "uValue_WperM2K": 1.136,
+      "correctionFactor": 1.00,
+      "conductance_WperK": 52.43,
+      "layers": [
+        { "material": "Kalkzementputz (innen)", "thickness_m": 0.020, "lambda": 0.700 },
+        { "material": "Betonhohlsteinmauerwerk 1.106.02", "thickness_m": 0.300, "lambda": 0.440 }
+      ],
+      "totalThickness_m": 0.320,
+      "notes": "Schlechtester Wandaufbau. Fassadendämmung + Putz dringend. Priorität 1."
+    },
+    {
+      "id": "EB01",
+      "name": "Erdanliegender Fußboden (≤1,5 m unter Erdreich)",
+      "location": "EG-Fußboden auf Erdreich (Hauptteil)",
+      "area_m2": 301.27,
+      "uValue_WperM2K": 0.543,
+      "correctionFactor": 0.70,
+      "conductance_WperK": 114.41,
+      "layers": [
+        { "material": "Fliesen (2300 kg/m³)", "thickness_m": 0.025, "lambda": 1.300 },
+        { "material": "Estrichbeton", "thickness_m": 0.060, "lambda": 1.480 },
+        { "material": "Dämmung", "thickness_m": 0.060, "lambda": 0.039 },
+        { "material": "Stahlbeton 120 kg/m³ Armierung", "thickness_m": 0.180, "lambda": 2.400 }
+      ],
+      "totalThickness_m": 0.325,
+      "notes": "Nur 6 cm Dämmung. Sanierung aufwändig (Bodenaufbau), ABER: beim Ausbau sowieso notwendig für Fußbodenheizung. Alternativ: Bodenbelag von kaltem Stein auf warmen Belag tauschen reicht gefühlsmäßig."
+    },
+    {
+      "id": "KD01",
+      "name": "Decke zu unkonditioniertem ungedämmtem Keller",
+      "location": "EG-Fußboden über Keller (ca. 75 m²)",
+      "area_m2": 75.00,
+      "uValue_WperM2K": 0.497,
+      "correctionFactor": 0.70,
+      "conductance_WperK": 26.08,
+      "layers": [
+        { "material": "Fliesen", "thickness_m": 0.025, "lambda": 1.300 },
+        { "material": "Estrichbeton", "thickness_m": 0.060, "lambda": 1.480 },
+        { "material": "Dämmung", "thickness_m": 0.060, "lambda": 0.039 },
+        { "material": "Stahlbeton", "thickness_m": 0.180, "lambda": 2.400 }
+      ],
+      "totalThickness_m": 0.325,
+      "notes": "Kellerdeckendämmung von unten sehr günstig (30-60 €/m² bei 14 cm Aufdopplung). Quick-Win."
+    },
+    {
+      "id": "IW01",
+      "name": "Innenwand zu unkonditioniertem geschlossenem Dachraum",
+      "location": "Giebelwand / Wand Richtung Rohdachboden",
+      "area_m2": 20.21,
+      "uValue_WperM2K": 1.031,
+      "correctionFactor": 0.90,
+      "conductance_WperK": 18.75,
+      "layers": [
+        { "material": "Kalkzementputz", "thickness_m": 0.020, "lambda": 0.700 },
+        { "material": "Betonhohlsteinmauerwerk", "thickness_m": 0.300, "lambda": 0.440 }
+      ],
+      "totalThickness_m": 0.320
+    }
+  ],
+  "windowsAndDoors": {
+    "summary": {
+      "totalCount": 20,
+      "totalArea_m2": 32.18,
+      "windowShareInFacade_pct": 10.6,
+      "windowShareInInnerWalls_pct": 17.8,
+      "averageUw_WperM2K": 1.587,
+      "Ug_WperM2K": 1.15,
+      "Uf_WperM2K": 1.50,
+      "psi_WperMK": 0.060,
+      "gValue": 0.60,
+      "frameType": "Holz Nadelholz (50-70 mm), Rahmenbreite 12 cm",
+      "glazing": "2-fach Isolierverglasung"
+    },
+    "byOrientation": [
+      { "side": "NO", "count": 7, "area_m2": 10.92, "items": [
+        { "count": 3, "size": "1,40 × 1,50",  "wall": "AW01", "area_m2": 6.30, "Uw": 1.49 },
+        { "count": 1, "size": "1,00 × 2,10 Tür", "wall": "AW02", "area_m2": 2.10 },
+        { "count": 3, "size": "0,80 × 1,05",  "wall": "AW02", "area_m2": 2.52, "Uw": 1.51 }
+      ]},
+      { "side": "NW", "count": 2, "area_m2": 4.52, "items": [
+        { "count": 1, "size": "1,60 × 2,20 Tür", "wall": "AW01", "area_m2": 3.52 },
+        { "count": 1, "size": "1,00 × 1,00",      "wall": "AW03", "area_m2": 1.00, "Uw": 1.48 }
+      ]},
+      { "side": "SO", "count": 3, "area_m2": 4.50, "items": [
+        { "count": 1, "size": "1,00 × 2,10 Eingangstür", "wall": "AW02", "area_m2": 2.10 },
+        { "count": 2, "size": "1,00 × 1,20",   "wall": "AW02", "area_m2": 2.40, "Uw": 1.61 }
+      ]},
+      { "side": "SW", "count": 8, "area_m2": 12.24, "items": [
+        { "count": 2, "size": "3,00 × 1,20 (große Gastraum-Fenster)", "wall": "AW02", "area_m2": 7.20, "Uw": 1.45 },
+        { "count": 4, "size": "0,60 × 0,60 (kleine Fenster, z.B. WC)", "wall": "AW03", "area_m2": 1.44, "Uw": 1.61 },
+        { "count": 2, "size": "0,90 × 2,00 Türe (Innen)", "wall": "IW01", "area_m2": 3.60 }
+      ]}
+    ]
+  },
+  "heatingSystem": {
+    "type": "Öl-Zentralheizung",
+    "fuel": "Heizöl extra leicht",
+    "tankCapacity_l": 6000,
+    "tankLocation": "Keller",
+    "eAWZ_H": 1.38,
+    "annualOilForHeating_kWh": 91365,
+    "annualOilForHeating_L": 9323,
+    "annualOilForHotWater_kWh": 8106,
+    "annualOilForHotWater_L": 827,
+    "annualCO2_kg": 30936,
+    "notes": "Verlust durch Anlage 38%. Bei Umstieg auf Wärmepumpe (JAZ 3,5) oder Pellets (η 0,88) drastische Primärenergie- und CO2-Reduktion möglich."
+  },
+  "energyCostEstimate": {
+    "$note": "Achtung: Volllast-Berechnung laut Ausweis für Gaststätte ganzjährig 20°C. Reale Kosten bei Wohnnutzung deutlich geringer.",
+    "oilPricePerL_eur": 1.10,
+    "electricityPricePerKwh_eur": 0.25,
+    "annualOil_L": 10150,
+    "annualOilCost_eur": 11165,
+    "annualElectricity_kWh": 30513,
+    "annualElectricityCost_eur": 7628,
+    "annualTotalCost_eur": 18793
+  },
+  "renovationPotential": {
+    "$note": "Prioritäten basierend auf Leitwert-Beitrag (W/K), nicht auf Kosten-Nutzen.",
+    "priorities": [
+      { "rank": 1, "component": "EB01 Fußboden auf Erdreich", "currentConductance_WperK": 114.41, "note": "Großer Beitrag, aber Sanierung aufwändig. Kombinieren mit Ausbau." },
+      { "rank": 2, "component": "AD01 Decke zu Dachraum (massiv)", "currentConductance_WperK": 105.13, "note": "Bei DG-Ausbau obsolet. Wenn DG nicht ausgebaut: Geschossdeckendämmung 20-30 cm einblasen → ~20 €/m²." },
+      { "rank": 3, "component": "AW01 Massiv-Außenwand", "currentConductance_WperK": 87.22, "note": "WDVS 16-20 cm → U ~0,20. Ca. 120-180 €/m²." },
+      { "rank": 4, "component": "AW02 Holz-Außenwand", "currentConductance_WperK": 70.75, "note": "Innendämmung Holzfaser 10-12 cm (dampfbremsend) → U ~0,25. Achtung Schlagregen-/Bauphysik!" },
+      { "rank": 5, "component": "AW03 Massiv ohne Außenputz", "currentConductance_WperK": 52.43, "note": "Zusammen mit AW01 sanieren." },
+      { "rank": 6, "component": "FE/TÜ Fenster und Türen", "currentConductance_WperK": 51.08, "note": "Tausch auf 3-fach Iso Uw 0,9 → Reduktion ~30 W/K. Zusätzlich Luftdichtheit verbessert." },
+      { "rank": 7, "component": "AD02 Holzriegel-Decke", "currentConductance_WperK": 35.66, "note": "Schon OK (U 0,25). Nicht prioritär." },
+      { "rank": 8, "component": "KD01 Kellerdecke", "currentConductance_WperK": 26.08, "note": "Schnelle, günstige Maßnahme: Unterseitendämmung 14 cm → U ~0,22." }
+    ],
+    "theoreticalSavings_note": "Bei umfassender Sanierung realistisch: Transmissions-Leitwert von 617 auf ~250-300 W/K, HWB von 188 auf ~80-100 kWh/m²a, Heizkosten-Reduktion 50-60%."
+  }
+}

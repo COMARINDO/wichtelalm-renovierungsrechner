@@ -1,19 +1,175 @@
 {
-  "$schema": "Bauteile. Zustandsskala 1=neu, 5=ruine. Noch keine Zustandsbewertung vor Ort, nur aus Exposé-Angaben abgeleitet (gepflegt, aber Baujahr 1990 und geschlossen seit Liftabbau).",
+  "$schema": "Bauteile mit Zustandsbewertung und Verweis auf die U-Werte in energetik.json. Zustandsskala 1=neu, 5=ruine.",
   "components": [
-    { "id": "dach",        "name": "Dach",                 "condition": 2, "material": "Bramac Ziegelsteine",          "shape": "Walmdach", "year": 1990, "area_m2": null, "notes": "laut Exposé Zustand 'gepflegt'; Dämmung / Zustand Unterkonstruktion zu prüfen (wichtig für DG-Ausbau)" },
-    { "id": "fassade",     "name": "Fassade",              "condition": 3, "material": "Ost: Blockbau Holz; West: Ziegel", "year": 1990, "area_m2": null, "notes": "Dämmung Bestand unbekannt; HWB 188 kWh/m²a deutet auf unzureichende Dämmung" },
-    { "id": "fenster",     "name": "Fenster",              "condition": 3, "type": "Holz, 2-fach Isolierglas",         "year": 1990, "count": null,   "notes": "Nach heutigen Standards energetisch schwach (U ~2,8 vs 0,9–1,1 moderner 3-fach-Fenster)" },
-    { "id": "aussentuer",  "name": "Außentüren",           "condition": 3, "material": "Holz",                         "year": 1990, "count": null,   "notes": "" },
-    { "id": "innentuer",   "name": "Innentüren",           "condition": null, "count": null,                           "notes": "" },
-    { "id": "boeden",      "name": "Böden",                "condition": 3, "material": "Sanitär: Fliesen; Rest: Steinplatten", "notes": "Steinplatten sind kalt → bei Wohnnutzung Fußbodenheizung oder Belagswechsel sinnvoll" },
-    { "id": "waende",      "name": "Wände innen",          "condition": null, "notes": "" },
-    { "id": "decken",      "name": "Decken",               "condition": null, "notes": "" },
-    { "id": "heizung",     "name": "Heizung",              "condition": 3, "type": "Öl-Zentralheizung",                "year": 1990, "notes": "6000 L Öltank. Nicht zukunftsfähig; Umstieg auf Wärmepumpe/Pellets/Hackschnitzel prüfen. Für Almlage mit Off-Grid-Tendenz oft Pellets oder Holzvergaser sinnvoll." },
-    { "id": "warmwasser",  "name": "Warmwasser",           "condition": null, "type": "vermutlich über Zentralheizung", "notes": "Solar-Thermie oder PV+Warmwasserboiler als Ergänzung möglich" },
-    { "id": "sanitaer",    "name": "Sanitär",              "condition": 3, "notes": "6 WCs vorhanden, Pissoir, getrennte Toiletten für Damen/Herren, Gäste-WC" },
-    { "id": "elektrik",    "name": "Elektrik",             "condition": 3, "notes": "Vollerschlossen, eigener Elektronikraum (war Versorgung der Liftanlage); Umfang und Schaltanlage vermutlich überdimensioniert für reine Wohnnutzung" },
-    { "id": "wasser",      "name": "Wasserversorgung",     "condition": 2, "source": "Regenwasser", "capacity_l": 40000, "notes": "Regenwassertanks mit UV-Anlagen (Trinkwasserqualität?). Ergiebigkeit und Wartung prüfen." },
-    { "id": "abwasser",    "name": "Abwasser",             "condition": 2, "type": "2x Purator Kläranlage",             "notes": "Kapazität und behördliche Bewilligungen prüfen, Wartungskosten beachten" }
+    {
+      "id": "dach",
+      "name": "Dach",
+      "condition": 3,
+      "material": "Bramac Ziegelsteine",
+      "shape": "Walmdach",
+      "year": 1992,
+      "ridgeHeight_m": 9.80,
+      "notes": "Nach ca. 33-35 Jahren vmtl. noch funktionsfähig. Bramac-Betonziegel halten 40-50 Jahre. Bei DG-Ausbau idealerweise gleichzeitig Dachsanierung mit Zwischensparrendämmung und Aufsparrendämmung."
+    },
+    {
+      "id": "fassade",
+      "name": "Fassade (gesamt)",
+      "condition": 3,
+      "material": "gemischt: Ost Blockbau Holz, West massiv Ziegel + Putz, Nord-West Anbau ohne Putz",
+      "year": 1992,
+      "totalArea_m2": 241.18,
+      "refComponents": ["AW01", "AW02", "AW03"],
+      "notes": "Komplexer Aufbau. Siehe energetik.json für U-Werte und Schichten. Keine Außendämmung im Massivteil."
+    },
+    {
+      "id": "fassade-massiv",
+      "name": "Fassade Massiv (West, mit Putz)",
+      "condition": 3,
+      "area_m2": 80.09,
+      "uValue_bestand_WperM2K": 1.089,
+      "refComponent": "AW01",
+      "notes": "Kalkzementputz + 30 cm Betonhohlstein + Innenputz. Keine Dämmung. WDVS 16-20 cm realistisch."
+    },
+    {
+      "id": "fassade-massiv-ohne-putz",
+      "name": "Fassade Massiv ohne Außenputz (Waschräume-Anbau)",
+      "condition": 3,
+      "area_m2": 46.16,
+      "uValue_bestand_WperM2K": 1.136,
+      "refComponent": "AW03",
+      "notes": "Noch schlechter als AW01. Kein Außenputz. Bei WDVS zusätzlich Putzaufbau nötig."
+    },
+    {
+      "id": "fassade-block",
+      "name": "Fassade Blockbau (Ost)",
+      "condition": 2,
+      "area_m2": 114.93,
+      "uValue_bestand_WperM2K": 0.616,
+      "refComponent": "AW02",
+      "material": "Nutzholz 16 cm, gehobelt, technisch getrocknet (425 kg/m³)",
+      "notes": "Architektonisch schützenswerter Blockbau. Innendämmung mit Holzfaser 10-12 cm möglich → U ~0,25. Dampfbremse unverzichtbar!"
+    },
+    {
+      "id": "fenster",
+      "name": "Fenster und Türen",
+      "condition": 3,
+      "count": 20,
+      "area_m2": 32.18,
+      "uValue_bestand_WperM2K": 1.587,
+      "type": "Holz Nadelholz, 2-fach Isolierverglasung",
+      "year": 1992,
+      "windowShareFacade_pct": 10.6,
+      "notes": "Uw 1,587 entspricht gutem 1990er Standard, heute unterdurchschnittlich. Aufteilung nach Himmelsrichtung in energetik.json.windowsAndDoors."
+    },
+    {
+      "id": "aussentuer",
+      "name": "Außentüren",
+      "condition": 3,
+      "count": 3,
+      "notes": "1 Tür 1,60 × 2,20 (NW), 1 Eingangstür 1,00 × 2,10 (SO), 1 Tür 1,00 × 2,10 (NO)"
+    },
+    {
+      "id": "innentuer",
+      "name": "Innentüren",
+      "condition": null,
+      "count": 2,
+      "notes": "Mindestens 2 Türen 0,90 × 2,00 im SW-Bereich erkennbar (zwischen Räumen). Tatsächliche Anzahl aller Innentüren aus Detailplänen zu ermitteln."
+    },
+    {
+      "id": "boeden-eg",
+      "name": "Böden EG",
+      "condition": 3,
+      "material": "gemischt: Holzböden im Blockbau-Teil (Gastraum, Extrazimmer), Fliesen in Sanitärbereichen, Steinplatten im Rest",
+      "notes": "Aufbau: Fliesen/Stein/Holz 2,5 cm + Estrichbeton 6 cm + Dämmung 6 cm + Stahlbeton 18 cm"
+    },
+    {
+      "id": "waende-innen",
+      "name": "Wände innen",
+      "condition": null,
+      "area_m2": 20.21,
+      "notes": "Innenwände zum Rohdachboden: Betonhohlstein 30 cm + Putz (IW01), U-Wert 1,03"
+    },
+    {
+      "id": "decken-eg",
+      "name": "Decken EG (zum Rohdachboden)",
+      "condition": 3,
+      "totalArea_m2": 376.28,
+      "refComponents": ["AD01", "AD02"],
+      "notes": "Teils Fertigteil-Betondecke (AD01, 215 m²), teils Holzriegel-Decke (AD02, 161 m²). Nur 5 cm bzw. 18 cm Dämmung. Bei DG-Ausbau wird diese Decke zur Zwischendecke, Dämmung wandert unter das Dach."
+    },
+    {
+      "id": "boden-erde",
+      "name": "Fußboden auf Erdreich",
+      "condition": 3,
+      "area_m2": 301.27,
+      "uValue_bestand_WperM2K": 0.543,
+      "refComponent": "EB01",
+      "notes": "Nur 6 cm Dämmung. Bodenaufbau 32,5 cm. Sanierung aufwändig — beim Neuaufbau mit Fußbodenheizung ohnehin notwendig."
+    },
+    {
+      "id": "boden-ueber-keller",
+      "name": "Fußboden über Keller",
+      "condition": 3,
+      "area_m2": 75.00,
+      "uValue_bestand_WperM2K": 0.497,
+      "refComponent": "KD01",
+      "notes": "Kellerdeckendämmung von unten ist einer der günstigsten Sanierungsschritte (30-60 €/m²)."
+    },
+    {
+      "id": "heizung",
+      "name": "Heizung",
+      "condition": 4,
+      "type": "Öl-Zentralheizung",
+      "fuel": "Heizöl extra leicht",
+      "tank_l": 6000,
+      "tankLocation": "Keller",
+      "year": 1992,
+      "efficiency_eAWZ_H": 1.38,
+      "annualOil_L_fullLoad": 10150,
+      "notes": "Nach 33 Jahren Laufzeit nahezu am Ende. Zukünftig verbotene Technik bei Neubauten und sanierten Objekten in AT. Umstieg dringend empfohlen. Heizraum im EG — Pelletlager könnte im ehem. Öltankraum im Keller eingerichtet werden."
+    },
+    {
+      "id": "warmwasser",
+      "name": "Warmwasser",
+      "condition": 3,
+      "type": "zentral über Ölkessel",
+      "annualDemand_kWh": 2403,
+      "notes": "Pro Jahr 2.403 kWh Nutzwärme. Bei Umstieg auf Wärmepumpe mit Warmwasser-Speicher bzw. Frischwasserstation kombinierbar."
+    },
+    {
+      "id": "sanitaer",
+      "name": "Sanitär",
+      "condition": 3,
+      "count_wc": 6,
+      "notes": "6 WCs: Damen, Herren (mit Pissoir), Gäste-WC. Sanitärobjekte 1992 — funktionsfähig, aber je nach Nutzung (Wohnen vs. Gastronomie) umzugestalten."
+    },
+    {
+      "id": "elektrik",
+      "name": "Elektrik",
+      "condition": 3,
+      "notes": "Eigener Elektronikraum/EVN-Trafo 7 m². War auf Liftanlage + Gastronomie dimensioniert → für Wohnnutzung überdimensioniert. Zustand Verteilung/Leitungen 1992 — FI-Schutz und Normkonformität (ÖVE) zu prüfen."
+    },
+    {
+      "id": "wasser",
+      "name": "Wasserversorgung",
+      "condition": 2,
+      "source": "Regenwasser",
+      "capacity_l": 40000,
+      "treatment": "UV-Anlage",
+      "notes": "4 Wasserspeicher-Kammern im Keller, zusammen ~40.000 L. Plus Montagegrube. Trinkwasserqualität muss vor Nutzung mikrobiologisch geprüft werden (speziell nach Stillstand)."
+    },
+    {
+      "id": "abwasser",
+      "name": "Abwasser",
+      "condition": 2,
+      "type": "2 × Purator Kläranlage",
+      "notes": "Zusätzlich 2 ältere Senkgruben außerhalb. Bewilligung Wasserrecht aktuell halten, Wartung dokumentieren."
+    },
+    {
+      "id": "pv-ready",
+      "name": "Photovoltaik (nicht vorhanden)",
+      "condition": null,
+      "notes": "Walmdach SO/SW-Ausrichtung mit viel Fläche. PV-Potenzial hoch (461 m Seehöhe, oft über Nebeldecke). PV-Export laut Energieausweis = 0."
+    }
   ]
 }

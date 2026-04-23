@@ -42,3 +42,7 @@ next-env.d.ts
 # damit der Agent sie analysieren kann. Falls sensible Dateien (Kaufvertrag,
 # persönliche Daten) nicht ins Repo sollen, hier eintragen:
 # docs/vertraege-exposees/kaufvertrag.pdf
+
+# Extrahierte Plan-Bilder aus PDFs (können jederzeit mit scripts/extract_plans.py
+# aus den Quell-PDFs neu erzeugt werden — insgesamt ~84 MB).
+docs/grundrisse/extracted/

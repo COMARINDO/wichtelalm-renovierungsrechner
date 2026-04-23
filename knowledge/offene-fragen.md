@@ -3,7 +3,7 @@
 ## Rechtlich / Kauf
 
 1. **Vorkaufsrechte** Westermayr & Tröstl (Top 1, 3, 4, 5): Wurden sie bereits vom Verkäufer/Makler kontaktiert? Gibt es Verzichtserklärungen? → **unbedingt mit Notar klären vor Unterschrift**
-2. **Superädifikat** auf Gst .94 (1123/1957): Was ist das konkret? Wem gehört es? Beeinträchtigt es uns?
+2. ~~**Superädifikat** auf Gst .94 (1123/1957): Was ist das konkret?~~ **Geklärt durch Lageplan:** Bergstation des ehemaligen Eibl-Sessellifts. **Neue Fragen:** (a) Steht die Bergstation noch? (b) Wer ist Eigentümer des Superädifikats (vermutlich EIBL Lifte Türnitz GmbH)? (c) Gibt es Rückbaupflichten nach Liftabbau? (d) Beeinträchtigt es die Nutzung unseres Gst .94 (immerhin nur 20 m²)?
 3. **Benützungsbeitrag Güterweg:** Wie hoch p.a.? Gibt es eine Vereinbarung?
 4. **WEG-Vereinbarung** (TZ 684/1996): Text beschaffen und prüfen (Aufteilung der Aufwendungen mit EIBL Lifte)
 5. **Garage top 2 (EIBL):** Gibt es Nutzungseinschränkungen oder Servituten bzgl. dieser Garage? Zufahrt gemeinsam?
@@ -11,43 +11,48 @@
 
 ## Gebäude
 
-7. **Genaue Flächen pro Raum** (aus Grundrissen; Exposé zählt nur Summen)
-8. **Raumhöhen** aller Geschosse
-9. **Dämmung Bestand:** Dach-, Fassaden-, Kellerdecke-Dämmstärken?
-10. **Statik:** Ist das Dachgeschoss für Ausbau geeignet (Deckenlast bis 200 kg/m²)?
-11. **Schadstoffe:** Asbest (Baujahr 1990 möglich), Holzschutzmittel im Blockbau?
-12. **Feuchtigkeit / Schimmel** nach Jahren der Nichtnutzung?
-13. **Fenster-Anzahl** und -Maße (aus Grundrissen / vor Ort)
-14. **Dachzustand** nach 35 Jahren (Bramac-Ziegel halten oft 40-50 Jahre, aber Lattung, Unterdach, Rinnen müssen geprüft werden)
-15. **Holzfassade Ostteil:** Zustand? Neuanstrich / Teile-Tausch nötig?
+7. ~~**Genaue Flächen pro Raum**~~ **Geklärt** für Hauptflächen im EG (Gastraum 105,85 / Extrazimmer 32,45 / Küche 39,28 / Selbstbed. 18,10 / Flur 14,66 / Herren 14,70 / Heizraum 15,50 usw.). Offen: Damen-WC, Vorräume detailliert.
+8. ~~**Raumhöhen** aller Geschosse~~ **Geklärt**: EG-Ost 3,01 m, EG-West 2,92 m, Gebäudehöhe 10,20 m bis First. Offen: DG-Raumhöhen unter den Dachschrägen (Kniestock?).
+9. ~~**Dämmung Bestand**~~ **Geklärt** via Energieausweis: Dach 5 cm, Fassade 0 cm (massiv) / 16 cm Holz (Blockbau), Fußboden 6 cm, Kellerdecke 6 cm.
+10. **Statik DG-Ausbau:** Ist die Fertigteildecke (AD01) und Holzriegel-Decke (AD02) für Wohnlast (200-275 kg/m²) dimensioniert? Laut historischem Plan war Ausbau geplant → wahrscheinlich statisch vorgesehen.
+11. **Schadstoffe:** Asbest (Baujahr 1990/92 möglich in Dacheindeckung, Bodenplatten), Holzschutzmittel im Blockbau (PCP, Lindan bis ca. 1995 teils eingesetzt)?
+12. **Feuchtigkeit / Schimmel** nach Jahren der Nichtnutzung (Gebäude steht leer seit Liftabbau)?
+13. ~~**Fenster-Anzahl** und -Maße~~ **Geklärt:** 20 Fenster/Türen, 32,18 m² gesamt, alle Holz 2-fach Iso aus 1990er Bauzeit.
+14. **Dachzustand** nach 33-35 Jahren (Bramac-Ziegel halten oft 40-50 Jahre, aber **Lattung, Unterdach, Rinnen müssen geprüft werden**). Prüfen vor DG-Ausbau!
+15. **Holzfassade Ostteil:** Zustand nach 35 Jahren Wetter? Zapfenverbindungen, Aufwölbungen, Anstrichzustand?
+16. **Luftdichtheit:** Luftwechselrate 2,0 1/h laut Ausweis sehr hoch — wo sind die Leckstellen? Blower-Door-Test vor Sanierungsplanung sinnvoll.
 
 ## Technik / Infrastruktur
 
-16. **Öltank 6000 L:** Rest-Nutzbarkeit? Kosten für Rückbau bei Heizungstausch?
-17. **Regenwasserversorgung:** Reicht das ganzjährig für eine regelmäßige Nutzung? Welche Wassermenge wird realistisch gebraucht?
-18. **UV-Anlage:** Funktionsfähig? Trinkwasserqualität nach Nichtnutzung?
-19. **Purator Kläranlagen:** Kapazität für wie viele Einwohnerwerte (EW)? Behördliche Bewilligung aktuell? Wartungsverträge?
-20. **Elektrik:** Zustand der Verteilung? Wurde für Lift-Versorgung hochgerüstet → kann für Wohnnutzung zurückgebaut werden?
-21. **Internet/Mobilfunk:** Welcher Empfang? LTE/5G? Glasfaser geplant?
-22. **Winterliche Erreichbarkeit:** Wird der Güterweg geräumt?
+17. **Öltank 6000 L:** Rest-Nutzbarkeit? Kosten für Rückbau bei Heizungstausch (1.500-3.000 €)?
+18. **Ölkessel 1992 (33 Jahre!):** Noch funktionsfähig oder muss ohnehin sofort getauscht werden?
+19. **Regenwasserversorgung:** 40.000 L Tank — reicht das ganzjährig für welche Nutzergruppe? Auslegung auf 4-6 Personen Vollzeit oder Gastronomie?
+20. **UV-Anlage:** Funktionsfähig? Trinkwasserqualität nach langer Standzeit?
+21. **Purator Kläranlagen (2 Stück):** Kapazität EW? Behördliche Bewilligung aktuell? Wartungsverträge? Warum noch zusätzlich 2 alte Senkgruben?
+22. **Elektrik:** Zustand der Verteilung? EVN-Trafo wurde für Lift-Versorgung hochgerüstet → kann für Wohnnutzung zurückgebaut werden (Kostenersparnis Grundgebühr)?
+23. **Internet/Mobilfunk:** Welcher Empfang? LTE/5G? Glasfaser geplant?
+24. **Winterliche Erreichbarkeit:** Wird der Güterweg geräumt?
 
 ## Widmung & Gemeinde
 
-23. **Flächenwidmung** exakt? Zulässig für (a) Dauerwohnen, (b) Zweitwohnsitz, (c) Beherbergung/Apartment, (d) Gastronomie?
-24. **Baubewilligung** für DG-Ausbau realistisch?
-25. **Wasserrechtsbescheid** für Regenwassernutzung?
-26. **Entsorgungsbewilligung** für Kläranlagen?
+25. **Flächenwidmung** exakt? Zulässig für (a) Dauerwohnen, (b) Zweitwohnsitz, (c) Beherbergung/Apartment, (d) Gastronomie? (Besondere Herausforderung in NÖ mit Zweitwohnsitzabgabe)
+26. **Baubewilligung** für DG-Ausbau realistisch bzw. schon erteilt (weil detaillierte Apartment-Pläne existieren)?
+27. **Wasserrechtsbescheid** für Regenwassernutzung?
+28. **Entsorgungsbewilligung** für Kläranlagen?
 
 ## Finanzielles
 
-27. **Grundsteuer** aktuell?
-28. **Laufende Betriebskosten** Ist-Situation (Strom, Versicherung, Gemeindeabgaben)?
-29. **Umsatzsteuer-Situation:** Wurde das Objekt unternehmerisch genutzt → Vorsteuerberichtigung?
-30. **Restbuchwert / Abschreibungen** beim Verkäufer relevant?
+29. **Grundsteuer** aktuell?
+30. **Laufende Betriebskosten** Ist-Situation (Strom, Versicherung, Gemeindeabgaben)?
+31. **Umsatzsteuer-Situation:** Wurde das Objekt unternehmerisch genutzt → Vorsteuerberichtigung?
+32. **Restbuchwert / Abschreibungen** beim Verkäufer relevant?
+33. **Zweitwohnsitzabgabe** NÖ relevant?
 
 ## Nutzung durch uns
 
-31. **Geplante Nutzung** (Privat / Ferienwohnen / Vermietung / Mischform)?
-32. **Zielausbaustand** Dachgeschoss (Anzahl Schlafplätze, Bäder)?
-33. **Ganzjahresnutzung oder Saisonal**?
-34. **Anzahl Miteigentümer** in unserer Gruppe und Anteilsschlüssel?
+34. **Geplante Nutzung** (Privat / Ferienwohnen / Vermietung / Mischform)?
+35. **Zielausbaustand** Dachgeschoss (Anzahl Schlafplätze, Bäder)?
+36. **Ganzjahresnutzung oder Saisonal**?
+37. **Anzahl Miteigentümer** in unserer Gruppe und Anteilsschlüssel?
+38. **Heizungssystem-Entscheidung:** Wärmepumpe (Luft-Wasser/Sole) oder Pellets/Hackschnitzel? Bei Alpenlage mit Hackschnitzel-Nähe und bestehenden Kaminzug oft Biomasse-Lösung sinnvoller.
+39. **PV-Ausbau** (Walmdach SO/SW): Volleinspeisung oder Eigenverbrauch? Pufferspeicher/Batterie?
