@@ -1,0 +1,8 @@
+{
+  "id": "example",
+  "name": "Beispiel-Szenario (Platzhalter)",
+  "description": "Dient als Vorlage. Wird nach dem Befüllen von measures.json mit echten Daten ersetzt.",
+  "contingencyRate": 0.1,
+  "vatRate": 0.2,
+  "selections": []
+}

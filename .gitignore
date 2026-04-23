@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Testing
+coverage/
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Env
+.env*.local
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Lokale, große/sensible Dokumente werden standardmäßig NICHT ignoriert,
+# damit der Agent sie analysieren kann. Falls sensible Dateien (Kaufvertrag,
+# persönliche Daten) nicht ins Repo sollen, hier eintragen:
+# docs/vertraege-exposees/kaufvertrag.pdf

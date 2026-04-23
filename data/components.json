@@ -1,0 +1,19 @@
+{
+  "$schema": "Bauteile mit aktuellem Zustand. Basis für Sanierungsmaßnahmen.",
+  "components": [
+    { "id": "dach",        "name": "Dach",               "condition": null, "material": "", "year": null, "area_m2": null, "notes": "" },
+    { "id": "fassade",     "name": "Fassade",            "condition": null, "material": "", "year": null, "area_m2": null, "notes": "" },
+    { "id": "fenster",     "name": "Fenster",            "condition": null, "type": "",     "year": null, "count": null,   "notes": "" },
+    { "id": "aussentuer",  "name": "Außentüren",         "condition": null, "count": null,  "notes": "" },
+    { "id": "innentuer",   "name": "Innentüren",         "condition": null, "count": null,  "notes": "" },
+    { "id": "boeden",      "name": "Böden",              "condition": null, "material": "", "notes": "" },
+    { "id": "waende",      "name": "Wände innen",        "condition": null, "notes": "" },
+    { "id": "decken",      "name": "Decken",             "condition": null, "notes": "" },
+    { "id": "heizung",     "name": "Heizung",            "condition": null, "type": "",     "year": null, "notes": "" },
+    { "id": "warmwasser",  "name": "Warmwasser",         "condition": null, "type": "",     "notes": "" },
+    { "id": "sanitaer",    "name": "Sanitär",            "condition": null, "notes": "" },
+    { "id": "elektrik",    "name": "Elektrik",           "condition": null, "notes": "" },
+    { "id": "wasser",      "name": "Wasserversorgung",   "condition": null, "source": "",   "notes": "" },
+    { "id": "abwasser",    "name": "Abwasser",           "condition": null, "type": "",     "notes": "" }
+  ]
+}

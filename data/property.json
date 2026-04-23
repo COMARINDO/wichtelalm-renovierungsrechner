@@ -1,0 +1,59 @@
+{
+  "id": "wichtelalm",
+  "name": "Wichtelalm",
+  "address": {
+    "street": "",
+    "zip": "",
+    "city": "",
+    "country": "AT",
+    "cadastralCommunity": "",
+    "parcelNumber": "",
+    "landRegisterNumber": ""
+  },
+  "location": {
+    "latitude": null,
+    "longitude": null,
+    "altitude_m": null,
+    "exposure": "",
+    "access": ""
+  },
+  "buildYear": null,
+  "lastRenovationYear": null,
+  "heritageProtected": false,
+  "land": {
+    "plotArea_m2": null,
+    "zoning": ""
+  },
+  "building": {
+    "floors": null,
+    "hasBasement": false,
+    "atticType": "unknown",
+    "livingArea_m2": null,
+    "usableArea_m2": null,
+    "grossFloorArea_m2": null,
+    "grossVolume_m3": null
+  },
+  "utilities": {
+    "electricity": "",
+    "water": "",
+    "wastewater": "",
+    "internet": "",
+    "offGrid": false
+  },
+  "purchase": {
+    "price_eur": null,
+    "incidentalCosts": {
+      "realEstateTransferTaxRate": 0.035,
+      "landRegistryFeeRate": 0.011,
+      "notary_eur": null,
+      "brokerCommission_eur": null,
+      "financingCosts_eur": null
+    }
+  },
+  "energy": {
+    "hwb_kWh_m2a": null,
+    "heatingType": "",
+    "energyCertificateRef": ""
+  },
+  "notes": ""
+}
