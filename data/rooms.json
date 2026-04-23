@@ -1,4 +1,21 @@
 {
-  "$schema": "Liste aller Räume. Jedes Objekt beschreibt einen Raum.",
-  "rooms": []
+  "$schema": "Liste aller Räume laut Exposé. Flächen sind Schätzungen/Platzhalter — werden nach Studium der Grundrisse präzisiert.",
+  "rooms": [
+    { "id": "eg-gastraum",           "floor": "EG",  "name": "Gastraum",              "area_m2": null, "condition": null, "notes": "Teil der Verkaufsfläche ~200 m²" },
+    { "id": "eg-extrazimmer",        "floor": "EG",  "name": "Extrazimmer",           "area_m2": null, "condition": null, "notes": "" },
+    { "id": "eg-selbstbedienung",    "floor": "EG",  "name": "Selbstbedienungsraum",  "area_m2": null, "condition": null, "notes": "" },
+    { "id": "eg-kueche",             "floor": "EG",  "name": "Küche",                 "area_m2": null, "condition": null, "notes": "" },
+    { "id": "eg-flur",               "floor": "EG",  "name": "Flur",                  "area_m2": null, "condition": null, "notes": "Anschluss an WC-Anlagen" },
+    { "id": "eg-wc-damen",           "floor": "EG",  "name": "WC Damen",              "area_m2": null, "condition": null, "notes": "verfliest" },
+    { "id": "eg-wc-herren",          "floor": "EG",  "name": "WC Herren",             "area_m2": null, "condition": null, "notes": "verfliest, inkl. Pissoir" },
+    { "id": "eg-lager-1",            "floor": "EG",  "name": "Lagerraum 1",           "area_m2": null, "condition": null, "notes": "einer von 'diversen Lagerräumen'" },
+    { "id": "eg-terrasse",           "floor": "EG",  "name": "Terrasse",              "area_m2": 100,  "condition": null, "notes": "ca. 100 m² Terrassenfläche" },
+    { "id": "dg-rohdachboden",       "floor": "DG",  "name": "Rohdachboden",          "area_m2": 400,  "condition": null, "notes": "geplant: Zimmer, Lager, Apartments; Anschlüsse Strom/Wasser/Abwasser vorhanden" },
+    { "id": "kg-heizraum",           "floor": "KG",  "name": "Heizraum",              "area_m2": null, "condition": null, "notes": "Ölzentralheizung mit 6000 L Tank" },
+    { "id": "kg-wassertechnik",      "floor": "KG",  "name": "Wassertechnik",         "area_m2": null, "condition": null, "notes": "Regenwassertanks ~40.000 L, UV-Anlagen" },
+    { "id": "kg-elektronikraum",     "floor": "KG",  "name": "Elektronikraum",        "area_m2": null, "condition": null, "notes": "großer Raum, ehemals Versorgung Liftanlage" },
+    { "id": "kg-lager-1",            "floor": "KG",  "name": "Lagerraum Keller",      "area_m2": null, "condition": null, "notes": "'diverse Lagerräume'" },
+    { "id": "kg-klaeranlagen",       "floor": "KG",  "name": "Kläranlagen-Bereich",   "area_m2": null, "condition": null, "notes": "2 Purator Kläranlagen für Abwasser" },
+    { "id": "kg-garagen",            "floor": "KG",  "name": "Garagen (NICHT im Kauf)", "area_m2": null, "condition": null, "notes": "Top 2, Eigentum EIBL Lifte GmbH — gehört NICHT zum Kaufobjekt. Ehemals Einstellplatz Pistenraupen." }
+  ]
 }

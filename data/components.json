@@ -1,19 +1,19 @@
 {
-  "$schema": "Bauteile mit aktuellem Zustand. Basis für Sanierungsmaßnahmen.",
+  "$schema": "Bauteile. Zustandsskala 1=neu, 5=ruine. Noch keine Zustandsbewertung vor Ort, nur aus Exposé-Angaben abgeleitet (gepflegt, aber Baujahr 1990 und geschlossen seit Liftabbau).",
   "components": [
-    { "id": "dach",        "name": "Dach",               "condition": null, "material": "", "year": null, "area_m2": null, "notes": "" },
-    { "id": "fassade",     "name": "Fassade",            "condition": null, "material": "", "year": null, "area_m2": null, "notes": "" },
-    { "id": "fenster",     "name": "Fenster",            "condition": null, "type": "",     "year": null, "count": null,   "notes": "" },
-    { "id": "aussentuer",  "name": "Außentüren",         "condition": null, "count": null,  "notes": "" },
-    { "id": "innentuer",   "name": "Innentüren",         "condition": null, "count": null,  "notes": "" },
-    { "id": "boeden",      "name": "Böden",              "condition": null, "material": "", "notes": "" },
-    { "id": "waende",      "name": "Wände innen",        "condition": null, "notes": "" },
-    { "id": "decken",      "name": "Decken",             "condition": null, "notes": "" },
-    { "id": "heizung",     "name": "Heizung",            "condition": null, "type": "",     "year": null, "notes": "" },
-    { "id": "warmwasser",  "name": "Warmwasser",         "condition": null, "type": "",     "notes": "" },
-    { "id": "sanitaer",    "name": "Sanitär",            "condition": null, "notes": "" },
-    { "id": "elektrik",    "name": "Elektrik",           "condition": null, "notes": "" },
-    { "id": "wasser",      "name": "Wasserversorgung",   "condition": null, "source": "",   "notes": "" },
-    { "id": "abwasser",    "name": "Abwasser",           "condition": null, "type": "",     "notes": "" }
+    { "id": "dach",        "name": "Dach",                 "condition": 2, "material": "Bramac Ziegelsteine",          "shape": "Walmdach", "year": 1990, "area_m2": null, "notes": "laut Exposé Zustand 'gepflegt'; Dämmung / Zustand Unterkonstruktion zu prüfen (wichtig für DG-Ausbau)" },
+    { "id": "fassade",     "name": "Fassade",              "condition": 3, "material": "Ost: Blockbau Holz; West: Ziegel", "year": 1990, "area_m2": null, "notes": "Dämmung Bestand unbekannt; HWB 188 kWh/m²a deutet auf unzureichende Dämmung" },
+    { "id": "fenster",     "name": "Fenster",              "condition": 3, "type": "Holz, 2-fach Isolierglas",         "year": 1990, "count": null,   "notes": "Nach heutigen Standards energetisch schwach (U ~2,8 vs 0,9–1,1 moderner 3-fach-Fenster)" },
+    { "id": "aussentuer",  "name": "Außentüren",           "condition": 3, "material": "Holz",                         "year": 1990, "count": null,   "notes": "" },
+    { "id": "innentuer",   "name": "Innentüren",           "condition": null, "count": null,                           "notes": "" },
+    { "id": "boeden",      "name": "Böden",                "condition": 3, "material": "Sanitär: Fliesen; Rest: Steinplatten", "notes": "Steinplatten sind kalt → bei Wohnnutzung Fußbodenheizung oder Belagswechsel sinnvoll" },
+    { "id": "waende",      "name": "Wände innen",          "condition": null, "notes": "" },
+    { "id": "decken",      "name": "Decken",               "condition": null, "notes": "" },
+    { "id": "heizung",     "name": "Heizung",              "condition": 3, "type": "Öl-Zentralheizung",                "year": 1990, "notes": "6000 L Öltank. Nicht zukunftsfähig; Umstieg auf Wärmepumpe/Pellets/Hackschnitzel prüfen. Für Almlage mit Off-Grid-Tendenz oft Pellets oder Holzvergaser sinnvoll." },
+    { "id": "warmwasser",  "name": "Warmwasser",           "condition": null, "type": "vermutlich über Zentralheizung", "notes": "Solar-Thermie oder PV+Warmwasserboiler als Ergänzung möglich" },
+    { "id": "sanitaer",    "name": "Sanitär",              "condition": 3, "notes": "6 WCs vorhanden, Pissoir, getrennte Toiletten für Damen/Herren, Gäste-WC" },
+    { "id": "elektrik",    "name": "Elektrik",             "condition": 3, "notes": "Vollerschlossen, eigener Elektronikraum (war Versorgung der Liftanlage); Umfang und Schaltanlage vermutlich überdimensioniert für reine Wohnnutzung" },
+    { "id": "wasser",      "name": "Wasserversorgung",     "condition": 2, "source": "Regenwasser", "capacity_l": 40000, "notes": "Regenwassertanks mit UV-Anlagen (Trinkwasserqualität?). Ergiebigkeit und Wartung prüfen." },
+    { "id": "abwasser",    "name": "Abwasser",             "condition": 2, "type": "2x Purator Kläranlage",             "notes": "Kapazität und behördliche Bewilligungen prüfen, Wartungskosten beachten" }
   ]
 }

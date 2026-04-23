@@ -1,59 +1,143 @@
 {
   "id": "wichtelalm",
-  "name": "Wichtelalm",
+  "name": "Wichtlalm (Schutzhütte am Eibl)",
+  "aliasNames": ["Wichtelalm", "Almhütte am Eibl"],
   "address": {
-    "street": "",
-    "zip": "",
-    "city": "",
+    "street": "Am Berg 12",
+    "zip": "3184",
+    "city": "Türnitz",
     "country": "AT",
-    "cadastralCommunity": "",
-    "parcelNumber": "",
-    "landRegisterNumber": ""
+    "region": "Niederösterreich",
+    "district": "Lilienfeld",
+    "cadastralCommunity": "Schildbachrotte",
+    "cadastralCommunityNumber": "19325",
+    "landRegisterNumber": "EZ 43",
+    "court": "Bezirksgericht Lilienfeld",
+    "parcels": [
+      { "nr": ".94",    "useType": "Landw",   "area_m2": 20,   "note": "Superädifikat 1123/1957 auf diesem Gst" },
+      { "nr": "477/11", "useType": "Bauf",    "area_m2": 515,  "note": "Baufläche (Gebäude)" },
+      { "nr": "477/11", "useType": "Gärten",  "area_m2": 652,  "note": "Gärten, Adresse Am Berg 12" },
+      { "nr": "482/4",  "useType": "Landw",   "area_m2": 1180, "note": "landwirtschaftlich, mit Dienstbarkeit der Bewirtschaftung und des Gehens/Fahrens für Gst 482/5" }
+    ],
+    "totalPlotArea_m2": 2367
   },
   "location": {
     "latitude": null,
     "longitude": null,
     "altitude_m": null,
-    "exposure": "",
-    "access": ""
+    "exposure": "Bergblick, Fernblick, Grünblick; absolute Ruhelage",
+    "access": "Güterweg mit Benützungsbeitrag; Realrecht des Gehens und Fahrens auf Gst 482/5 für Gst 477/11",
+    "poi": {
+      "arzt_m": 3500,
+      "supermarkt_m": 3500,
+      "baeckerei_m": 3500,
+      "polizei_m": 3500,
+      "post_m": 3500,
+      "bank_m": 3500,
+      "schule_m": 3000,
+      "bus_m": 1500
+    }
   },
-  "buildYear": null,
+  "buildYear": 1990,
   "lastRenovationYear": null,
   "heritageProtected": false,
+  "ownershipForm": "Wohnungseigentum",
   "land": {
-    "plotArea_m2": null,
+    "plotArea_m2": 2367,
     "zoning": ""
   },
   "building": {
-    "floors": null,
-    "hasBasement": false,
-    "atticType": "unknown",
-    "livingArea_m2": null,
-    "usableArea_m2": null,
+    "construction": "Ostteil Blockbauweise (Holz), Westteil Ziegelbauweise, Stahlbeton (Keller)",
+    "roof": { "shape": "Walmdach", "material": "Bramac Ziegelsteine" },
+    "windows": "Holzfenster mit 2-fach Isolierglas",
+    "floors": 3,
+    "hasBasement": true,
+    "atticType": "Rohdachboden (nicht ausgebaut, Anschlüsse vorhanden)",
+    "livingArea_m2": 400,
+    "salesArea_m2": 200,
+    "usableArea_m2": 400,
+    "rawAtticArea_m2": 400,
+    "terraceArea_m2": 100,
     "grossFloorArea_m2": null,
-    "grossVolume_m3": null
+    "grossVolume_m3": null,
+    "completionStage": "Ausbauhaus (Dachgeschoß nicht ausgebaut)"
+  },
+  "units": {
+    "total": 5,
+    "forSale": ["top-1", "top-3", "top-4", "top-5"],
+    "notForSale": ["top-2"],
+    "list": [
+      { "top": "1", "type": "Wohnung / Gasthaus / Geschäftslokal", "shares": "1116/1562", "owner": "Martin Schacherl",              "forSale": true  },
+      { "top": "2", "type": "Garage",                              "shares": "128/1562",  "owner": "EIBL Lifte Türnitz GmbH",        "forSale": false },
+      { "top": "3", "type": "Wohnung",                             "shares": "104/1562",  "owner": "Martin Schacherl",              "forSale": true  },
+      { "top": "4", "type": "Wohnung",                             "shares": "128/1562",  "owner": "Martin Schacherl",              "forSale": true  },
+      { "top": "5", "type": "Wohnung",                             "shares": "86/1562",   "owner": "Martin Schacherl",              "forSale": true  }
+    ],
+    "totalShares": 1562,
+    "shareForSale": 1434,
+    "shareRatio": 0.9180
+  },
+  "encumbrances": {
+    "preemptionRights": [
+      { "basis": "Zusatzvereinbarung 1992-10-07", "onUnits": "B-LNR 6–9 (Top 1, 3, 4, 5)", "beneficiaries": ["Franziska Westermayr *1924", "Johann Westermayr *1952", "Elfriede Westermayr *1955", "Claudia Westermayr *1973", "Helmut Westermayr *1976"] },
+      { "basis": "Zusatzvereinbarung 1992-09-30", "onUnits": "B-LNR 6–9 (Top 1, 3, 4, 5)", "beneficiaries": ["Karl Tröstl *1924", "Stefanie Tröstl *1928", "Karl Tröstl *1956", "Hedwig Tröstl *1959", "Hubert Tröstl *1980", "Stefan Tröstl *1982", "Katrin Tröstl *1986"] }
+    ],
+    "easements": [
+      { "type": "Dienstbarkeit der Bewirtschaftung", "onParcel": "482/4", "forParcel": "482/5", "basis": "Kaufvertrag 1992-08-18, Berichtigung 1086/2020" },
+      { "type": "Dienstbarkeit des Gehens und Fahrens", "onParcel": "482/4", "forParcel": "482/5", "basis": "Kaufvertrag 1992-08-18, Berichtigung 1086/2020" }
+    ],
+    "benefits": [
+      { "type": "Realrecht des Gehens und Fahrens", "onParcel": "482/5 (fremd)", "forParcel": "477/11 (Kaufobjekt)" }
+    ],
+    "superaedificat": { "onParcel": ".94", "basis": "1123/1957" },
+    "wegAggreement": "Vereinbarung über die Aufteilung der Aufwendungen gem. § 19 WEG (Eintragung 31, TZ 684/1996)"
   },
   "utilities": {
-    "electricity": "",
-    "water": "",
-    "wastewater": "",
+    "electricity": "Vollerschlossen (ehem. Versorgung auch der Liftanlage über eigenen Elektronikraum im Keller)",
+    "water": "Eigenversorgung über Regenwassertanks ~40.000 L mit UV-Anlage",
+    "wastewater": "2 Purator Kläranlagen",
     "internet": "",
-    "offGrid": false
+    "offGrid": false,
+    "heating": { "type": "Öl-Zentralheizung", "tank_l": 6000, "location": "Keller" },
+    "hotWater": ""
   },
   "purchase": {
-    "price_eur": null,
+    "price_eur": 240000,
+    "pricePerM2_eur": 600,
+    "seller": "Martin Schacherl, Markt 10, 3184 Türnitz",
     "incidentalCosts": {
       "realEstateTransferTaxRate": 0.035,
       "landRegistryFeeRate": 0.011,
       "notary_eur": null,
-      "brokerCommission_eur": null,
+      "brokerCommission_eur": 8640,
+      "brokerCommissionIncludesVat": true,
+      "brokerCommissionRate": 0.03,
       "financingCosts_eur": null
-    }
+    },
+    "broker": {
+      "agency": "Campo Real",
+      "contact": "Karl Teicher",
+      "phone": "+43 664 411 29 90",
+      "email": "immo.teicher@camporeal.at",
+      "objectNumber": "3302",
+      "note": "Doppelmakler; familiäres/wirtschaftliches Naheverhältnis zum Verkäufer hingewiesen"
+    },
+    "useType": "Gewerbe / Anlage",
+    "inventory": "Geschäftseinrichtung",
+    "noteNebenkosten": "8.640 € inkl. 20% USt = 7.200 € netto (3% von 240.000 €)"
   },
   "energy": {
-    "hwb_kWh_m2a": null,
-    "heatingType": "",
-    "energyCertificateRef": ""
+    "hwb_kWh_m2a": 188,
+    "hwbClass": "E",
+    "fGEE": 1.53,
+    "fGEEClass": "G",
+    "heatingType": "Öl-Zentralheizung",
+    "energyCertificateValidUntil": "2027-09-17"
   },
-  "notes": ""
+  "history": {
+    "originalUse": "Schutzhütte / Labe-Station für Skifahrer und Wanderer während des Winter-Tourismus am Eibl",
+    "closureReason": "Abbau der Liftanlage → Schließung",
+    "builtNew": 1990
+  },
+  "notes": "Dachgeschoß ist Rohdachboden (~400 m²) — großes Ausbaupotenzial für Zimmer/Apartments. Anschlüsse (Strom/Wasser/Abwasser) sind dort bereits vorgesehen. Die Garage top 2 gehört nicht zum Kaufobjekt (EIBL Lifte)."
 }
