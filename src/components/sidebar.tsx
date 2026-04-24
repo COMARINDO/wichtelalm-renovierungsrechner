@@ -62,6 +62,16 @@ export function Sidebar() {
         <div className="border-t border-wichtel-100 p-4 text-xs text-wichtel-700">
           <div>Am Berg 12, 3184 Türnitz</div>
           <div className="text-wichtel-500">950 m Seehöhe · Baujahr 1990/92</div>
+          <button
+            type="button"
+            className="mt-3 w-full rounded-md border border-wichtel-200 bg-white px-2 py-1.5 text-xs font-medium text-wichtel-800 hover:bg-wichtel-50"
+            onClick={async () => {
+              await fetch("/api/auth", { method: "DELETE" });
+              window.location.href = "/login";
+            }}
+          >
+            Abmelden
+          </button>
         </div>
       </div>
     </aside>
