@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fdfbf7;
+  --foreground: #2f1c0f;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-wichtel-100 bg-white shadow-sm;
+  }
+  .card-header {
+    @apply px-5 py-4 border-b border-wichtel-100 flex items-center justify-between;
+  }
+  .card-body {
+    @apply px-5 py-4;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full border border-wichtel-200 bg-wichtel-50 px-2.5 py-0.5 text-xs font-medium text-wichtel-800;
+  }
+  .pill-danger {
+    @apply inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-800;
+  }
+  .pill-warn {
+    @apply inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-900;
+  }
+  .pill-ok {
+    @apply inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-900;
+  }
+  .section-title {
+    @apply text-xs font-semibold uppercase tracking-wider text-wichtel-700;
+  }
+}
