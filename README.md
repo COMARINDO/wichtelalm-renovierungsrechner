@@ -68,3 +68,4 @@ npm start
 - [ ] Eigentümer-/Gruppen-Aufteilung (Kostensplit pro Person)
 - [ ] Interaktive Grundrisse (klickbare Räume)
 - [ ] PDF-Export pro Szenario
+# wichtelalm-renovierungsrechner
