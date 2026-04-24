@@ -6,15 +6,14 @@
 
 - **Objekt:** Wichtlalm / Gasthaus / Schutzhütte am Eibl
 - **Adresse:** **Am Berg 12, 3184 Türnitz** (NÖ, Bezirk Lilienfeld)
-- **Seehöhe:** **461 m**
+- **Seehöhe:** **950 m** (korrigiert 2026-04-23 — war vorher fälschlich mit 461 m angenommen. Kritische Implikation: Norm-Außentemperatur -18 bis -20 °C statt -15,8, Heizgradtage ~4.000+ Kd statt 3.766, Schneelastzone 3–4 statt 1–2. Energieausweis 2017 unterschätzt vermutlich HWB und Heizlast um ~10–15 %.)
 - **Grundbuch:** KG 19325 Schildbachrotte, EZ 43, BG Lilienfeld
 - **Baujahr:** 1990/1992 (Exposé: 1990 / EA: 1992)
 - **Geschichte:** Am Türnitzer Hausberg Eibl neu errichtete Schutzhütte; war mit dem Eibl-Sessellift die Labe-Station. Nach Liftabbau geschlossen.
 
 ## Rechtliches (zur Erinnerung)
 
-Wohnungseigentum, 5 Tops, **4 davon werden verkauft** (1434/1562 = 91,8 %).
-**Garage Top 2** bleibt bei **EIBL Lifte Türnitz GmbH**.
+Wohnungseigentum, 5 Tops. **Alle 5 werden ab 2026-04-23 erworben** (Gruppen-Entscheidung): TOP 1/3/4/5 über den Haupt-Kaufvertrag mit Martin Schacherl (240.000 €, 1434/1562 = 91,8 %), **TOP 2 (Garage) über einen separaten, zweiten Kaufvertrag mit EIBL Lifte Türnitz GmbH** (20.000 € kalkuliert, verhandelbar, 128/1562 = 8,2 %). Damit hält die Gruppe 100 % der Anteile (1562/1562).
 **Zwei Vorkaufsrechte** auf den verkauften Tops (Fam. Westermayr, Fam. Tröstl).
 **Superädifikat auf Gst .94**: Bergstation des ehemaligen Sessellifts — getrennte Parzelle 20 m², nicht unser Eigentum. Lage: laut Lageplan westlich des Hauptgebäudes, ähnlich groß wie ein Einfamilienhaus-Grundriss → Überprüfen ob Bergstation noch physisch steht.
 
@@ -49,18 +48,24 @@ Dreigeschossig (Keller teilweise / Erdgeschoss / Rohdachboden):
 - Grundriss-Abmessungen: **11,80 × 14,40 m**
 - Lichte Raumhöhe: **2,60 m** (+ 0,32 m Decke = 2,92 m Geschosshöhe)
 - BGF: 169,92 m² / BRI: 495,32 m³
-- Enthält: **Küche 39,28 m²**, **Selbstbedienung 18,10 m²**, **Flur 14,66 m²**, **Heizraum 15,50 m²**, **WCs** (Herren 14,70 m², Damen, Gäste-WC) mit 6 WCs gesamt, **2 kleine Lager**
+- Enthält: **Küche 39,28 m²**, **Selbstbedienung 48,10 m²** (Plan: 'SELBSTBED. PLATTEN 48,1 m²'), **Flur 16,66 m²**, **Heizraum 15,90 m²**, **2 Lager** (3,30 + 4,10 m²)
 
-### EG — Waschräume-Anbau (NW)
-- 10,25 × 4,75 m, BGF 48,69 m², nur innenverputzt (keine Außendämmung!)
+### EG — Waschräume-Anbau (NW, an West-Block angebaut)
+- ~10,25 × 4,75 m, BGF 48,69 m², nur innenverputzt (keine Außendämmung!)
+- Enthält: **Damen 14,20 m²** (4 Kabinen), **Herren 15,90 m²** (mit Pissoirs), **W.F. 9,05 m²** (Wasch-Flur), **Vorraum 6,00 m²**
+- Oberseite: 4 kleine WC-Fenster 0,60×0,90 m
+- Anbau ca. 1,40 m in den Geländeverlauf springend
 
-### Keller (nur ca. 75 m² unterkellert)
-- **Garage (Top 2 EIBL, 129,80 m²)** mit Montagegrube 12 m — NICHT im Kauf
-- **4 Regenwasserspeicher-Kammern** (zusammen 40.000 L)
-- **Keller-Lager** 25 m²
-- **EVN-Trafo / Elektronikraum** 7 m² (ehem. Liftversorgung)
+### Keller (nur Teilunterkellerung ~75 m² + Garage ~130 m²)
+- **Garage (TOP 2, 129,80 m²)** mit 2 Stellplatz-Gassen à 5,40 m + **Montagegrube 12 m Länge** — wird mitgekauft (20.000 € kalkuliert, separater KV mit EIBL Lifte, 2026-04-23). Ehemals Service-/Wartungshalle des Sessellifts → Altlasten-Check empfohlen (Öl, Hydraulikflüssigkeit). Umnutzung denkbar: Werkstatt/Lager, Hackgut-Lager für Heizung (30–50 m³), PKW-Stellplätze für die Wohneinheiten.
+- **Regenwasser-Zisterne** mit mindestens 2 Kammern (Plan) bzw. laut Exposé **4 Kammern ~40.000 L** mit UV-Anlage
+- **Keller Lehmb.** 23 m² (Erdkeller, Lehmboden — Lagerung)
+- **Geräteraum "GER."** 4,83 m²
+- **EVN-Trafostation** 7 m³ (Mittelspannungs-Trafo, vermutlich mit Dienstbarkeit EVN; ehem. Liftversorgung)
 - Garagenboden -3,50 m, Kellerboden -2,80 m
-- **2 Senkgruben** außerhalb des Gebäudes (zusätzlich zu den 2 Purator-Kläranlagen)
+- KG erstreckt sich auf gesamter Länge 32,00 m (6 m über das EG hinaus nach Süden — Garagenzufahrt)
+- **Abwasser:** Exposé nennt **2 Purator-Kleinkläranlagen** (biologisch). Im Originalplan waren 2 Senkgruben nördlich eingezeichnet — wurden offenbar modernisiert.
+- **Nutzbar für uns (als Käufer von Top 1 + 3/4/5):** nur der Teil der NICHT zu Top 2 gehört, geschätzt ~35 m² (Keller + GER + Trafo) plus Mitnutzung an Gemeinschaftsanlagen (Wasserspeicher, Kläranlagen).
 
 ### Rohdachboden (~400 m² Fläche)
 - Aktuell **nicht ausgebaut**, aber Anschlüsse vorhanden
@@ -141,19 +146,73 @@ Die Wärmeverluste verteilen sich im Ist-Zustand wie folgt (Transmissions-Leitwe
 | 7 | Holzriegel-Decke | 36 W/K | schon OK, nicht prioritär |
 | 8 | Kellerdecke | 26 W/K | **Quick-Win:** Unterseitendämmung 14 cm |
 | — | Wärmebrücken | 56 W/K | bei Detailplanung |
-| — | Lüftung | 532 W/K | Luftdichtheit + evtl. KWL |
+| — | Lüftung | 532 W/K | Luftdichtheit (Fenster + Anschlüsse) — KWL bewusst NICHT geplant (Gruppen-Entscheidung 2026-04-23: Almlage, Fensterlüftung reicht) |
 
 **Realistisches Ziel nach umfassender Sanierung:** LT von 617 auf ~250–300 W/K → HWB von 188 auf **80–100 kWh/m²a** (Klasse C). Heizkosten-Reduktion 50-60 %.
 
-## Technik
+## Technik (Detail aus EA 2017)
 
-- **Heizung:** Öl-Zentralheizung, 6.000 L Tank im Keller, Baujahr 1992 → **technisches Ende erreicht**, Tauschempfehlung: Wärmepumpe (JAZ 3,5) oder Pellets/Hackschnitzel (für Alpenlage und Biomasse-Nähe oft sinnvoller).
-- **Warmwasser:** Über Ölkessel.
-- **Wasser:** Regenwasser ~40.000 L in 4 Speicherkammern mit UV-Anlage.
-- **Abwasser:** 2 Purator-Kläranlagen + 2 ältere Senkgruben außen.
-- **Strom:** EVN-Trafo, eigener Elektronikraum 7 m² — auf Liftbetrieb dimensioniert, für Wohnnutzung überdimensioniert.
-- **Lüftung:** reine Fensterlüftung, kein KWL.
-- **PV:** keine; Walmdach mit großer SO/SW-Fläche geeignet.
+### Heizung
+- **Typ:** Öl-Zentralheizung, Standardkessel, **gebäudezentral im Heizraum EG** (nicht im Keller!)
+- **Kessel-Baujahr:** 1978-1994 (lt. EA-Eingabe), **technisches Ende erreicht**
+- **Brennstoff:** Heizöl Extra leicht, **6.000 L Tank**
+- **Nennwärmeleistung:** **34,92 kW** (Default-Wert) → bei Heizlast **41,2 kW** möglicherweise **unterdimensioniert**
+- **Wirkungsgrad:** η_100% = 85,1 % (moderner Brennwertkessel: 98 %)
+- **Modulierung:** keine (Ein-/Aus-Kessel)
+- **Kein Pufferspeicher!**
+- **Regelung:** Heizkörper-Ventile MANUELL (keine Thermostatventile)
+- **Systemtemperatur:** 60/35 °C (Mitteltemperatur, nicht Niedertemperatur)
+- **Heizöl-Verbrauch:** ~**10.150 L/Jahr** (Raumheizung + Warmwasser)
+
+### Verteilung / Hilfsenergie
+- **Verteilleitungen:** 21,95 m, NICHT gedämmt, im unkonditionierten Bereich
+- **Steigleitungen:** 30,10 m, 1/3 gedämmt
+- **Anbindeleitungen:** **210,71 m, NICHT gedämmt** — erheblicher Verlust!
+- **Ölpumpe:** 698 W (Default, vermutlich überschätzt), **Umwälzpumpe:** 78 W
+
+### Warmwasser
+- Kombiniert mit Raumheizung (läuft über Ölkessel)
+- **Indirekt beheizter Speicher 527 L** (Baujahr 1986-1993)
+- Standort laut EA: **"nicht konditionierter Bereich"** (zu verifizieren — dies wäre ungünstig)
+- **Standby-Verlust:** 2,98 kWh/d = **1.088 kWh/a**
+- Zirkulation: keine; Stichleitungen 18,06 m Stahl (2,42 W/m)
+
+### Wasserversorgung
+- **Keine Anbindung an öffentliches Netz** — Eigenversorgung!
+- Exposé: "Regenwassertanks ~40.000 L mit UV-Anlage"
+- Lageplan: "**Q**" (mutmaßlich Quelle) auf dem Grundstück → evtl. zusätzliche Quellfassung
+- UV-Anlage, Wartungszustand unbekannt
+
+### Abwasser
+- **2 Purator-Kleinkläranlagen** (laut Exposé) — biologische Kleinkläranlage
+- Im Originalplan waren 2 Senkgruben eingezeichnet → wurden offenbar modernisiert
+- Laufende Wartung und Eigenüberwachung erforderlich (wasserrechtliche Bewilligung)
+
+### Strom
+- **EVN-Trafostation** 7 m³ im eigenen Raum im Keller (ehem. Liftversorgung) — möglicherweise Dienstbarkeit EVN
+- **Stromverteiler:** Im EA 2017 als „nicht am Stand der Technik" angemerkt (FI-Schalter, Überspannungsschutz). **Befund Gruppe 2026-04-23: Verteiler ist in Ordnung** — der EA-Hinweis war eine ältere Standard-Empfehlung; vor Ort ist die Verteilung tauglich. Bei DG-Ausbau zu mehreren Wohneinheiten werden trotzdem eigene Unterverteiler pro Top nötig (Teil des DG-Ausbaus, nicht Pflicht-Sanierung).
+
+### Lüftung
+- **Reine Fensterlüftung**, hohe natürliche Infiltration (Luftwechselrate 2,0 1/h)
+- Keine KWL vorhanden — und auch keine geplant (Gruppen-Entscheidung 2026-04-23: Almlage mit guter Außenluftqualität, Fenster-/Stoßlüftung ist hier ausreichend, KWL spart die Heizenergie nicht im Verhältnis zur Investition).
+
+### Besonderheiten
+- **Offener Kamin vorhanden** (laut EA-Anmerkung) — Ort unklar, vmtl. Gastraum
+- **Kein Pufferspeicher** — bei Umstieg auf Biomasse/Wärmepumpe zwingend nachzurüsten
+
+### PV, Solar
+- **Keine** — Walmdach mit SO/SW-Fläche gut geeignet, ca. 100-150 m² belegbar
+
+## ⚠️ Kritische Befunde
+
+1. **Feuchteschaden am Dachstuhl** (EA 2017, wörtlich): "Die Feuchtigkeit von der Gaststube legt sich derzeit auf der Schalung vom Dachstuhl ab." → **BEI BESICHTIGUNG PRÜFEN**. 9 Jahre ohne Behebung = Risiko für Schimmel/Fäulnis.
+2. ~~Elektro-Verteiler nicht am Stand der Technik~~ — **entschärft 2026-04-23 (Befund Gruppe vor Ort: ist in Ordnung).**
+3. **Heizkessel hat das Lebensende erreicht** (Bj. 1978-1994), außerdem unterdimensioniert.
+4. **Ungedämmte 210 m Heizungs-Anbindeleitungen** → Quick-Win mit Amortisation 2-3 Jahre.
+5. **Vorkaufsrechte von 12 Personen** auf allen verkauften Tops → Transaktionsrisiko.
+6. **Garage TOP 2 wird mitgekauft** (entschärft 2026-04-23, 20.000 € kalkuliert, separater KV mit EIBL Lifte) — Verhandlungspreis noch offen, Altlasten-Check empfohlen.
+
+Siehe `knowledge/rote-flaggen.md` für Details und Kostenrisiken.
 
 ## Fotos aus Energieausweis
 

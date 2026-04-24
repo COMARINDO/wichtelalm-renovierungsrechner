@@ -6,7 +6,7 @@
 2. ~~**Superädifikat** auf Gst .94 (1123/1957): Was ist das konkret?~~ **Geklärt durch Lageplan:** Bergstation des ehemaligen Eibl-Sessellifts. **Neue Fragen:** (a) Steht die Bergstation noch? (b) Wer ist Eigentümer des Superädifikats (vermutlich EIBL Lifte Türnitz GmbH)? (c) Gibt es Rückbaupflichten nach Liftabbau? (d) Beeinträchtigt es die Nutzung unseres Gst .94 (immerhin nur 20 m²)?
 3. **Benützungsbeitrag Güterweg:** Wie hoch p.a.? Gibt es eine Vereinbarung?
 4. **WEG-Vereinbarung** (TZ 684/1996): Text beschaffen und prüfen (Aufteilung der Aufwendungen mit EIBL Lifte)
-5. **Garage top 2 (EIBL):** Gibt es Nutzungseinschränkungen oder Servituten bzgl. dieser Garage? Zufahrt gemeinsam?
+5. **Garage TOP 2 (EIBL):** Wird mitgekauft (Gruppen-Entscheidung 2026-04-23, 20.000 € kalkuliert). Noch offen: konkreter Verkaufspreis mit EIBL Lifte verhandeln (realistisch 15.000–40.000 €); sind Dienstbarkeiten/Wegrechte in TOP 2 eingetragen, die beim Eigentümerwechsel bestehen bleiben? EVN-Trafostation — liegt sie rechtlich in TOP 2? Dann ev. Mietverhältnis mit EVN übernehmen.
 6. **Dienstbarkeiten auf 482/4 für 482/5:** Wer ist Eigentümer von 482/5? Wie stark wird die Nutzung des Gartens/Grundstücks eingeschränkt?
 
 ## Gebäude
@@ -29,7 +29,7 @@
 19. **Regenwasserversorgung:** 40.000 L Tank — reicht das ganzjährig für welche Nutzergruppe? Auslegung auf 4-6 Personen Vollzeit oder Gastronomie?
 20. **UV-Anlage:** Funktionsfähig? Trinkwasserqualität nach langer Standzeit?
 21. **Purator Kläranlagen (2 Stück):** Kapazität EW? Behördliche Bewilligung aktuell? Wartungsverträge? Warum noch zusätzlich 2 alte Senkgruben?
-22. **Elektrik:** Zustand der Verteilung? EVN-Trafo wurde für Lift-Versorgung hochgerüstet → kann für Wohnnutzung zurückgebaut werden (Kostenersparnis Grundgebühr)?
+22. **Elektrik:** Zustand der Verteilung — **erledigt 2026-04-23 (Gruppe vor Ort: Verteiler ist in Ordnung)**. Offen bleibt: EVN-Trafo wurde für Lift-Versorgung hochgerüstet → kann für Wohnnutzung zurückgebaut werden (Kostenersparnis Grundgebühr)?
 23. **Internet/Mobilfunk:** Welcher Empfang? LTE/5G? Glasfaser geplant?
 24. **Winterliche Erreichbarkeit:** Wird der Güterweg geräumt?
 
@@ -54,5 +54,5 @@
 35. **Zielausbaustand** Dachgeschoss (Anzahl Schlafplätze, Bäder)?
 36. **Ganzjahresnutzung oder Saisonal**?
 37. **Anzahl Miteigentümer** in unserer Gruppe und Anteilsschlüssel?
-38. **Heizungssystem-Entscheidung:** Wärmepumpe (Luft-Wasser/Sole) oder Pellets/Hackschnitzel? Bei Alpenlage mit Hackschnitzel-Nähe und bestehenden Kaminzug oft Biomasse-Lösung sinnvoller.
+38. **Heizungssystem-Entscheidung (vorläufig entschieden 2026-04-23):** Hackschnitzel empfohlen (autark auf 950 m, keine Zuliefer-Abhängigkeit im Winter) oder Stückholz (bei eigenem Holz); Sole-WP mit Tiefenbohrung nur nach thermischer Sanierung als Alternative. Pellets und Luft-WP entfallen. Offen bleibt: Eigener Wald/Hackgut-Versorgung vor Ort? Lagerraum-Standort (30–50 m³)?
 39. **PV-Ausbau** (Walmdach SO/SW): Volleinspeisung oder Eigenverbrauch? Pufferspeicher/Batterie?
