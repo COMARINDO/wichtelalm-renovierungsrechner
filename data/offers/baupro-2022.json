@@ -1,0 +1,361 @@
+{
+  "$schema": "Original-Angebot der Firma BauPro GmbH (Wien) vom 04.10.2022 für den Vollumbau der Wichtlalm zu 10 Wohneinheiten + Seminarraum im Spitzboden. Alle Preise netto, Preisbasis 2022. Eskalation auf 2026: +15% (User-Vorgabe).",
+  "provider": {
+    "company": "BauPro — Gesellschaft für Bauprojektentwicklung und Realisierung GmbH",
+    "address": "Webgasse 29, TOP 1, 1060 Wien",
+    "uid": "ATU63743907",
+    "phone": "+43 1 920 37 28",
+    "email": "office@bauproreal.at",
+    "bank": "Sparkasse NÖ - Mitte West AG, BIC SPSPAT21XXX, IBAN AT26 2025 6000 0092 2120"
+  },
+  "document": {
+    "type": "Kostenschätzung der Bau- und Baunebenkosten",
+    "title": "Umbau des Bestandsobjektes Haus Wichtl Alm",
+    "project": "KG Schildbachrotte, GST 477/11, EZ 43",
+    "dateCreated": "2022-10-04",
+    "source": "docs/berechnungen/BauPro-Kalkulation.pdf (+ BauPro-EG-OG.pdf Grundrisse + BauPro-Spitzboden.pdf)"
+  },
+  "concept": {
+    "summary": "Vollumbau des gesamten Bestandes zu 10 Wohneinheiten (5 EG + 5 DG) + Seminarraum 54 m² im Spitzboden. Gaststätten-Nutzung wird vollständig aufgegeben. Innendämmung statt WDVS an Blockwänden; Gauben werden neu errichtet; Wasseraufbereitung Benckiser-System, Luftwärmepumpe statt Öl.",
+    "totalUnits": 10,
+    "totalGrossLivingArea_m2": 577.11,
+    "additionalSeminarRoom_m2": 54,
+    "balconyArea_m2": 20.9,
+    "terraceArea_m2": 116,
+    "variant": "1. Variante mit 2. WE (vermutlich zwei Wohneinheiten im Spitzboden alternativ)",
+    "planNote": "Gaubenausbau (5 Stk), Wärmedämmverbundsystem Massivteil 22 cm EPS F-PLUS, Innendämmung Holzblock 22 cm Steinwolle + GKPL, Kunststoff-Fenster 3-fach Uw 0,8 (Holzfenster nur als Aufpreis, 18+11 m²), Lärchenbelag Terrassen, Luftwärmepumpe ersetzt Öl, kompletter Wasseraufbereitungs-Neubau."
+  },
+  "units": {
+    "eg": [
+      { "top": "1",  "wohnflaeche_m2": 70.20, "balkon_m2": 0,    "terrasse_m2": 64,  "terrasse50pc": 0, "terrasse20pc": 12.80, "note": "West-Block, 2 Zimmer á 28,85 m² + Zimmer/Küche" },
+      { "top": "2",  "wohnflaeche_m2": 59.93, "balkon_m2": 0,    "terrasse_m2": 14,  "terrasse50pc": 0, "terrasse20pc": 7.00,  "note": "Blockbau, Zimmer 11,80 + Zimmer/Küche 38,28" },
+      { "top": "3",  "wohnflaeche_m2": 47.35, "balkon_m2": 0,    "terrasse_m2": 16,  "terrasse50pc": 0, "terrasse20pc": 8.00,  "note": "Zimmer/Küche 37,10 + Vorr. + DU/WC 4,55" },
+      { "top": "4",  "wohnflaeche_m2": 65.70, "balkon_m2": 0,    "terrasse_m2": 22,  "terrasse50pc": 0, "terrasse20pc": 11.00, "note": "Zimmer 30,35 + Zimmer 15,60 + DU/WC 4,55" },
+      { "top": "5",  "wohnflaeche_m2": 44.10, "balkon_m2": 0,    "terrasse_m2": 0,   "terrasse50pc": 0, "terrasse20pc": 0,     "note": "Büro 24,35 + Tee-Küche 10,90 — quasi Gemeinschaft/Seminar-Vorbereich; ehemaliger Damen/Herren-WC-Bereich bleibt erhalten" }
+    ],
+    "dg": [
+      { "top": "6",  "wohnflaeche_m2": 61.90, "balkon_m2": 4.40, "terrasse_m2": 0, "balkon50pc": 2.20, "note": "Zimmer 31,50 + Zimmer 15,40 + Dusche 4,20 + WC 1,70" },
+      { "top": "7",  "wohnflaeche_m2": 68.05, "balkon_m2": 4.60, "terrasse_m2": 0, "balkon50pc": 2.30, "note": "Zimmer 24,80 + Zimmer 19,50 + Kammer 8,80 + DU/WC" },
+      { "top": "8",  "wohnflaeche_m2": 45.50, "balkon_m2": 5.50, "terrasse_m2": 0, "balkon50pc": 2.75, "note": "Zimmer 24,80 + DU/WC 4,00 + Kochnische" },
+      { "top": "9",  "wohnflaeche_m2": 62.85, "balkon_m2": 6.40, "terrasse_m2": 0, "balkon50pc": 3.20, "note": "Zimmer 1 27,60 + Zimmer 2 11,55 + AR 6,90 + DU/WC" },
+      { "top": "10", "wohnflaeche_m2": 51.53, "balkon_m2": 0,    "terrasse_m2": 0, "balkon50pc": 0,    "note": "Zimmer 25,48 + Zimmer 17,75 + DU/WC + Kochni" }
+    ],
+    "spitzboden": {
+      "seminarraum_m2": 54,
+      "note": "Fläche ermittelt ab 1,50 m Raumhöhe. Plus Tee-Küche, WCs, Garderobe. Im Schnitt: +6,15 m Höhe über EG-Boden.",
+      "heightDimensions_cm": { "firstseitig_cm": 290, "traufseitig_cm": 150, "dachueberstand_cm": 100 }
+    }
+  },
+  "positions": [
+    {
+      "pos": 1,
+      "section": "EG-Ausbau",
+      "name": "EG-Ausbau",
+      "description": "Heizestrich · Haustechnik wassergeführte FBH · Sanitärgegenstände System Laufen · Fenster und Balkontüren KUNSTSTOFF 3-fach Uw 0,8 · Innentüren Füllungstüre weiß · WE-Türe WK2 EI2 30 43 dB · Wand- und Bodenbeläge Fertigparkett und Technostein",
+      "quantity": 287.27,
+      "unit": "m²",
+      "unitPrice_eur": 1200,
+      "total_eur": 344724
+    },
+    {
+      "pos": 2,
+      "section": "EG-Ausbau",
+      "name": "Holzfenster Aufpreis EG gegenüber Kunststoff",
+      "description": "Aufpreis für Holzfenster statt Kunststoff (nur gemittelt berechnet)",
+      "quantity": 18,
+      "unit": "m²",
+      "unitPrice_eur": 550,
+      "total_eur": 9900
+    },
+    {
+      "pos": 3,
+      "section": "EG-Innendämmung",
+      "name": "EG - Innendämmung Blockwand",
+      "description": "Holzblock bestand massiv 17 cm · Steinwolle 22 cm · Dampfbremse · GKPL 2×1,5 cm (Brandschutz) · Installation Ebene 5 cm · GKPL 1,5 cm",
+      "quantity": 110,
+      "unit": "m²",
+      "unitPrice_eur": 180,
+      "total_eur": 19800
+    },
+    {
+      "pos": 4,
+      "section": "EG-Terrassen",
+      "name": "EG-Terrassen Aufbau",
+      "description": "Feuchtigkeitsisolierung · Wandhochzug · Randverblechung · Lärchenbelag",
+      "quantity": 116,
+      "unit": "m²",
+      "unitPrice_eur": 350,
+      "total_eur": 40600
+    },
+    {
+      "pos": 5,
+      "section": "EG-Terrassen",
+      "name": "EG-Terrassen Geländer und Spengler mit Rinne",
+      "quantity": 55,
+      "unit": "lfm",
+      "unitPrice_eur": 450,
+      "total_eur": 24750
+    },
+    {
+      "pos": 6,
+      "section": "DG-Ausbau",
+      "name": "DG-Ausbau",
+      "description": "Heizestrich · Haustechnik wassergeführte FBH · Sanitärgegenstände System Laufen · Fenster und Balkontüren Kunststoff 3-fach Uw 0,8 · Innentüren Füllungstüre weiß · WE-Türe WK2 EI2 30 43 dB · Wand- und Bodenbeläge Fertigparkett und Technostein",
+      "quantity": 289.83,
+      "unit": "m²",
+      "unitPrice_eur": 1650,
+      "total_eur": 478220
+    },
+    {
+      "pos": 7,
+      "section": "DG-Ausbau",
+      "name": "Holzfenster Aufpreis DG gegenüber Kunststoff",
+      "quantity": 11,
+      "unit": "m²",
+      "unitPrice_eur": 550,
+      "total_eur": 6050
+    },
+    {
+      "pos": 8,
+      "section": "DG-Innendämmung",
+      "name": "DG - Innendämmung Holzblock Außenwände",
+      "description": "Holzblok bestand massiv 17 cm · Steinwolle 22 cm · Dampfbremse · GKPL 2×1,5 cm (Brandschutz) · Installation Ebene 5 cm · GKPL 1,5 cm",
+      "quantity": 60,
+      "unit": "m²",
+      "unitPrice_eur": 180,
+      "total_eur": 10800
+    },
+    {
+      "pos": 9,
+      "section": "Dach",
+      "name": "Dachdämmung Schrägdach",
+      "description": "Innensparrendämmung Steinwolle 30 cm (GKPL in eigener Position)",
+      "quantity": 204,
+      "unit": "m²",
+      "unitPrice_eur": 85,
+      "total_eur": 17340
+    },
+    {
+      "pos": 10,
+      "section": "Dach",
+      "name": "DG-Aufpreis Gauben Satteldach 1,60×1,60",
+      "description": "Zimmermann 6.500 € + Spengler/Dachdecker 1.200 € = 7.700 €/Stk. 5 Gauben.",
+      "quantity": 5,
+      "unit": "Stk",
+      "unitPrice_eur": 7700,
+      "total_eur": 38500
+    },
+    {
+      "pos": 11,
+      "section": "DG-Balkone",
+      "name": "Balkone DG — Geländer und Bodenbelag",
+      "quantity": 20.90,
+      "unit": "m²",
+      "unitPrice_eur": 1800,
+      "total_eur": 37620
+    },
+    {
+      "pos": 12,
+      "section": "Allgemein",
+      "name": "Allgemeinflächen EG und DG",
+      "description": "Stiegenhaus, Gänge, Flure — Gestaltung",
+      "quantity": 65.18,
+      "unit": "m²",
+      "unitPrice_eur": 300,
+      "total_eur": 19554
+    },
+    {
+      "pos": 13,
+      "section": "Fassade",
+      "name": "Holzblockfassade EG — h=50 cm Vorsatz für Feuchtigkeitsabdichtung",
+      "description": "Vorsatz zur Feuchtigkeits-Abdichtung im Schwellenbereich · Betonplatte Yutong · Elastomer-Abdichtung Hochzug · Verblechung",
+      "quantity": 40,
+      "unit": "lfm",
+      "unitPrice_eur": 250,
+      "total_eur": 10000
+    },
+    {
+      "pos": 14,
+      "section": "Fassade",
+      "name": "Baukörper Massivbau / Ziegelfassade EG und DG (WDVS)",
+      "description": "Wärmedämmverbundsystem · Austrotherm EPS F-PLUS 22 cm · Netzung und 2 mm Reibputz · inkl. Gerüstung",
+      "quantity": 310,
+      "unit": "m²",
+      "unitPrice_eur": 165,
+      "total_eur": 51150
+    },
+    {
+      "pos": 15,
+      "section": "Fassade",
+      "name": "Sichtholzschalung unter Krüppelwalmdach auf WDF-System",
+      "description": "Appliziert, zwei Fassadenseiten",
+      "quantity": 28,
+      "unit": "m²",
+      "unitPrice_eur": 160,
+      "total_eur": 4480
+    },
+    {
+      "pos": 16,
+      "section": "Kamine",
+      "name": "Kamine neu, Fertigteil System Schidel",
+      "description": "Kamine EG 5 Stk × 48 lfm + Kamine DG 5 Stk × 30 lfm = 78 lfm gesamt",
+      "quantity": 78,
+      "unit": "lfm",
+      "unitPrice_eur": 280,
+      "total_eur": 21840
+    },
+    {
+      "pos": 17,
+      "section": "Kamine",
+      "name": "Kaminköpfe",
+      "quantity": 10,
+      "unit": "Stk",
+      "unitPrice_eur": 800,
+      "total_eur": 8000
+    },
+    {
+      "pos": 18,
+      "section": "Dach",
+      "name": "Dachflächenadaption nach Kamin- und Gaubeneinbau",
+      "quantity": 1,
+      "unit": "Pauschal",
+      "unitPrice_eur": 18000,
+      "total_eur": 18000
+    },
+    {
+      "pos": 19,
+      "section": "Dach",
+      "name": "Dachfläche Gesamt — Übersteigung und Ausbesserungen",
+      "quantity": 510,
+      "unit": "m²",
+      "unitPrice_eur": 20,
+      "total_eur": 10200
+    },
+    {
+      "pos": 20,
+      "section": "Haustechnik",
+      "name": "Wasseraufbereitung System Benckiser o.ä.",
+      "description": "Sammelbehälter mit Trinkwasser-Aufbereitungssystem · Sammelbehälter für Gebrauchswasser · Getrenntes Zuleitungssystem",
+      "quantity": 1,
+      "unit": "Pauschal",
+      "unitPrice_eur": 120000,
+      "total_eur": 120000
+    },
+    {
+      "pos": 21,
+      "section": "Haustechnik",
+      "name": "Luftwärmepumpe",
+      "description": "Aufstellung auf Betonsockel an der Gebäude-Rückseite",
+      "quantity": 1,
+      "unit": "Pauschal",
+      "unitPrice_eur": 65000,
+      "total_eur": 65000
+    },
+    {
+      "pos": 22,
+      "section": "Haustechnik",
+      "name": "Anschlussregelung und Steigleitungen",
+      "quantity": 1,
+      "unit": "Pauschal",
+      "unitPrice_eur": 18000,
+      "total_eur": 18000
+    }
+  ],
+  "totals_2022": {
+    "sumPositions_eur": 1374528,
+    "note_sumPositions": "Summe aller 22 Positionen (ohne Photovoltaik)",
+    "zuschlagGeographisch_rate": 0.05,
+    "zuschlagGeographisch_eur": 68726,
+    "zuschlagGeographisch_description": "Zuschlag für erschwerte geografische Bedingungen (Alpenlage, Güterweg)",
+    "sumBauInklZuschlag_eur": 1443254,
+    "nebenkosten_rate": 0.15,
+    "nebenkosten_eur": 216488,
+    "nebenkosten_description": "Architekt (Entwurf, Einreichplanung, Ausführungsplanung, Kostenermitteln, Vergabe) + Fachplaner Statik, Bauphysik, HKLS, E-Planung",
+    "grandTotal_netto_eur": 1659742,
+    "vat_rate": 0.20,
+    "vat_eur": 331948,
+    "grandTotal_brutto_eur": 1991690,
+    "pricePerM2_NeubauEquivalent_eur": 2600,
+    "pricePerM2_NeubauEquivalent_basis": "1.659.742 € / 631 m² (Wohnfläche + Seminar) = 2.631 €/m² Vollbaupreis netto — sehr günstig im Vergleich zu Neubau-Mehrfamilienhaus (3.500-5.000 €/m²)"
+  },
+  "escalation_to_2026": {
+    "rate": 0.15,
+    "basis": "User-Vorgabe: realer Baupreis-Anstieg 2022 → 2026 konservativ +15%. Tatsächliche Baupreis-Entwicklung AT laut Statistik Austria Baupreisindex Hochbau: 2022 Mittel 122,7 · 2026 Prognose ~141 (Basis 2020 = 100) = +15 %. Konsistent mit User-Vorgabe.",
+    "sumPositions_2026_eur": 1580707,
+    "zuschlagGeographisch_2026_eur": 79035,
+    "sumBauInklZuschlag_2026_eur": 1659742,
+    "nebenkosten_2026_eur": 248961,
+    "grandTotal_netto_2026_eur": 1908703,
+    "vat_2026_eur": 381741,
+    "grandTotal_brutto_2026_eur": 2290444,
+    "note": "Alle Positionen linear +15%. Tatsächlich sind manche Positionen stärker (Holzbau, Fassade), andere schwächer (Pauschalen) gestiegen — für die erste Kalkulation nehmen wir die User-Vorgabe +15% pauschal. Feinjustierung später nach realem Angebots-Einholen möglich."
+  },
+  "notOnBid": [
+    "Photovoltaik-Anlage",
+    "Kläranlage / Abwasser (unklar ob in Pauschale Wasseraufbereitung enthalten)",
+    "Küchen-Innenausstattung je Wohneinheit",
+    "Mobiliar / Einrichtung",
+    "Außenanlagen / Gartengestaltung",
+    "Zufahrt / Güterweg-Ertüchtigung",
+    "Grundstück, Kaufnebenkosten",
+    "Behördenverfahren, Einreichgebühren",
+    "Finanzierungskosten",
+    "Risikoreserve (empfohlen +10% bei Altbau)"
+  ],
+  "ourAdaptations": [
+    {
+      "topic": "Blockwand-Dämmung außen statt innen",
+      "status": "beschlossen",
+      "decisionDate": "2026-04-23",
+      "changeType": "replaced",
+      "affectedPositions": [3, 8],
+      "baupro_original_2022_eur": 30600,
+      "baupro_original_2026_eur": 35190,
+      "our_variant_2022_eur": 46750,
+      "our_variant_2026_eur": 53763,
+      "delta_2022_netto_eur": 16150,
+      "delta_2026_netto_eur": 18573,
+      "rationale": "Innendämmung ist bei Holzblockbau bauphysikalisch problematisch (Tauwasser-Risiko hinter Dampfbremse, Holz trocknet nicht mehr nach außen, Schimmelgefahr). Zudem Wohnflächen-Verlust ~30 cm × Wandlänge pro Raum. Stattdessen hinterlüftete Holzvorhangfassade (Holzfaser 22 cm + Lattung + Lärchenschalung vorgehängt). Alte Blockbohlen bleiben konstruktiv geschützt, Ästhetik bleibt alpin-Holz.",
+      "newPositionId": "m-aw-block-aussend-vorhang",
+      "reference": "knowledge/entscheidungen.md#blockwand-daemmung"
+    },
+    {
+      "topic": "Fenster: Holz-Alu außen, teilweise bodentief (Oberkante bleibt)",
+      "status": "beschlossen",
+      "decisionDate": "2026-04-23",
+      "changeType": "upgraded",
+      "affectedPositions": [9, 15],
+      "baupro_original_2022_eur": 29726,
+      "baupro_original_2026_eur": 34185,
+      "our_variant_2026_eur": 63274,
+      "delta_2026_netto_eur": 29089,
+      "delta_2026_brutto_eur": 34907,
+      "rationale": "BauPro-Grundvariante Pos. 9 ist Kunststoff 3-fach Uw 0,8 (22.800 € 2026). Pos. 15 rüstet nur EG (18 m²) auf Holzfenster nach (+11.385 €). Wir entscheiden uns für Holz-Alu komplett: innen Lärche, außen Alu pulverbeschichtet. Zusätzlich werden 7 ausgewählte Fenster (Wohn-/Gastraum) NACH UNTEN bis zum Fußboden verlängert — Oberkante (Sturz) bleibt, kein Sturz-Einbau, keine Statik-Prüfung.",
+      "costComponents": {
+        "material_holzalu_komplett_eur": 45100,
+        "bodentief_aufpreis_7stk_eur": 12600,
+        "zusaetzliche_glasflaeche_ca_4m2_eur": 5574
+      },
+      "newPositionIds": ["m-fenstertausch-3fach", "m-fenster-raumhoch"],
+      "reference": "knowledge/entscheidungen.md#fenster"
+    }
+  ],
+  "adaptedTotals_2026": {
+    "note": "Summen nach Anwendung unserer Adaptionen (Außendämmung Blockwand statt innen + Fenster Holz-Alu teils bodentief)",
+    "grandTotal_netto_2026_eur": 1956365,
+    "grandTotal_brutto_2026_eur": 2347638,
+    "basis": "1.908.703 € BauPro-Original-Eskalation + 18.573 € Delta Block-Außen + 29.089 € Delta Fenster Holz-Alu/bodentief = 1.956.365 € netto",
+    "deltas_breakdown": [
+      { "topic": "Blockwand außen statt innen",       "delta_netto_eur": 18573 },
+      { "topic": "Fenster Holz-Alu + teils bodentief", "delta_netto_eur": 29089 }
+    ]
+  },
+  "openQuestions": [
+    "Wurde die WEG-Aufteilung für 10 Tops mit den bestehenden 5 Tops abgestimmt? Aktuell grundbücherlich nur 5 Tops — das müsste bei Realisierung neu parzelliert werden.",
+    "Ist die Wasseraufbereitung 120.000 € realistisch? Laut Exposé existieren UV-Anlage und 40.000 L Tanks bereits — hier werden ggf. Teile ersetzt oder komplett neu.",
+    "Luftwärmepumpe 65.000 € auf 950 m Seehöhe (NICHT 461 m wie ursprünglich angenommen — korrigiert 2026-04-23): Norm-Außentemperatur realistisch -18 bis -20 °C, JAZ Luft-Wasser-WP wird ≤ 2,5 sein. Auf dieser Höhenlage ist Luft-WP als Primärheizung technisch ungünstig; entweder Sole-WP mit Tiefenbohrung (+15 k) oder Hackschnitzel (Gruppen-Entscheidung, da Pellets-Lieferung bergauf im Winter kritisch).",
+    "Kläranlage / Abwasser fehlt in der Position. Ist das in der Benckiser-Wasseraufbereitungs-Pauschale mitgedacht?",
+    "Gauben 5 Stk (38.500 € Rohbau + 18.000 € Dachadaption): Schildbachrotte hat strengen Ortsbildschutz für Almhütten — vor Beauftragung mit Baubehörde Türnitz und Ortsbildkommission abklären, ob 5 große Satteldach-Gauben überhaupt bewilligungsfähig sind. Alternativen siehe Gruppen-Tabelle (data/offers/gruppe-2026.json#sections.gauben): Variante B (3 Gauben Kompromiss, ~49 k) oder Variante C (6 Velux statt Gauben, ~8,7 k → spart 80 k gegenüber A).",
+    "Statik-Prüfung Decken für Wohnlast (275 kg/m²) — BauPro hat das offensichtlich angenommen, aber Statikbefund nicht beigelegt."
+  ]
+}

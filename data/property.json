@@ -24,7 +24,8 @@
   "location": {
     "latitude": null,
     "longitude": null,
-    "altitude_m": 461,
+    "altitude_m": 950,
+    "altitude_note": "950 m Seehöhe — echte Almlage am Eibl-Berg. Kritische Implikation für Bauphysik: Norm-Außentemperatur realistisch -18 bis -20 °C (statt -15,8 im Energieausweis, der auf Talklima Türnitz beruht), Heizgradtage ~4.000+ Kd, Schneelastzone 3-4 (ÖNORM B 1991-1-3). Zufahrt nur über Güterweg, Winterpause November–März typisch.",
     "exposure": "Bergblick, Fernblick, Grünblick; absolute Ruhelage; Hauptansicht Südost/Südwest (Terrassenseite)",
     "access": "Güterweg mit Benützungsbeitrag; Realrecht des Gehens und Fahrens auf Gst 482/5 für Gst 477/11",
     "poi": {
@@ -76,18 +77,19 @@
   },
   "units": {
     "total": 5,
-    "forSale": ["top-1", "top-3", "top-4", "top-5"],
-    "notForSale": ["top-2"],
+    "forSale": ["top-1", "top-2", "top-3", "top-4", "top-5"],
+    "notForSale": [],
     "list": [
-      { "top": "1", "type": "Wohnung / Gasthaus / Geschäftslokal", "shares": "1116/1562", "owner": "Martin Schacherl",              "forSale": true  },
-      { "top": "2", "type": "Garage",                              "shares": "128/1562",  "owner": "EIBL Lifte Türnitz GmbH",        "forSale": false },
-      { "top": "3", "type": "Wohnung",                             "shares": "104/1562",  "owner": "Martin Schacherl",              "forSale": true  },
-      { "top": "4", "type": "Wohnung",                             "shares": "128/1562",  "owner": "Martin Schacherl",              "forSale": true  },
-      { "top": "5", "type": "Wohnung",                             "shares": "86/1562",   "owner": "Martin Schacherl",              "forSale": true  }
+      { "top": "1", "type": "Wohnung / Gasthaus / Geschäftslokal", "shares": "1116/1562", "owner": "Martin Schacherl",              "forSale": true,  "purchaseContract": "main"      },
+      { "top": "2", "type": "Garage",                              "shares": "128/1562",  "owner": "EIBL Lifte Türnitz GmbH",        "forSale": true,  "purchaseContract": "secondary", "purchasePrice_eur": 20000, "purchaseNote": "Zweiter, separater Kaufvertrag mit EIBL Lifte. 20.000 € sind kalkulatorische Annahme — verhandelbar (2026-04-23). Entscheidung der Gruppe: wird mitgekauft, damit die Liegenschaft 100 % in einer Hand ist (volle Anteile 1562/1562)." },
+      { "top": "3", "type": "Wohnung",                             "shares": "104/1562",  "owner": "Martin Schacherl",              "forSale": true,  "purchaseContract": "main"      },
+      { "top": "4", "type": "Wohnung",                             "shares": "128/1562",  "owner": "Martin Schacherl",              "forSale": true,  "purchaseContract": "main"      },
+      { "top": "5", "type": "Wohnung",                             "shares": "86/1562",   "owner": "Martin Schacherl",              "forSale": true,  "purchaseContract": "main"      }
     ],
     "totalShares": 1562,
-    "shareForSale": 1434,
-    "shareRatio": 0.9180
+    "shareForSale": 1562,
+    "shareRatio": 1.0,
+    "shareRatio_note": "Mit TOP 2 (Garage, 128/1562) werden ab 2026-04-23 100 % der Anteile erworben. Zwei Kaufverträge: Haupt-KV mit Martin Schacherl für TOP 1/3/4/5 (240.000 €) und Zusatz-KV mit EIBL Lifte für TOP 2 (20.000 € kalkuliert)."
   },
   "encumbrances": {
     "preemptionRights": [
@@ -117,6 +119,17 @@
     "price_eur": 240000,
     "pricePerM2_eur": 600,
     "seller": "Martin Schacherl, Markt 10, 3184 Türnitz",
+    "scope": "Haupt-Kaufvertrag TOP 1, 3, 4, 5 (1434/1562 Anteile)",
+    "secondaryPurchase": {
+      "target": "top-2",
+      "description": "Garage TOP 2, 128/1562 Anteile",
+      "seller": "EIBL Lifte Türnitz GmbH",
+      "price_eur_estimate": 20000,
+      "price_note": "Kalkulatorische Annahme der Gruppe vom 2026-04-23 — tatsächlicher Verkaufspreis noch nicht ausgehandelt. Realistisch 15.000–40.000 € je nach Verhandlung. Incidentalkosten (GrESt 3,5 %, Eintragung 1,1 %, ev. Maklerprovision) kommen zusätzlich dazu — ca. 1.000–1.500 € bei 20.000 €.",
+      "rationale": "Mit Ankauf der Garage hält die Gruppe 100 % der Anteile an der Liegenschaft. Vorteile: volle Entscheidungsgewalt in der Eigentümergemeinschaft, klare Leitungsführung (Strom zur Garage kommt über den Elektronikraum im Keller der Wichtelalm), keine dauerhafte Miteigentümer-Situation mit EIBL Lifte. Ohne Garage-Ankauf bleibt EIBL Miteigentümer (~8,2 % Stimmrecht, Einspruchsrecht bei größeren Sanierungen)."
+    },
+    "totalPurchaseCost_eur_estimate": 260000,
+    "totalPurchaseCost_note": "240.000 € Haupt-KV + 20.000 € Garage (kalkuliert). Netto vor Nebenkosten.",
     "incidentalCosts": {
       "realEstateTransferTaxRate": 0.035,
       "landRegistryFeeRate": 0.011,
@@ -124,7 +137,8 @@
       "brokerCommission_eur": 8640,
       "brokerCommissionIncludesVat": true,
       "brokerCommissionRate": 0.03,
-      "financingCosts_eur": null
+      "financingCosts_eur": null,
+      "secondaryPurchase_note": "Garage-Kauf (20.000 €): GrESt + Eintragung ~920 €. Maklerprovision wahrscheinlich nicht — Direktkauf von EIBL Lifte."
     },
     "broker": {
       "agency": "Campo Real",
@@ -132,11 +146,11 @@
       "phone": "+43 664 411 29 90",
       "email": "immo.teicher@camporeal.at",
       "objectNumber": "3302",
-      "note": "Doppelmakler; familiäres/wirtschaftliches Naheverhältnis zum Verkäufer hingewiesen"
+      "note": "Doppelmakler; familiäres/wirtschaftliches Naheverhältnis zum Verkäufer hingewiesen. Maklerauftrag bezieht sich nur auf den Haupt-KV mit Schacherl; Garage-Kauf wird direkt mit EIBL Lifte verhandelt."
     },
     "useType": "Gewerbe / Anlage",
     "inventory": "Geschäftseinrichtung",
-    "noteNebenkosten": "8.640 € inkl. 20% USt = 7.200 € netto (3% von 240.000 €)"
+    "noteNebenkosten": "8.640 € inkl. 20% USt = 7.200 € netto (3% von 240.000 €) — nur Haupt-KV"
   },
   "energy": {
     "hwb_kWh_m2a": 188.2,
@@ -149,8 +163,11 @@
     "CO2_kg_m2a": 104.6,
     "heatingType": "Öl-Zentralheizung",
     "heatingDegreeDays_Kd": 3766,
+    "heatingDegreeDays_Kd_note": "Wert aus Energieausweis 2017 vermutlich für Türnitz Tal (~500 m) erstellt. Für die tatsächliche Lage auf 950 m realistisch ~4.000–4.200 Kd (+8–12 %). Heizwärmebedarf entsprechend unterschätzt.",
     "normOutdoorTemperature_C": -15.8,
+    "normOutdoorTemperature_C_note": "Aus Energieausweis 2017. Für 950 m Seehöhe realistisch -18 bis -20 °C. Heizlast und Auslegung Wärmepumpe entsprechend ungünstiger als ausgewiesen.",
     "totalHeatLoad_kW": 41.2,
+    "totalHeatLoad_kW_note": "Aus EA 2017. Bei korrigierter Außentemperatur (-18 °C) wäre die Heizlast rechnerisch ~45–48 kW. Heizungsauslegung entsprechend größer planen.",
     "energyCertificateIssued": "2017-09-18",
     "energyCertificateValidUntil": "2027-09-17",
     "energyCertificateIssuer": "RoB Energie Beratung & Technik e.U. (Ronald Blamauer)",
@@ -161,5 +178,5 @@
     "closureReason": "Abbau der Liftanlage → Schließung",
     "builtNew": 1990
   },
-  "notes": "Dachgeschoß ist Rohdachboden (~400 m²) — großes Ausbaupotenzial für Zimmer/Apartments. Anschlüsse (Strom/Wasser/Abwasser) sind dort bereits vorgesehen. Die Garage top 2 gehört nicht zum Kaufobjekt (EIBL Lifte)."
+  "notes": "Dachgeschoß ist Rohdachboden (~400 m²) — großes Ausbaupotenzial für Zimmer/Apartments. Anschlüsse (Strom/Wasser/Abwasser) sind dort bereits vorgesehen. Die Garage TOP 2 wird ab 2026-04-23 mit-gekauft (separater Kaufvertrag mit EIBL Lifte, 20.000 € kalkuliert) — damit hält die Gruppe 100 % der Liegenschaftsanteile."
 }

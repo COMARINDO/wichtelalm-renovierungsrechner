@@ -1,4 +1,964 @@
 {
-  "$schema": "Katalog aller möglichen Sanierungs-/Renovierungsmaßnahmen. Einheitspreise netto in EUR.",
-  "measures": []
+  "$schema": "Katalog der möglichen Sanierungs- und Renovierungs-Maßnahmen. Einheitskosten in EUR netto inkl. Material + Lohn + einfache Nebenleistungen (Abdeckplanen, Container, Gerüst sofern nicht separat). Kosten-Bandbreiten (low/mid/high) bilden regionale Unterschiede und Qualitätsklassen ab. Preisbasis April 2026, gegen Marktrecherche (Daibau.at, MyHammer, WKO, Herstellerpreislisten) kalibriert.",
+  "priceLevel": "Österreich, Niederösterreich, Preisbasis April 2026",
+  "priceCalibrationDate": "2026-04-23",
+  "priceCalibrationSources": [
+    "Baupreisindex Statistik Austria (Q1 2026: +2,0 % yoy, Wohnhaus- und Siedlungsbau)",
+    "Baukostenindex 2023–2026: kumuliert +8,8 % zu 2022 — unsere BauPro-Eskalation mit +15 % enthält damit ~6 % Puffer für Auftragsgröße und regionale Lage",
+    "Daibau.at Baukostenrechner 2026 (Fassaden, Fenster, Holzfassaden)",
+    "MyHammer Preisradar Österreich 2026",
+    "Internorm / Josko / Gaulhofer Richtpreise Holz-Alu-Fenster 2026",
+    "Hargassner / ETA / Fröling Hackgut-Richtpreise 2026",
+    "WKO Stundensätze Regieleistungen 2026 (Monteur 70,66 €, Installateur 60–120 €, Baumeister bis 125 €)",
+    "Sanierungsoffensive.gv.at Infoblätter 2026 (Kesseltausch)",
+    "noe.gv.at Eigenheimsanierung Broschüre März 2026",
+    "EAG-Abwicklungsstelle / ÖMAG PV-Fördercalls 2026"
+  ],
+  "bergZuschlagFactor": 1.03,
+  "bergZuschlagRationale": "Wichtelalm liegt auf 950 m Seehöhe (echte Almlage am Eibl-Berg) mit Güterweg-Zufahrt. Baumaterialtransport per LKW oft über Umladen, Container-Stellung, Winterpause, Anfahrtswege. Nach Gruppen-Festlegung (2026-04-23) konservativ nur +3 % pauschal auf Tallagen-Richtpreise angesetzt — reale Zuschläge werden bereits bei Einholung der Angebote über regionale Handwerker berücksichtigt; dieser Faktor dient nur als minimaler Sicherheitspuffer für Logistik/Anfahrt.",
+  "bergZuschlagNote": "Geändert 2026-04-23 von 1.20 auf 1.03 auf Wunsch der Gruppe. Begründung: In den Preisen aus data/measures.json sind 2026er Richtwerte bereits enthalten, reale Alpin-Handwerker-Aufschläge (15–25 %) werden beim Angebotsvergleich sichtbar und sollen nicht doppelt im Rechner eingepreist sein.",
+
+  "eigenleistungHourlyRate_eur": 85,
+  "eigenleistungHourlyRateNote": "Aktualisiert 2026-04-23 nach WKO Regielohn-Übersicht 2026: Monteur 70,66 € (Elektro), Installateur 60–120 €, Zimmerer ~80–110 €, Baumeister Regie bis 125 €/h. Gewichteter Mittelwert quer über alle Gewerke ca. 85 €/h netto. Berg-Zuschlag für Anfahrt wird separat über bergZuschlagFactor geführt.",
+
+  "costCategoryDefaults": {
+    "huelle":   { "material_share": 0.45, "labor_share": 0.55, "eigenleistung_potential_share": 0.35, "note": "Dämmung-Verlegen + einfache Unterkonstruktion EL-geeignet; Gerüst, Anschlüsse, Putz, Abdichtung Profi." },
+    "heiz":     { "material_share": 0.70, "labor_share": 0.30, "eigenleistung_potential_share": 0.05, "note": "Heizung ist Fachbetrieb-Pflicht (Gewährleistung, Inbetriebnahme). Nur Hilfsarbeiten EL." },
+    "strom":    { "material_share": 0.60, "labor_share": 0.40, "eigenleistung_potential_share": 0.10, "note": "Abnahmepflicht durch Elektro-Konzessionärsbetrieb. PV-Montage Profi (Höhe, DC-Seite)." },
+    "wasser":   { "material_share": 0.65, "labor_share": 0.35, "eigenleistung_potential_share": 0.10, "note": "Wasser/Abwasser großteils Profi wg. Hygiene + Dichtheitsprüfung." },
+    "dg":       { "material_share": 0.45, "labor_share": 0.55, "eigenleistung_potential_share": 0.55, "note": "Innenausbau = klassischer Eigenleistungs-Bereich (Trockenbau, Maler, Bodenbelag, Sanitär-Vorbereitung)." },
+    "sonst":    { "material_share": 0.50, "labor_share": 0.50, "eigenleistung_potential_share": 0.45, "note": "Terrassen, einfache Instandsetzung, Innenarbeiten gut EL-geeignet." }
+  },
+  "costCategoryDefaultsNote": "Werte sind Richtwerte für Sanierung in Österreich. Einzelne Maßnahmen können via 'costBreakdown' überschrieben werden. Im Szenario-Rechner reguliert der Eigenleistungs-Slider den Anteil des realistisch eigenverantwortbaren Labor-Teils, der eingespart wird.",
+
+  "foerderungen": {
+    "note": "Stand April 2026 — nach Web-Recherche aktualisiert. WICHTIGSTE ÄNDERUNG: Der Bundes-Sanierungsbonus ist seit 02.02.2026 für NEUE Registrierungen GESCHLOSSEN (Budget erschöpft). Details siehe knowledge/foerderungen.md.",
+    "annahmen": {
+      "rechtsform": "privat",
+      "bundesland": "NÖ",
+      "einheiten": 1,
+      "nutzungsart": "privat, Hauptwohnsitz angenommen",
+      "eigenleistungs_wirkung_auf_foerderung": "im Rechner noch NICHT abgebildet — EL-Stunden sind NICHT förderfähig (nur Material zählt bei Eigenleistung), unser Modell überschätzt dort die Förderung leicht",
+      "berg_zuschlag_auf_foerderung": "wird angewendet — Fördertöpfe zahlen nur auf 'angemessene Kosten', Berg-Zuschlag wird meist nicht voll anerkannt. Macht Förderung ~5–10 % zu optimistisch wo Berg-Zuschlag greift."
+    },
+    "formel": "min(kosten × foerdergrad_estimate, foerderung_max_eur)",
+    "quellen": [
+      {
+        "id": "bund-sanierungsbonus-2026",
+        "name": "Sanierungsbonus Bund (umfassende thermische Sanierung)",
+        "ebene": "Bund",
+        "url": "https://www.sanierungsoffensive.gv.at/fileadmin/user_upload/2026/Infoblatt_Sanierungsbonus_2026_EFH.pdf",
+        "status": "GESCHLOSSEN seit 02.02.2026 für neue Registrierungen — Budget erschöpft",
+        "foerderung_eur_bis": 20000,
+        "einheit": "pro Wohneinheit bei umfassender Sanierung klimaaktiv-Standard",
+        "staffelung": {
+          "einzelbauteil": 5000,
+          "teilsanierung_40pct_hwb_reduktion": 10000,
+          "umfassend_guter_standard": 15000,
+          "umfassend_klimaaktiv": 20000
+        },
+        "typische_quote_bei_verfuegbarkeit": 0.30,
+        "topics": ["Thermische Sanierung", "Dämmung", "Fenstertausch"],
+        "voraussetzungen": ["Gebäude > 15 Jahre", "Energieberatungs­protokoll vor Registrierung", "Fachbetrieb-Rechnung"],
+        "kombinierbar_mit": ["noe-eigenheim", "bund-kesseltausch"],
+        "warning": "Für Projekte, die erst 2026+ registrieren: Diese Förderung ist nicht mehr verfügbar. Im Rechner im 'Realistisch 2026'-Modus mit Quote 0 angesetzt. Neues Programm für 2027 vermutet aber nicht bestätigt."
+      },
+      {
+        "id": "bund-kesseltausch",
+        "name": "Kesseltausch Raus-aus-Öl-und-Gas 2026",
+        "ebene": "Bund",
+        "url": "https://www.sanierungsoffensive.gv.at/fileadmin/user_upload/2026/Infoblatt_Kesseltausch_2026_EFH.pdf",
+        "status": "AKTIV bis 31.12.2026 oder bis Budget erschöpft",
+        "pauschalen_eur": {
+          "holzzentralheizung": 8500,
+          "waermepumpe": 7500,
+          "fernwaerme": 6500,
+          "thermische_solar_zuschlag": 2500,
+          "tiefenbohrung_zuschlag_sole_wp": 5000
+        },
+        "foerderung_eur_bis": 8500,
+        "einheit": "Pauschale pro Anlage (Holzheizung-Max)",
+        "max_anteil_kosten": 0.30,
+        "typische_quote": 0.25,
+        "topics": ["Heizungstausch Öl/Gas → Biomasse / Wärmepumpe / Fernwärme"],
+        "voraussetzungen": ["Ersatz eines fossilen Kessels (Öl/Gas/Kohle/Strom-Direktspeicher)", "Energieberatungsprotokoll", "Leistungen ab 03.10.2025 förderfähig"],
+        "kombinierbar_mit": ["noe-eigenheim", "bund-sanierungsbonus-2026"],
+        "wichtig_wichtelalm": "Bestandsheizung ist Öl (6.000 L Tank, Baujahr 1978–1994 laut EA). Voraussetzung für Kesseltausch-Förderung VOLL erfüllt."
+      },
+      {
+        "id": "sauber-heizen-fuer-alle",
+        "name": "Sauber Heizen für Alle 2026",
+        "ebene": "Bund + Land",
+        "url": "https://www.umweltfoerderung.at/privatpersonen/sauber-heizen-fuer-alle-2026",
+        "foerderung_eur_bis": "bis 100 % der förderfähigen Kosten",
+        "einheit": "pauschal, einkommensabhängig",
+        "typische_quote": 1.00,
+        "topics": ["Heizungstausch für einkommensschwache Haushalte"],
+        "voraussetzungen": ["Strenge Einkommensgrenzen (je nach Haushaltsgröße)", "Verpflichtende Energieberatung"],
+        "relevanz_wichtelalm": "Für eine Kaufgruppe mit normalem Einkommen NICHT anwendbar. Im Rechner deaktiviert."
+      },
+      {
+        "id": "noe-eigenheim",
+        "name": "NÖ Wohnbauförderung Eigenheim-Sanierung",
+        "ebene": "Land NÖ",
+        "url": "https://noe.gv.at/eigenheimsanierung",
+        "status": "AKTIV, Stand April 2026",
+        "foerderung_typ": "Annuitätenzuschuss 4 % p.a. über 10 Jahre auf Landes-Sanierungsdarlehen",
+        "anerkennbare_kosten_max_eur": 78000,
+        "anerkennbare_kosten_basis": "600 €/m² Wohnnutzfläche × max. 130 m² = 78.000 €",
+        "ankaufsfoerderung_zuschlag_eur": 20000,
+        "jungfamilie_zuschlag_eur": 10000,
+        "anerkennbare_kosten_max_mit_ankauf_eur": 98000,
+        "barwert_aequivalent_eur": 18000,
+        "barwert_note": "4 % Annuitätenzuschuss auf 78.000 € Darlehen über 10 Jahre entspricht einem Barwert-Äquivalent von ca. 15.000–20.000 € (bei ~4 % Kreditzins faktisch zinsfreies Darlehen).",
+        "foerderung_eur_bis": 18000,
+        "einheit": "pro Objekt (Barwert-Äquivalent des Annuitätenzuschusses)",
+        "typische_quote": 0.15,
+        "typische_quote_note": "Als Barwert bezogen auf 78.000 € anerkennbare Kosten: ~18.000 / 78.000 ≈ 23 %. Wir rechnen konservativ mit 15 % als effektiver Zuschuss-Wert bei Kostenüberschreitung des Deckels.",
+        "topics": ["Thermisch-energetische Sanierung", "Fenstertausch", "Heizungstausch"],
+        "voraussetzungen": ["Hauptwohnsitz im Objekt (Hauptwohnsitzmeldung nach Fertigstellung)", "Antrag spätestens 1 Jahr nach Baubeginn", "Energieausweis bei Gesamtsanierung (40 % HWB-Reduktion)"],
+        "kombinierbar_mit": ["bund-kesseltausch", "bund-sanierungsbonus-2026"],
+        "warning_wichtelalm": "Hauptwohnsitz-Pflicht! Wenn die Wichtelalm als Zweitwohnsitz oder Freizeitwohnsitz genutzt wird, entfällt diese Förderung. Bei Vermietung als Ferienwohnung: Gewerbeförderung prüfen."
+      },
+      {
+        "id": "eag-pv",
+        "name": "EAG-Investitionszuschuss PV + Speicher (ÖMAG)",
+        "ebene": "Bund",
+        "url": "https://www.verbund.com/de/privat/photovoltaik/photovoltaik-foerderung",
+        "status": "AKTIV — 3 Fördercalls 2026: 23.04.–11.05., 16.06.–30.06., 08.10.–22.10.",
+        "foerderung_eur_pro_kwp": 150,
+        "foerderung_speicher_pro_kwh": 150,
+        "foerderung_eur_pro_kwp_note": "Korrigiert 2026-04-23 — war vorher mit 285 €/kWp angesetzt (veraltet). Aktueller Satz Kat. A (bis 10 kWp) = 150 €/kWp.",
+        "einheit": "pro kWp PV bzw. pro kWh Speicher",
+        "typische_quote": 0.10,
+        "topics": ["PV-Anlage + Batteriespeicher"],
+        "voraussetzungen": ["Anmeldung in einem der 3 Fördercalls VOR Inbetriebnahme", "Speicher mind. 0,5 kWh pro kWp PV", "Netzzugang geklärt"],
+        "beispiel_wichtelalm": "18 kWp × 150 € = 2.700 € PV + 15 kWh × 150 € = 2.250 € Speicher = 4.950 € Bund. Plus ggf. NÖ-Landesförderung."
+      },
+      {
+        "id": "noe-pv-land",
+        "name": "NÖ Landesförderung PV (über Energie NÖ / OeMAG-Kombination)",
+        "ebene": "Land NÖ",
+        "url": "https://www.energie-noe.at/foerderungen-fuer-bauen-und-sanieren",
+        "status": "AKTIV, Details case-by-case",
+        "foerderung_eur_bis": 2500,
+        "typische_quote": 0.05,
+        "topics": ["PV", "Speicher"],
+        "note": "NÖ kombiniert mit EAG-Bund. Genaue Beträge variieren, konservativ 1.000–2.500 € eingeplant."
+      },
+      {
+        "id": "estg-bonus",
+        "name": "Sonderausgaben § 18 EStG (Öko-Sonderausgabenpauschale)",
+        "ebene": "Bund (Steuer)",
+        "foerderung_eur_bis": 2500,
+        "einheit": "Pauschale pro Jahr × 5 Jahre (Teilsanierung) bzw. pro Jahr × 5 Jahre bei Heizungstausch",
+        "typische_quote": 0.10,
+        "topics": ["Nachsorge-Bonus als Steuer-Absetzung"],
+        "status": "im Rechner NICHT berücksichtigt — kommt on-top als Steuer-Ersparnis (typ. 500–2.500 € Steuerrückerstattung × 5 Jahre), nicht als Förder-Cashflow"
+      }
+    ],
+    "caveats": [
+      "Bundes-Sanierungsbonus ist seit 02.02.2026 für neue Registrierungen GESCHLOSSEN. Für Wichtelalm-Projekt ab 2026 NICHT verfügbar — außer ein neues Programm 2027+ wird aufgelegt (nicht bestätigt).",
+      "NÖ Eigenheimsanierung ist ein ANNUITÄTENZUSCHUSS, kein Direktzuschuss. Barwert-Äquivalent ~18.000 € auf max. 78.000 € anerkennbare Kosten — das ist kein Cash heute, sondern eine Zinsersparnis über 10 Jahre.",
+      "Hauptwohnsitz-Pflicht für NÖ-Förderung! Bei Zweitwohnsitz/Freizeitwohnsitz entfällt diese ganz. Bei Vermietung als Ferienwohnung ist Gewerbeförderung getrennt zu prüfen.",
+      "Eigenleistungs-Stunden sind NICHT förderfähig (nur Material bei EL). Der Rechner zieht aktuell keine EL-Stunden von der Förderbasis ab — Förderung damit leicht überschätzt.",
+      "Berg-Zuschlag wird von Förderstellen meist nicht voll anerkannt ('angemessene Kosten'). Im Rechner wird Berg-Zuschlag in die Förderbasis eingerechnet — macht Ergebnis 5–10 % zu optimistisch.",
+      "EU-Beihilferecht: Gesamte öffentliche Unterstützung oft auf 50 % der förderfähigen Kosten gedeckelt. Wird im Rechner NICHT geprüft.",
+      "Bei WEG-Aufteilung auf 10 Tops würden sich theoretisch manche Pauschalen multiplizieren (z. B. Kesseltausch). Nicht modelliert.",
+      "Bei Nutzung als Beherbergungsbetrieb gelten Gewerbeförderungen (KPC, WKO, NÖ-Tourismusförderung) — andere Regeln, teilweise höhere Beträge, aber auch andere Pflichten. Nicht modelliert."
+    ],
+    "kombinierbar": true,
+    "eaVoraussetzung": "Energieausweis vor und nach Sanierung erforderlich. Ist bei uns vorhanden (2017, gültig bis 2027). Achtung: EA 2017 rechnet mit Talklima, HWB ist auf 950 m Seehöhe vermutlich ~10–15 % höher als ausgewiesen."
+  },
+  "categories": [
+    { "id": "huelle", "name": "Gebäudehülle", "priority": 1, "description": "Dämmung Dach, Wände, Kellerdecke, Fenstertausch" },
+    { "id": "heiz",   "name": "Haustechnik Heizung/Warmwasser", "priority": 1, "description": "Kesseltausch, Solar, Wärmepumpe" },
+    { "id": "strom",  "name": "Elektro & PV", "priority": 2, "description": "Zählerverteiler, FI, PV, Speicher" },
+    { "id": "wasser", "name": "Wasser & Abwasser", "priority": 2, "description": "Zisterne, UV-Anlage, Kläranlage, Leitungen" },
+    { "id": "dg",     "name": "Dachgeschoss-Ausbau", "priority": 3, "description": "Umbau zu Wohnungen / Appartements Top 3/4/5" },
+    { "id": "sonst",  "name": "Sonstiges / Instandsetzung", "priority": 4, "description": "Terrasse, Fassade Optik, Innenausbau EG, Bäder, Feuchte-Sanierung" }
+  ],
+
+  "measures": [
+    {
+      "id": "m-dach-zwsparrend",
+      "category": "huelle",
+      "name": "Zwischensparrendämmung Dachschrägen im DG",
+      "description": "Einblas- oder Mattendämmung zwischen den Sparren des Satteldachs (Ost-Block Blockbau) und Pultdachs (West-Block), mit dampfbremsender Innenbekleidung. Prioritär empfohlen lt. EA-Gutachter.",
+      "scope": {
+        "base": "Dachschrägen-Fläche",
+        "area_m2_estimate": 240,
+        "area_basis": "DG Grundfläche ca. 200 m² × Dachschrägen-Faktor 1,2"
+      },
+      "unitCost_eur_per_m2": { "low": 90, "mid": 130, "high": 180 },
+      "unitCost_eur_per_m2_note": "Kalibriert April 2026 gegen Daibau / MyHammer: Zwischensparren-Dämmung 20–24 cm inkl. Dampfbremse, OSB, Innenverkleidung ~110–150 €/m² in Tallage. Berg-Zuschlag separat über Faktor 1.20.",
+      "unit": "m² Dachschräge",
+      "variants": [
+        { "name": "Mineralwolle 220 mm + Dampfbremse + OSB + GKP", "uValue_target": 0.18, "cost_factor": 1.0 },
+        { "name": "Holzfaser 240 mm diffusionsoffen + Lehmputz", "uValue_target": 0.17, "cost_factor": 1.3, "note": "ökologisch, teurer, deutlich bessere Sommerwärmedämmung (Phasenverschiebung 10+ h)" },
+        { "name": "Zellulose-Einblasdämmung 220 mm + OSB", "uValue_target": 0.18, "cost_factor": 0.85, "note": "preiswert, aber Setzungsrisiko bei schlechter Verdichtung" }
+      ],
+      "totalCost_eur_estimate": { "low": 21600, "mid": 31200, "high": 43200 },
+      "energyReduction_kWh_a": 12500,
+      "energyReduction_basis": "Annahme: 215 m² × (U_alt 0,543 - U_neu 0,18) × 3500 Kh = 273 kWh/m²a × 215 = 58.600 kWh → konservativ 12.500 kWh bei Anteil der Transmissionsverluste. ACHTUNG: Rechnung ist vereinfacht, finale Werte nur via detaillierte EA-Neuberechnung.",
+      "priority": 1,
+      "foerdergrad_estimate": 0.15,
+      "foerdergrad_estimate_note": "Reduziert von 0.30 → 0.15 (Stand April 2026). Der Bundes-Sanierungsbonus (war 20–30 % Anteil) ist seit 02.02.2026 für neue Anträge geschlossen. Nur noch NÖ-Eigenheim (Annuitätenzuschuss, Barwert ~15 %) verfügbar — und das nur bei Hauptwohnsitz.",
+      "foerderung_sources": [
+        { "id": "bund-sanierungsbonus-2026", "share_of_grade": 0.0, "note": "Aktuell NICHT verfügbar (geschlossen seit 02.02.2026). Bei Wiedereröffnung 2027 wären 0.20 realistisch." },
+        { "id": "noe-eigenheim",             "share_of_grade": 0.15, "note": "Barwert-Äquivalent NÖ-Annuitätenzuschuss, nur bei Hauptwohnsitz und Antrag binnen 1 Jahr nach Baubeginn" }
+      ],
+      "dependencies": ["Vorher: Feuchtigkeit Dachstuhl klären (Rote Flagge 1)"],
+      "exclusiveWith": ["m-oberstedecke", "m-dach-zwsparrend-block-nur"]
+    },
+    {
+      "id": "m-dach-zwsparrend-block-nur",
+      "category": "huelle",
+      "name": "Zwischensparrendämmung — nur Dachschrägen im Blockbau (Ost-Satteldach)",
+      "description": "Wie m-dach-zwsparrend, aber nur der Blockbau-Ostteil (kein West-Pultdach, kein Massiv-Anteil). Flächenrichtwert aus EA/Grundriss: ca. 130 m² Schrägfläche statt gesamt ~240 m².",
+      "scope": {
+        "base": "Dachschrägen-Fläche nur Block-Ost",
+        "area_m2_estimate": 130,
+        "area_basis": "Anteil Satteldach Blockbau, ohne Pultdach West"
+      },
+      "unitCost_eur_per_m2": { "low": 90, "mid": 130, "high": 180 },
+      "unit": "m² Dachschräge",
+      "totalCost_eur_estimate": { "low": 11700, "mid": 16900, "high": 23400 },
+      "energyReduction_kWh_a": 6800,
+      "energyReduction_basis": "Anteilig ~54 % der Fläche von m-dach-zwsparrend → konservativ ~54 % der kWh-Einsparung des Voll-Daches.",
+      "priority": 1,
+      "foerdergrad_estimate": 0.15,
+      "foerdergrad_estimate_note": "Wie m-dach-zwsparrend; NÖ-Eigenheim nur Hauptwohnsitz.",
+      "foerderung_sources": [
+        { "id": "bund-sanierungsbonus-2026", "share_of_grade": 0.0, "note": "aktuell geschlossen" },
+        { "id": "noe-eigenheim", "share_of_grade": 0.15, "note": "Barwert-Äquivalent, nur Hauptwohnsitz" }
+      ],
+      "exclusiveWith": ["m-dach-zwsparrend", "m-oberstedecke"],
+      "dependencies": ["Vorher: Feuchtigkeit Dachstuhl klären (Rote Flagge 1)"],
+      "comment": "Wählen statt m-dach-zwsparrend, wenn nur der Block-Teil des Daches gedämmt wird (Szenario „nur Blockhaus“)."
+    },
+    {
+      "id": "m-oberstedecke",
+      "category": "huelle",
+      "name": "Oberste Geschoßdecke dämmen (begehbar, Aufdach)",
+      "description": "Alternative zu Dachschrägen-Dämmung: Dämmung AUF die Betondecke EG-DG. Nur sinnvoll wenn DG NICHT ausgebaut wird (bleibt Rohdachboden).",
+      "scope": { "base": "Grundfläche DG", "area_m2_estimate": 215 },
+      "unitCost_eur_per_m2": { "low": 40, "mid": 70, "high": 110 },
+      "unit": "m² Deckenfläche",
+      "variants": [
+        { "name": "Mineralwolle 30cm zwischen Lagerhölzern + OSB Begehbarkeit", "uValue_target": 0.14, "cost_factor": 1.0 },
+        { "name": "EPS/XPS Verlegeplatten 20cm + OSB", "uValue_target": 0.16, "cost_factor": 0.8 }
+      ],
+      "totalCost_eur_estimate": { "low": 8600, "mid": 15000, "high": 23600 },
+      "energyReduction_kWh_a": 11000,
+      "priority": 1,
+      "foerdergrad_estimate": 0.15,
+      "foerdergrad_estimate_note": "Nur NÖ-Eigenheim aktuell verfügbar (2026). Bundes-Sanierungsbonus seit 02.02.2026 geschlossen.",
+      "foerderung_sources": [
+        { "id": "bund-sanierungsbonus-2026", "share_of_grade": 0.0, "note": "Aktuell nicht verfügbar" },
+        { "id": "noe-eigenheim",             "share_of_grade": 0.15 }
+      ],
+      "exclusiveWith": ["m-dach-zwsparrend", "m-dach-zwsparrend-block-nur"],
+      "comment": "ENTWEDER Dachschräge (bei DG-Ausbau) ODER oberste Decke (bei Rohdachboden) — nie beides."
+    },
+    {
+      "id": "m-aw-massiv-wdvs",
+      "category": "huelle",
+      "name": "Fassadendämmung Massiv-Außenwand West (WDVS)",
+      "description": "Außendämmung des West-Blocks (Betonhohlstein, aktuell KEINE Dämmung, U = 1,089). Priorität 1 laut EA-Analyse.",
+      "scope": { "base": "Fassadenfläche Massiv", "area_m2_estimate": 80 },
+      "unitCost_eur_per_m2": { "low": 110, "mid": 155, "high": 210 },
+      "unitCost_eur_per_m2_note": "Kalibriert April 2026: Daibau gibt EPS 18–22 cm all-in 79–133 €/m², MyHammer 90–200 €/m². Mineralwolle +25 %. Bei 80 m² hohem Gerüst-Anteil und Berg-Zuschlag realistisch 155 €/m² mid.",
+      "unit": "m² Fassade",
+      "variants": [
+        { "name": "EPS 18 cm + mineralischer Putz", "uValue_target": 0.20, "cost_factor": 1.0 },
+        { "name": "Mineralwolle 18 cm (nicht brennbar) + Silikatputz", "uValue_target": 0.20, "cost_factor": 1.2 },
+        { "name": "Holzfaser 18 cm + Lärchen-Schalung (VHF)", "uValue_target": 0.21, "cost_factor": 1.6, "note": "diffusionsoffen, passt optisch zum Blockbau-Charakter" }
+      ],
+      "totalCost_eur_estimate": { "low": 8800, "mid": 12400, "high": 16800 },
+      "energyReduction_kWh_a": 4500,
+      "priority": 2,
+      "foerdergrad_estimate": 0.15,
+      "foerdergrad_estimate_note": "Nur NÖ-Eigenheim aktuell verfügbar (2026). Bundes-Sanierungsbonus seit 02.02.2026 geschlossen.",
+      "foerderung_sources": [
+        { "id": "bund-sanierungsbonus-2026", "share_of_grade": 0.0, "note": "Aktuell nicht verfügbar" },
+        { "id": "noe-eigenheim",             "share_of_grade": 0.15 }
+      ]
+    },
+    {
+      "id": "m-aw-block-aussend-vorhang",
+      "category": "huelle",
+      "costBreakdown": { "material_share": 0.50, "labor_share": 0.50, "eigenleistung_potential_share": 0.40, "note": "Lattung, Dämmungs-Verlegung, Schalungs-Zuschnitt gut EL-geeignet; Gerüst + Anschlussdetails Profi. Vgl. Gruppen-Kalkulation: 170 m² à 17k M + 17k A = 50/50 Split." },
+      "name": "Außendämmung Blockwand — hinterlüftete Holzvorhangfassade",
+      "description": "Außendämmung der Blockholz-Außenwände (EG + DG, ca. 170 m² Wandfläche) als hinterlüftete Vorhangfassade mit Holzfaserdämmung und Lärchen-Schalung. Schützt das alte Blockholz, hält es trocken, kein Raumverlust, keine Tauwasserprobleme. Ästhetik bleibt alpin-Holz (neue Lärche statt sichtbarer Blockbohlen).",
+      "scope": { "base": "Außenfläche Blockwand EG + DG", "area_m2_estimate": 170 },
+      "unitCost_eur_per_m2": { "low": 220, "mid": 280, "high": 360 },
+      "unitCost_eur_per_m2_note": "Kalibriert April 2026: Daibau / BauCheck geben VHF mit Lärche + Mineralwolle/Holzfaser 175–400 €/m² (abhängig Holzart, Unterkonstruktion, Fassadenhöhe). Mitte realistisch 250–300 €/m² in Tallage, mit Berg-Zuschlag (separat 1.20 Faktor) landen wir bei ~340 €/m² effektiv.",
+      "unit": "m² Fassade",
+      "variants": [
+        { "name": "Holzfaser 22 cm WLG 040 + Lattung + Lärchen-Schalung vorgehängt", "uValue_target": 0.17, "cost_factor": 1.0, "note": "Empfehlung — diffusionsoffen, optisch konsistent, bauphysikalisch sauber" },
+        { "name": "Mineralwolle 22 cm + Holzschalung (günstiger, etwas weniger ökologisch)", "uValue_target": 0.18, "cost_factor": 0.9 },
+        { "name": "Holzfaser 18 cm + vorgehängte Metall-Trapez-Fassade (alpin-modern)", "uValue_target": 0.19, "cost_factor": 0.85, "note": "optische Diskussion — trennt visuell klar Alt/Neu" }
+      ],
+      "totalCost_eur_estimate": { "low": 37400, "mid": 47600, "high": 61200 },
+      "energyReduction_kWh_a": 6500,
+      "priority": 1,
+      "foerdergrad_estimate": 0.15,
+      "foerdergrad_estimate_note": "Nur NÖ-Eigenheim aktuell verfügbar (2026). Bundes-Sanierungsbonus seit 02.02.2026 geschlossen — hätte als 'umfassende Sanierung klimaaktiv' bis 20.000 € gedeckelt, realistisch 25–30 %.",
+      "foerderung_sources": [
+        { "id": "bund-sanierungsbonus-2026", "share_of_grade": 0.0, "note": "Aktuell nicht verfügbar. Bei Wiedereröffnung 2027 würde der Deckel 20.000 € greifen bei 47.600 € Projektkosten." },
+        { "id": "noe-eigenheim",             "share_of_grade": 0.15, "note": "Barwert Annuitätenzuschuss — auf das Projekt entfällt anteilig ~11–12 k des 18-k-Barwerts" }
+      ],
+      "comment": "Ersetzt die von BauPro geplante Innendämmung (30.600 € 2022 / 35.190 € 2026). Mehrkosten ca. 16.150 € 2022 / 18.573 € 2026 — aber: keine Tauwasser-Risiken, kein Wohnflächen-Verlust (ca. 30 cm × Wandlänge entfallen), alte Blockbohlen konstruktiv geschützt. Entscheidung der Gruppe: Innendämmung kommt NICHT in Frage (bauphysikalisch heikel bei Holzblock).",
+      "supersedes": "m-aw-block-innend",
+      "reference": "knowledge/entscheidungen.md#blockwand-daemmung"
+    },
+    {
+      "id": "m-aw-block-innend",
+      "category": "huelle",
+      "name": "[VERWORFEN] Innendämmung Blockwand",
+      "description": "BauPro-Variante (30.600 € 2022): Steinwolle 22 cm + Dampfbremse + 2× GKPL + Installationsebene innenseitig. → Wurde von der Gruppe VERWORFEN zugunsten Außendämmung (m-aw-block-aussend-vorhang).",
+      "scope": { "base": "Innenseite Blockwand EG + DG", "area_m2_estimate": 170 },
+      "unitCost_eur_per_m2": { "low": 150, "mid": 180, "high": 220 },
+      "unit": "m² Innenwand",
+      "totalCost_eur_estimate": { "low": 25500, "mid": 30600, "high": 37400 },
+      "priority": 99,
+      "status": "rejected",
+      "rejectedReason": "Bei Blockholz bauphysikalisch heikel: Tauwasser-Risiko, Holz kann nicht nach außen austrocknen, Schimmelgefahr hinter der Dampfbremse. Außerdem Wohnflächen-Verlust ca. 30 cm × Wandlänge je Raum.",
+      "replacedBy": "m-aw-block-aussend-vorhang"
+    },
+    {
+      "id": "m-kellerdecke",
+      "category": "huelle",
+      "name": "Kellerdecke dämmen (Unterseite)",
+      "description": "Unterseitige Dämmung der Decke zur Garage/Keller (aktuell U bis 1,109). Von unten einfach und kostengünstig.",
+      "scope": { "base": "Kellerdecken-Fläche", "area_m2_estimate": 60 },
+      "unitCost_eur_per_m2": { "low": 35, "mid": 55, "high": 85 },
+      "unit": "m² Deckenfläche",
+      "variants": [
+        { "name": "EPS 12cm Verbundplatten von unten geklebt/gedübelt", "uValue_target": 0.22, "cost_factor": 1.0 },
+        { "name": "Mineralwolle 12cm + Abhangdecke", "uValue_target": 0.25, "cost_factor": 1.3 }
+      ],
+      "totalCost_eur_estimate": { "low": 2100, "mid": 3300, "high": 5100 },
+      "energyReduction_kWh_a": 2000,
+      "priority": 2,
+      "comment": "ACHTUNG: Da die Garage zu TOP 2 gehört (EIBL Lifte), muss für Arbeiten in der Garage das Einverständnis eingeholt werden.",
+      "foerdergrad_estimate": 0.10,
+      "foerdergrad_estimate_note": "Reduziert von 0.25 → 0.10 (2026). NÖ-Eigenheim zählt Kellerdecke mit geringem Anteil. Sanierungsbonus aktuell nicht verfügbar.",
+      "foerderung_sources": [
+        { "id": "bund-sanierungsbonus-2026", "share_of_grade": 0.0, "note": "Aktuell nicht verfügbar" },
+        { "id": "noe-eigenheim",             "share_of_grade": 0.10, "note": "Geringer Anteil im Landes-Kriterienkatalog für Kellerdecke" }
+      ],
+      "dependencies": ["Zustimmung EIBL Lifte GmbH für Zugang zur Garage"]
+    },
+    {
+      "id": "m-erdberuehrter-boden",
+      "category": "huelle",
+      "name": "Erdberührter Boden (West-Block ohne Keller) dämmen",
+      "description": "Dämmung unter der Bodenplatte 108 m² West-Block. Nur möglich bei Rohbau oder kompletter Fußboden-Erneuerung.",
+      "scope": { "base": "Bodenfläche", "area_m2_estimate": 108 },
+      "unitCost_eur_per_m2": { "low": 80, "mid": 140, "high": 220 },
+      "unit": "m² Boden",
+      "variants": [
+        { "name": "Aufbetonierte Dämmschicht XPS 10cm + Estrich + neuer Bodenbelag", "uValue_target": 0.25, "cost_factor": 1.0 },
+        { "name": "Sanierung nur mit 5cm Dämmestrich (Kompromiss, geringer Rauma-Verlust)", "uValue_target": 0.40, "cost_factor": 0.6 }
+      ],
+      "totalCost_eur_estimate": { "low": 8600, "mid": 15100, "high": 23700 },
+      "priority": 3,
+      "comment": "Sehr invasiv. Nur sinnvoll bei Komplettumbau der EG-Nutzung. Bei reiner Gastro-Sanierung vermeiden.",
+      "foerdergrad_estimate": 0.10,
+      "foerdergrad_estimate_note": "Reduziert von 0.25 → 0.10 (2026). Sanierungsbonus aktuell nicht verfügbar.",
+      "foerderung_sources": [
+        { "id": "bund-sanierungsbonus-2026", "share_of_grade": 0.0, "note": "Aktuell nicht verfügbar" },
+        { "id": "noe-eigenheim",             "share_of_grade": 0.10 }
+      ]
+    },
+    {
+      "id": "m-fenstertausch-3fach",
+      "category": "huelle",
+      "name": "Fenstertausch auf Holz-Alu 3-fach (1:1 Tausch, gleiche Öffnungen)",
+      "description": "Austausch aller 20 Fenster/Türen (32,18 m²) auf Holz-Alu 3-fach Uw 0,85. Innen Holz (Lärche, passt zur Alm), außen Alu pulverbeschichtet (wartungsfrei, alpintauglich). EA-Gutachter hatte Holz-Fenster empfohlen — wir upgraden auf Holz-Alu wegen Wetterfestigkeit.",
+      "scope": { "base": "Fensterfläche + Außentüren (Bestand)", "area_m2_estimate": 32.18, "units": 20 },
+      "unitCost_eur_per_m2": { "low": 1050, "mid": 1350, "high": 1650 },
+      "unitCost_eur_per_m2_note": "Kalibriert April 2026: Internorm/Josko/Gaulhofer Holz-Alu Material 780–1.200 €/m², RAL-Montage 400–600 €/Stk (~180–240 €/m² bei 2,5 m² Avg-Fenster). All-in 2026: 1.100–1.300 €/m² für Standard-Größen, bei Berg-Zuschlag (+20 %) ~1.300–1.500 € effektiv. Bei höherem Anteil kleiner Fenster steigt m²-Preis wegen Sockelkosten pro Stück.",
+      "unit": "m² Fenster/Tür",
+      "variants": [
+        { "name": "Holz-Alu 3-fach Uw 0,85 (Standard — gewählt)", "uValue_target": 0.85, "cost_factor": 1.0, "note": "Innen Lärche/Fichte, außen Alu pulverbeschichtet. 2026 AT-Preisniveau netto." },
+        { "name": "Reine Holzfenster 3-fach (Lärche)",           "uValue_target": 0.85, "cost_factor": 0.75, "note": "Günstiger, aber ~alle 8-12 Jahre nachstreichen" },
+        { "name": "Kunststoff 3-fach (Sparvariante)",            "uValue_target": 0.90, "cost_factor": 0.45, "note": "Passt optisch nicht zur Almhütte; BauPro-Grundvariante" }
+      ],
+      "totalCost_eur_estimate": { "low": 33800, "mid": 43400, "high": 53100 },
+      "costBreakdown": { "material_share": 0.70, "labor_share": 0.30, "eigenleistung_potential_share": 0.10, "note": "Holz-Alu ist Bestellware nach Maß — Material-Anteil hoch. Einbau bei gleichen Öffnungen 3-4 h/Fenster, EL möglich bei Fenstern mit <8 m Höhe, aber Gewährleistung auf Dichtheit liegt beim Hersteller wenn Einbau-Zertifikat gefordert." },
+      "energyReduction_kWh_a": 3500,
+      "priority": 2,
+      "foerdergrad_estimate": 0.15,
+      "foerdergrad_estimate_note": "Reduziert von 0.30 → 0.15 (2026). Bundes-Sanierungsbonus (war 20 % Anteil) aktuell nicht verfügbar.",
+      "foerderung_sources": [
+        { "id": "bund-sanierungsbonus-2026", "share_of_grade": 0.0, "note": "Aktuell nicht verfügbar. Bei Wiedereröffnung wäre Fenstertausch klassische Position; Uw 0,85 ≤ Anforderung 1,10." },
+        { "id": "noe-eigenheim",             "share_of_grade": 0.15 }
+      ],
+      "reference": "knowledge/entscheidungen.md#fenster",
+      "comment": "Entscheidung Gruppe 2026-04-23: Holz-Alu außen (nicht Kunststoff wie BauPro, nicht nur Holz). Bestands-Fenster Uw 1,587 → neu Uw 0,85 = Verbesserung um Faktor ~1,87. Laut EA 2017 waren Fenster 'gut gewartet', trotzdem bei thermischer Sanierung zu tauschen wegen Uw-Sprung + Dichtheit. Siehe auch m-fenster-raumhoch für teilweise Vergrößerung auf Raumhöhe."
+    },
+    {
+      "id": "m-fenster-raumhoch",
+      "category": "huelle",
+      "name": "Fenster bodentief verlängern (Oberkante bleibt) — Aufpreis",
+      "description": "Ausgewählte Fenster werden NACH UNTEN bis zum Fußboden verlängert. Die bestehende Oberkante (Sturz) bleibt unverändert → KEIN Sturz-Einbau, KEINE Statik-Prüfung nötig. Nur die Brüstung unterhalb des Fensters wird entfernt und der Boden-/Schwellenanschluss neu hergestellt.",
+      "scope": {
+        "base": "Anzahl Fenster, die bodentief verlängert werden",
+        "units": 7,
+        "area_basis": "Typisch +0,9 bis +1,2 m² Fensterfläche pro Stk (Brüstung entfällt, Oberkante bleibt)"
+      },
+      "unitCost_eur_per_unit": { "low": 1300, "mid": 1800, "high": 2500 },
+      "unit": "Stk Fenster verlängert",
+      "variants": [
+        { "name": "Blockwand — untere Blockbohlen entfernen + Schwellen-Profil", "cost_factor": 1.0, "note": "Zimmermann schneidet die unteren Blockbohlen aus, bindet Ränder mit Federprofil/Kompriband, neue Schwelle" },
+        { "name": "Massivwand — Brüstungs-Mauerwerk ausbrechen + Putz ausbessern", "cost_factor": 1.0, "note": "Mauerwerk-Ausbruch unterhalb Fenster, Putz innen + außen reparieren" },
+        { "name": "Leichtbau (nur im DG-Ausbau) — Ständerwerk ausschneiden", "cost_factor": 0.5, "note": "Nicht tragendes Ständerwerk, minimaler Aufwand" }
+      ],
+      "components": [
+        { "item": "Brüstung entfernen (Blockbohlen ausschneiden / Mauerwerk ausbrechen)", "cost_eur": 500 },
+        { "item": "Bodenanschluss / Alu-Schwellenprofil bodentief, wasserdicht", "cost_eur": 600 },
+        { "item": "Seitliche Laibungs-Anpassung + Kompriband/Abdichtung", "cost_eur": 300 },
+        { "item": "Putz-/Blockbohlen-Reparatur innen + außen", "cost_eur": 400 }
+      ],
+      "totalCost_eur_estimate": { "low": 9100, "mid": 12600, "high": 17500 },
+      "costBreakdown": { "material_share": 0.30, "labor_share": 0.70, "eigenleistung_potential_share": 0.40, "note": "Ohne Sturz-Einbau deutlich geringerer Profi-Anteil. Abbruch der Brüstung, Entsorgung, einfache Laibungs-Vorarbeiten gut EL-geeignet (~40 % des Arbeits-Teils). Schwellenprofil + finale Abdichtung bleibt Profi wegen Gewährleistung." },
+      "priority": 3,
+      "foerdergrad_estimate": 0.0,
+      "foerdergrad_note": "Keine eigene Förderung — aber die Investition wird bei der HWB-Berechnung in der Gesamt-Sanierung mitberücksichtigt",
+      "dependencies": ["m-fenstertausch-3fach", "Ortsbild-Rücksprache falls Bewilligungspflicht"],
+      "comment": "Entscheidung Gruppe 2026-04-23 (präzisiert): die gewählten Fenster werden NUR nach unten bis zum Boden verlängert — Oberkante (Sturz) bleibt wie bestehend. Dadurch entfallen Statik-Prüfung und Sturz-Einbau komplett. Aufwand ~1.800 €/Stk mid statt ~3.500 € bei echtem Durchbruch mit Sturz. Annahme: 5 Block-Fenster (120×120 → 120×210) + 2 West-Fenster (100×100 → 100×200). Welche Fenster genau: TBD (Begehung vor Ort).",
+      "reference": "knowledge/entscheidungen.md#fenster"
+    },
+    {
+      "id": "m-heiz-hackschnitzel",
+      "category": "heiz",
+      "name": "Heizungstausch: Öl → Hackschnitzel-Zentralheizung",
+      "description": "Ersatz des Öl-Kessels (1978–1994, 34,9 kW) durch modernen Hackschnitzel-Kessel 25–35 kW mit großem Pufferspeicher, Austragung und Lagerraum. Auf 950 m Seehöhe mit korrigierter Heizlast ~45 kW ist eine Kessel-Leistung von 30–40 kW sinnvoll.",
+      "scope": { "base": "Gebäudeheizung", "units": 1 },
+      "unitCost_eur_per_unit": { "low": 22000, "mid": 30000, "high": 42000 },
+      "unit": "Anlage komplett",
+      "components": [
+        { "item": "Hackschnitzel-Kessel 30–40 kW (Hargassner / ETA / Fröling)", "cost_eur": 14000 },
+        { "item": "Pufferspeicher 2.000–3.000 L mit WW-Kombi", "cost_eur": 4500 },
+        { "item": "Hackgut-Lagerraum (Betonbunker oder Gewebesilo 30–50 m³)", "cost_eur": 5000, "note": "Bei Mit-Erwerb der Garage TOP 2 (Gruppen-Entscheidung 2026-04-23) kann das Hackgut-Lager in die bestehende Garage/Montagegrube integriert werden → Kosten sinken auf ~1.500 € (nur Abtrennung + Federkernausträger-Einhausung)." },
+        { "item": "Austragung (Schnecken-, Rühr- oder Federkernausträger)", "cost_eur": 3500 },
+        { "item": "Hydraulik, Regelung, Fühler, Mischer", "cost_eur": 3000 },
+        { "item": "Kaminanpassung + Edelstahl-Rohr", "cost_eur": 2500 },
+        { "item": "Demontage Ölkessel + Öltank-Entsorgung", "cost_eur": 3000, "note": "Auf 950 m Entsorgung teurer (Berg-Zuschlag)" },
+        { "item": "Baustelle, Regelung, Inbetriebnahme", "cost_eur": 2000 }
+      ],
+      "totalCost_eur_estimate": { "low": 22000, "mid": 30000, "high": 42000 },
+      "annualRunningCostReduction_eur": 4500,
+      "annualRunningCostReduction_basis": "Bestand unsaniert ca. 10.150 L Öl × 1,20 €/L = 12.180 €/a. Hackschnitzel: ~30 srm/a × ~30 €/srm = ~900 €/a + Wartung/Asche +500 €/a = 1.400 €/a. Bei UNSANIERT Ersparnis ~10.800 €/a. Nach thermischer Sanierung (HWB ~70 kWh/m²a statt 188): ~4.500 €/a Netto-Ersparnis realistisch.",
+      "co2_reduction_kg_a": 25000,
+      "priority": 1,
+      "foerdergrad_estimate": 0.30,
+      "foerderung_max_eur": 11000,
+      "foerderung_sources": [
+        { "id": "bund-kesseltausch", "share_of_grade": 0.25, "note": "Bund-Pauschale 8.500 € bei Ersatz Öl → Holzzentralheizung (Hackgut zählt als automatische Holzheizung, voller Satz)" },
+        { "id": "noe-eigenheim",     "share_of_grade": 0.05, "note": "Landes-Anteil in Form des Annuitätenzuschusses auf Sanierungsdarlehen, nur bei Hauptwohnsitz" }
+      ],
+      "comment": "Hauptargument für Hackschnitzel auf der Wichtelalm: Holz-Selbstversorgung aus umliegendem Wald möglich, autark, keine Abhängigkeit von Pellets-Lieferung bergauf im Winter. Kessel kann lokal gewartet werden. Nachteil ggü. Pellets: größeres Lagervolumen nötig (30–50 m³ statt ~7 m³ für 5 t Pellets), Hackgut-Qualität schwankt. Bei 950 m Seehöhe + Winterpause ist Hackschnitzel dem Pellets-Kessel überlegen, weil unabhängiger von Zuliefer-Logistik.",
+      "dependencies": ["Lagerraum 30–50 m³ im Keller oder externer Bunker", "Wartungsvertrag mit Heizungsbauer in NÖ"]
+    },
+    {
+      "id": "m-heiz-stueckholz",
+      "category": "heiz",
+      "name": "Alternative: Stückholz-Kessel (Scheitholz, manuell)",
+      "description": "Manueller Scheitholz-Kessel 40 kW mit 3.000–5.000 L Pufferspeicher. Preislich günstigste Variante wenn eigenes Holz vom Wald verfügbar.",
+      "scope": { "base": "Gebäudeheizung", "units": 1 },
+      "components": [
+        { "item": "Stückholzkessel 40 kW (Fröling S4 / Hargassner Smart-HV)", "cost_eur": 10000 },
+        { "item": "Pufferspeicher 3.000–5.000 L (wegen Batch-Betrieb größer)", "cost_eur": 5500 },
+        { "item": "Hydraulik, Regelung, Mischer", "cost_eur": 3000 },
+        { "item": "Kaminanpassung + Edelstahl-Rohr", "cost_eur": 2500 },
+        { "item": "Demontage Ölkessel + Öltank-Entsorgung", "cost_eur": 3000 },
+        { "item": "Inbetriebnahme + Einschulung", "cost_eur": 2000 }
+      ],
+      "totalCost_eur_estimate": { "low": 19000, "mid": 26000, "high": 34000 },
+      "annualRunningCostReduction_eur": 4800,
+      "priority": 2,
+      "foerdergrad_estimate": 0.25,
+      "foerderung_max_eur": 8500,
+      "foerderung_sources": [
+        { "id": "bund-kesseltausch", "share_of_grade": 0.20, "note": "Bund-Pauschale 8.500 € gilt auch für Stückholz, sofern Kessel + Puffer die Mindest-Effizienz-Anforderungen erfüllen" },
+        { "id": "noe-eigenheim",     "share_of_grade": 0.05 }
+      ],
+      "comment": "Vorteil: geringste Investition, Holz-Selbstversorgung, robuste Technik. Nachteil: Täglich nachlegen im Winter (1–2× pro Tag), kein Auto-Betrieb, Holz muss trocken gelagert sein (2 Jahre Trocknung). Sinnvoll als EL-Betrieb wenn jemand aus der Gruppe dauerhaft vor Ort ist, sonst Hackschnitzel bevorzugen."
+    },
+    {
+      "id": "m-heiz-waermepumpe",
+      "category": "heiz",
+      "name": "Alternative: Wärmepumpe (erst NACH thermischer Sanierung)",
+      "description": "Wärmepumpe wird auf 950 m Seehöhe mit -18 bis -20 °C Norm-Außentemperatur nur tragfähig, wenn (a) das Gebäude thermisch saniert ist (HWB < 70 kWh/m²a), (b) Heizkörper auf Niedrigtemperatur umgebaut oder FBH vorhanden ist, und (c) idealerweise Sole-Wasser mit Tiefenbohrung (für brauchbare JAZ). Luft-Wasser nur als Notlösung oder in Kombination mit Holzheizung als Übergangswärme.",
+      "scope": { "base": "Gebäudeheizung", "units": 1 },
+      "totalCost_eur_estimate": { "low": 25000, "mid": 38000, "high": 55000 },
+      "priority": 3,
+      "foerdergrad_estimate": 0.25,
+      "foerderung_max_eur": 12500,
+      "foerderung_sources": [
+        { "id": "bund-kesseltausch", "share_of_grade": 0.20, "note": "Bund-Pauschale Wärmepumpe: 7.500 € + 5.000 € Tiefenbohrung-Zuschlag (nur bei Sole-WP) = bis 12.500 €" },
+        { "id": "noe-eigenheim",     "share_of_grade": 0.05 }
+      ],
+      "variants": [
+        { "name": "Luft-Wasser-WP mit R290 (Ochsner / Vaillant aroTHERM plus)", "cost_factor": 1.0, "note": "Kosten 25–35 k inkl. Montage. JAZ auf 950 m mit -18 °C realistisch 2,5–2,8 (unsaniert) bzw. 3,0–3,2 (saniert). Wirtschaftlich grenzwertig, aber technisch machbar." },
+        { "name": "Sole-Wasser-WP mit Tiefenbohrung (iDM / Ochsner Terra)", "cost_factor": 1.4, "note": "Kosten 38–55 k inkl. Bohrung (2 × ~100 m, ca. 15 k). JAZ 4,0–4,5 ganzjährig. Auf 950 m die thermisch sinnvollste WP-Variante. Geologie Kalkalpen vorher prüfen." },
+        { "name": "Kombi-Hybrid: Hackschnitzel primär + kleine Luft-WP für Übergangszeit", "cost_factor": 0.8, "note": "Hackschnitzel-Kessel bleibt Hauptheizung. Kleine Luft-WP (6–9 kW) übernimmt Herbst/Frühling wenn Heizlast < 12 kW — Entlastung der Hauptheizung, PV-Eigenverbrauch steigt. Clever für Gruppen mit hohem PV-Ausbau." }
+      ],
+      "comment": "950 m Seehöhe ist der kritische Punkt. Unter 500 m wäre Luft-Wasser-WP Standard, auf 950 m wird sie grenzwertig. Wir empfehlen: Primärheizung bleibt Hackschnitzel/Stückholz (Redundanz + Unabhängigkeit), WP kommt optional später als Ergänzung wenn PV viel Überschussstrom liefert. Nicht als Solo-Lösung planen.",
+      "dependencies": ["Thermische Sanierung (HWB < 80 kWh/m²a)", "Heizkörper auf Niedrigtemperatur oder FBH", "PV-Anlage (für Eigenverbrauchs-Kopplung)"]
+    },
+    {
+      "id": "m-ww-solar",
+      "category": "heiz",
+      "name": "Solaranlage thermisch für Warmwasser",
+      "description": "Flachkollektoren 6-10 m² auf Südost-Dachfläche + 500-700 L Solarpufferspeicher für Warmwasserbereitung. Ergänzt Hackschnitzel/Stückholz (Sommer-Abschaltung des Kessels möglich).",
+      "scope": { "base": "Kollektorfläche", "area_m2_estimate": 8 },
+      "totalCost_eur_estimate": { "low": 6000, "mid": 8500, "high": 12000 },
+      "priority": 3,
+      "foerdergrad_estimate": 0.10,
+      "foerdergrad_estimate_note": "Reduziert von 0.30 → 0.10 (2026). Solarthermie allein wird vom Kesseltausch nur über den Zuschlag +2.500 € gefördert, und das nur in Kombi mit Hauptheizungstausch. Sanierungsbonus nicht verfügbar.",
+      "foerderung_sources": [
+        { "id": "bund-kesseltausch", "share_of_grade": 0.05, "note": "Zuschlag 2.500 € auf Kesseltausch-Paket, nur wenn Solar gemeinsam mit Hackschnitzel/WP installiert wird. Standalone nicht gefördert." },
+        { "id": "noe-eigenheim",     "share_of_grade": 0.05 }
+      ],
+      "comment": "Wirtschaftlichkeit fraglich seit PV + Wärmepumpe/Heizstab billiger geworden sind. Nur wenn keine PV realisierbar."
+    },
+    {
+      "id": "m-pv-dach",
+      "category": "strom",
+      "name": "Photovoltaik-Anlage 15–20 kWp mit Speicher",
+      "description": "Dachbelegung Südost- und Südwest-Dachflächen. Besonders attraktiv auf 950 m Seehöhe wegen oft klarer Luft über Nebeldecke (~10–15 % mehr Ertrag als Tallage). Hoher Eigenverbrauch bei Gastronomie / mehreren Wohneinheiten.",
+      "scope": { "base": "Dachfläche für PV", "area_m2_estimate": 100, "power_kWp_estimate": 18 },
+      "unitCost_eur_per_kWp": { "low": 1300, "mid": 1600, "high": 2000 },
+      "unitCost_eur_per_kWp_note": "2026 Marktstand Österreich (recherchiert): 10-kWp-Komplettanlagen mit 10 kWh Speicher 14–24 k € → ~1.400–2.400 €/kWp ALL-IN. Bei 18 kWp Skalierungseffekt nach unten.",
+      "unit": "kWp installiert",
+      "totalCost_eur_estimate": { "low": 23400, "mid": 28800, "high": 36000 },
+      "storage": {
+        "battery_kWh": 15,
+        "cost_eur": { "low": 7500, "mid": 10000, "high": 13500 },
+        "cost_eur_note": "2026 Marktstand: ~600–900 €/kWh Batteriekosten all-in (LFP-Zellen)",
+        "note": "Speicher lohnt sich bei hohem Eigenverbrauch in Wohnsituation, besonders bei Hybrid mit Wärmepumpe"
+      },
+      "annualProduction_kWh": 18700,
+      "annualProduction_kWh_note": "18 kWp × 1.040 kWh/kWp/a (NÖ Alpenvorland 950 m, Südost/Südwest-Mix) = 18.700 kWh/a. Berg-Bonus ~10 % wegen klarer Luft bereits eingerechnet.",
+      "annualRevenue_eur": 3700,
+      "priority": 2,
+      "foerdergrad_estimate": 0.10,
+      "foerderung_max_eur": 5000,
+      "foerderung_sources": [
+        { "id": "eag-pv", "share_of_grade": 0.08, "note": "EAG 2026 (korrigiert): 150 €/kWp × 18 kWp = 2.700 € PV-Zuschuss + 150 €/kWh × 15 kWh = 2.250 € Speicher-Zuschuss = 4.950 € Bund. War vorher mit 285 €/kWp zu hoch angesetzt." },
+        { "id": "noe-pv-land", "share_of_grade": 0.02, "note": "NÖ kombiniert mit EAG, typisch 1.000–2.500 € on-top" }
+      ],
+      "comment": "Amortisation 10–14 Jahre (früher waren es 6–8, aber gefallene Einspeise­tarife + geringere Förderung verlängern). Bei Gruppen-Apartmentnutzung: Erneuerbare-Energie-Gemeinschaft (EEG) nach EAG ermöglicht gemeinsame Nutzung über WEG-Grenzen hinweg — relevant für Wichtelalm mit 5 Tops. 2026 wichtig: 20 % USt auf PV seit 01.04.2025 wieder regulär (Nullsteuersatz ausgelaufen)."
+    },
+    {
+      "id": "m-wasser-quelle-bohrung",
+      "category": "wasser",
+      "name": "Wasserversorgung absichern (Quelle prüfen + UV + Filter erneuern)",
+      "description": "Quellfassung (wenn vorhanden) und Regenwasser-Zisterne überprüfen. Neue UV-Anlage, Sedimentfilter, Aktivkohle. Trinkwasseruntersuchung.",
+      "scope": { "base": "Anlage gesamt", "units": 1 },
+      "totalCost_eur_estimate": { "low": 3000, "mid": 6000, "high": 10000 },
+      "priority": 2,
+      "comment": "Pflichterfüllung + Voraussetzung für jede Nutzung. Bei Quellbetrieb: wasserrechtliche Bewilligung muss vorliegen."
+    },
+    {
+      "id": "m-wasser-bohrbrunnen",
+      "category": "wasser",
+      "name": "Optional: Bohrbrunnen als Backup / Ersatz",
+      "description": "Falls Quelle/Zisterne unzureichend: Tiefbrunnen 50-80 m Tiefe mit Pumpe. Nur bei Bedarf.",
+      "totalCost_eur_estimate": { "low": 8000, "mid": 15000, "high": 25000 },
+      "priority": 4,
+      "comment": "Geologie auf Kalkalpen-Untergrund schwierig und teuer. Wasserrechtliche Bewilligung nötig."
+    },
+    {
+      "id": "m-klaer-revision",
+      "category": "wasser",
+      "name": "Kläranlagen-Revision + Wartungsvertrag",
+      "description": "Purator-Kläranlagen inspizieren, Belüfter und Pumpen prüfen/tauschen, Schlamm abpumpen, laufende Wartung etablieren.",
+      "totalCost_eur_estimate": { "low": 1500, "mid": 3000, "high": 6000 },
+      "priority": 2,
+      "comment": "Einmalig + danach ~600 €/Jahr laufender Wartungsvertrag."
+    },
+    {
+      "id": "m-dg-ausbau-basic",
+      "category": "dg",
+      "name": "DG-Ausbau zu 3 Apartments (Top 3, 4, 5) — Rohzustand → bezugsfertig",
+      "description": "Vollständiger Innenausbau der drei grundbücherlich definierten Wohnungseinheiten im DG. Inkl. Zwischenwände, Estrich, Sanitär, Elektro, Heizung, Küchen-Anschluss, Oberflächen.",
+      "scope": { "base": "Nutzfläche Wohnungen", "area_m2_estimate": 200, "units": 3 },
+      "unitCost_eur_per_m2": { "low": 1200, "mid": 1800, "high": 2500 },
+      "unit": "m² Wohnfläche",
+      "totalCost_eur_estimate": { "low": 240000, "mid": 360000, "high": 500000 },
+      "components": [
+        { "item": "Innenausbau: Zwischenwände GKP/OSB", "cost_per_m2": 85 },
+        { "item": "Estrich + Bodenaufbau + Bodenbelag", "cost_per_m2": 130 },
+        { "item": "Bäder: Fliesen, Dusche, WC, Armaturen", "cost_per_unit": 9000, "units": 3 },
+        { "item": "Küche (einfach, IKEA-Niveau)", "cost_per_unit": 8000, "units": 3 },
+        { "item": "Elektro (komplett neue Leitungen, Verteiler je Top)", "cost_per_m2": 120 },
+        { "item": "Heizung (Heizkörper, Leitungen ab Verteiler)", "cost_per_m2": 90 },
+        { "item": "Türen, Oberflächen, Malerarbeiten", "cost_per_m2": 150 },
+        { "item": "Gerüst, Baureinigung, Material-Aufzug", "pauschal_eur": 18000 }
+      ],
+      "priority": 3,
+      "foerdergrad_estimate": 0.10,
+      "comment": "Schwerwiegend. Erst nach thermischer Sanierung angehen. Kann auch phasenweise umgesetzt werden (1 Apartment pro Jahr). Wertsteigerung Immobilie +200-400k€ möglich bei guter Ausführung.",
+      "variants": [
+        { "name": "Basic-Ausbau (Eigenleistung, Mithilfe Familie)", "cost_factor": 0.55, "note": "viel Eigenleistung, IKEA-Materialien, 2-3 Jahre Bauzeit" },
+        { "name": "Standard-Ausbau (Handwerker, Mittelklasse)", "cost_factor": 1.0 },
+        { "name": "Premium-Ausbau (Innenarchitekt, Alm-Design)", "cost_factor": 1.5, "note": "Vermietung als Premium-Ferienwohnungen" }
+      ]
+    },
+    {
+      "id": "m-eg-2wohnungen-50m2",
+      "category": "dg",
+      "name": "EG-Ausbau zu 2 Wohneinheiten à 50 m² (Blockbohlenteil)",
+      "description": "Einbau von 2 separaten Wohneinheiten im Blockbohlen-Erdgeschoss (je 50 m² Netto-Wohnfläche, gesamt 100 m²). Nutzt Bestand Gasthaus-Grundriss, Zwischenwände + Trennwand zwischen den WE, je 1 Bad, 1 Küche, 1 Unterverteiler. Thermisch sinnvoll nur mit gedämmter Blockwand (m-aw-block-aussend-vorhang). Zielbild: 2 kompakte Ferienwohnungen oder eine WE für Eigennutzung + eine zur Vermietung.",
+      "scope": { "base": "Erdgeschoss Blockbohlenteil, Netto-Wohnfläche", "area_m2_estimate": 100, "units": 2 },
+      "unitCost_eur_per_m2": { "low": 1100, "mid": 1700, "high": 2400 },
+      "unitCost_eur_per_m2_note": "Etwas günstiger als DG-Ausbau (m-dg-ausbau-basic, 1.200–2.500 €/m²), weil EG kein Dachschräge-Ausbau, keine Gauben, Fußboden teilweise nutzbar (bei Heizestrich-Neuaufbau aber ähnlich).",
+      "unit": "m² Wohnfläche",
+      "totalCost_eur_estimate": { "low": 110000, "mid": 170000, "high": 240000 },
+      "components": [
+        { "item": "Zwischenwände + Trennwand zwischen den 2 WE (GKP/OSB, 60–90 lfm)", "cost_per_m2": 85 },
+        { "item": "Fußboden-Aufbau + Heizestrich + Bodenbelag (Parkett / Fliesen)", "cost_per_m2": 140 },
+        { "item": "Bäder: Fliesen, Dusche, WC, Armaturen (Mittelklasse)", "cost_per_unit": 9000, "units": 2 },
+        { "item": "Küche pro WE (IKEA-Niveau, inkl. Geräte und Anschluss)", "cost_per_unit": 8000, "units": 2 },
+        { "item": "Elektro: neue Leitungen, 2 Unterverteiler je WE, FI, ~12 Steckdosen/WE", "cost_per_m2": 120 },
+        { "item": "Heizung: FBH-Rohre + Verteiler ab Puffer (ohne Kessel)", "cost_per_m2": 95 },
+        { "item": "Türen WE-Eingang WK2 EI2-30, Innentüren, Malerarbeiten, Oberflächen", "cost_per_m2": 150 },
+        { "item": "Gerüst, Baureinigung, Material-Aufzug, Kleinmaterial", "pauschal_eur": 10000 }
+      ],
+      "costBreakdown": { "material_share": 0.50, "labor_share": 0.50, "eigenleistung_potential_share": 0.45, "note": "Innenausbau hat hohes EL-Potenzial: Trockenbau, Fliesen (Bad), Parkett, Maler, Innentüren-Montage. Sanitär-/Elektro-Anschlüsse (Druckprüfung, FI, Verteiler-Anschluss) müssen vom Fachbetrieb gemacht werden (Gewährleistung)." },
+      "priority": 3,
+      "foerdergrad_estimate": 0.10,
+      "foerdergrad_estimate_note": "Innenausbau wird nicht eigenständig gefördert. Indirekt über NÖ-Eigenheim-Sanierung anteilig (Dämmung der Zwischenwände, Fenster, FBH zählt zur thermischen Sanierung), wenn Hauptwohnsitz.",
+      "foerderung_sources": [
+        { "id": "noe-eigenheim", "share_of_grade": 0.10, "note": "Nur bei Hauptwohnsitz-Nutzung mindestens einer der WE — nicht reine Vermietung." }
+      ],
+      "dependencies": ["m-aw-block-aussend-vorhang", "m-heiz-hackschnitzel"],
+      "comment": "Voraussetzung: Block-Außendämmung ist vorher (oder parallel) umgesetzt — sonst bleibt HWB im EG auf Bestands-Niveau und die neuen WE sind nicht energieeffizient. Abklären mit Baubehörde Türnitz: Wohnungseigentums-Teilung TOP 1 in 2 Einheiten — grundbücherlich war TOP 1 (1116/1562) als 'Wohnung / Gasthaus / Geschäftslokal' gewidmet. Umwidmung + Änderung WEG-Aufteilungsvertrag nötig. Aufwand dafür ~3.000–6.000 € Notar/Vermesser — NICHT in den Kosten oben enthalten.",
+      "variants": [
+        { "name": "Basic — Eigenleistung hoch, IKEA-Materialien, 1–2 Jahre Bauzeit", "cost_factor": 0.65 },
+        { "name": "Standard — Fachbetriebe, Mittelklasse-Ausstattung", "cost_factor": 1.0 },
+        { "name": "Premium — Alm-Design, hochwertige Materialien, Vermietung als Premium-Ferienwohnung", "cost_factor": 1.4 }
+      ]
+    },
+    {
+      "id": "m-eg-2we-schlaf-fbh",
+      "category": "dg",
+      "name": "EG — 2 Wohneinheiten im Block (Schlaf/Aufenthalt, FBH, ohne Küche/Bad im WE)",
+      "description": "Aufteilung Gastraum + Extrazimmer zu zwei getrennten Einheiten mit möglichst wenig statischer Eingriffen: Trockenbau-Trennwände, zwei WE-Eingänge, Fußboden neu mit Heizestrich/Fußbodenheizung, Elektro je Unterverteiler. Keine Küche und kein Nassbereich in den WE — Nutzung der bestehenden WC-Anlagen im Flur (s. separate Maßnahme WC+Duschen).",
+      "scope": { "base": "Erdgeschoss Blockbohlenteil", "area_m2_estimate": 100, "units": 2 },
+      "unitCost_eur_per_m2": { "low": 700, "mid": 1050, "high": 1500 },
+      "unit": "m² Wohnfläche",
+      "totalCost_eur_estimate": { "low": 70000, "mid": 105000, "high": 150000 },
+      "components": [
+        { "item": "Trennwände / WE-Abgrenzung (GKP/OSB, Schallschutz wo nötig)", "cost_per_m2": 70 },
+        { "item": "Fußboden abbrechen, Aufbau, Heizestrich, FBH-Flächen, Bodenbelag", "cost_per_m2": 155 },
+        { "item": "Elektro: zwei Unterverteiler, FI, Ringe je WE", "cost_per_m2": 95 },
+        { "item": "WE-Eingangstüren WK2, Innentüren, Maler, Oberflächen", "cost_per_m2": 125 },
+        { "item": "Gerüst, Baustelleneinrichtung, Kleinmaterial", "pauschal_eur": 8500 }
+      ],
+      "costBreakdown": { "material_share": 0.50, "labor_share": 0.50, "eigenleistung_potential_share": 0.45, "note": "Hohes EL-Potenzial bei Trockenbau, Estrich-Vorbereitung, Maler, Bodenbelag. FBH-Druckprobe und Verteiler-Anschluss Fachbetrieb." },
+      "priority": 3,
+      "foerdergrad_estimate": 0.10,
+      "foerdergrad_estimate_note": "Wie Innenausbau — nur bei Hauptwohnsitz anteilig NÖ-Eigenheim.",
+      "foerderung_sources": [
+        { "id": "noe-eigenheim", "share_of_grade": 0.10, "note": "Nur bei Hauptwohnsitz mindestens einer WE." }
+      ],
+      "dependencies": ["m-aw-block-aussend-vorhang"],
+      "comment": "Kosten bewusst unter m-eg-2wohnungen-50m2 (ohne 2× Bad, ohne 2× Küche). WEG-Teilung TOP 1 → 2 Einheiten wie bei der Vollvariante (~3–6 k Notar/Vermesser, nicht in Summe)."
+    },
+    {
+      "id": "m-dg-1wohnung-schraege",
+      "category": "dg",
+      "name": "DG Block — eine Wohnung unter Dachschräge (kompakt)",
+      "description": "Nach Dämmung der Dachschrägen und gedämmter Zwischendecke: Innenausbau eines zusammenhängenden Wohnbereichs im Block-DG (ca. 70–90 m² Wohnfläche, Richtwert 80 m²). Estrich/Boden, Oberflächen, Elektro, Anbindung FBH, ein Nasszelle (Dusche+WC) — keine vollständige Küche (Kochnische optional später). Kein vollständiger 3-Apartment-Vollausbau.",
+      "scope": { "base": "DG Block-Ost, eine WE", "area_m2_estimate": 80, "units": 1 },
+      "unitCost_eur_per_m2": { "low": 900, "mid": 1250, "high": 1750 },
+      "unit": "m² Wohnfläche",
+      "totalCost_eur_estimate": { "low": 72000, "mid": 100000, "high": 140000 },
+      "components": [
+        { "item": "Innenausbau Wände, Estrich/Bodenaufbau, Beläge", "cost_per_m2": 200 },
+        { "item": "Ein Nasszelle Dusche+WC inkl. Fliesen", "cost_per_unit": 12000, "units": 1 },
+        { "item": "Elektro inkl. Unterverteiler", "cost_per_m2": 110 },
+        { "item": "Heizkreis/FBH Anbindung", "cost_per_m2": 85 },
+        { "item": "Türen, Maler, Gerüst/Baureinigung", "pauschal_eur": 14000 }
+      ],
+      "costBreakdown": { "material_share": 0.45, "labor_share": 0.55, "eigenleistung_potential_share": 0.50, "note": "DG = viel EL möglich; Statik/First nur falls Gauben — Preset nutzt Velux-Variante." },
+      "priority": 3,
+      "foerdergrad_estimate": 0.10,
+      "dependencies": ["m-dach-zwsparrend"],
+      "comment": "Fläche und Ausstattung grob — bei reiner Schlafnutzung ohne Nasszelle Mid um ~10–15 k reduzierbar."
+    },
+    {
+      "id": "m-sanitaer-wc-eg-duschen",
+      "category": "sonst",
+      "name": "EG — Bestands-WCs sanieren + Duschen ergänzen",
+      "description": "Bestehende Damen-/Herren-WCs (Plan ca. 14 + 16 m²) modernisieren, Leitungen prüfen, neue Kabinen-Trennwände optional, je mindestens eine ebenerdige Dusche einbauen (Abwasser-/Fallstrang prüfen). Richtwert für Umbau-Sanitär Mittelklasse.",
+      "scope": { "base": "Sanitärcluster EG", "area_m2_estimate": 32, "units": 1 },
+      "totalCost_eur_estimate": { "low": 22000, "mid": 38000, "high": 55000 },
+      "components": [
+        { "item": "Demontage / Vorbereitung", "pauschal_eur": 3500 },
+        { "item": "Duschen inkl. Einbau, Abdichtung, Armaturen (2 Stk)", "cost_per_unit": 6500, "units": 2 },
+        { "item": "Fliesenarbeiten, Sanitärobjekte WC", "cost_per_m2": 280 },
+        { "item": "Lüftung / Kleinlüfter nach Bauliche Klasse", "pauschal_eur": 2500 }
+      ],
+      "priority": 2,
+      "comment": "Genehmigungspfad und Fallleitung zur Kläranlage mit Fachplaner abstimmen."
+    },
+    {
+      "id": "m-wasser-kanal-sanierung",
+      "category": "wasser",
+      "name": "Trinkwasser- und Abwasserleitungen sanieren (Hausinnen)",
+      "description": "Erneuerung bzw. Instandsetzung der hausinternen Trinkwasser- und Abwasserleitungen in den Kernbereichen (Verteiler, Stichleitungen zu Küche/WCs/Technik), inkl. ggf. Schadstoffsuche bei Altverrohrung. Kein kompletter Neubau Zisterne/UV (s. m-wasser-quelle-bohrung).",
+      "scope": { "base": "Gebäudekern", "units": 1 },
+      "totalCost_eur_estimate": { "low": 18000, "mid": 32000, "high": 52000 },
+      "components": [
+        { "item": "Planung + Koordination Sanitär", "pauschal_eur": 3500 },
+        { "item": "Trinkwasser: Verrohrung PE/Verbundrohr Kern", "pauschal_eur": 12000 },
+        { "item": "Abwasser: Erneuerung Fallstränge / Anschlüsse", "pauschal_eur": 11000 },
+        { "item": "Verputzen, Öffnungen schließen", "pauschal_eur": 5500 }
+      ],
+      "priority": 2,
+      "comment": "Mit Kläranlagen-Bestand (2× Purator) und Quelle/Zisterne abstimmen — keine Doppelbuchung mit m-klaer-revision."
+    },
+    {
+      "id": "m-gauben",
+      "category": "dg",
+      "name": "Gauben für DG-Belichtung & Stehhöhe (Variante zu wählen)",
+      "description": "Drei Varianten zur Auswahl: A — 5 Satteldach-Gauben 1,60×1,60 m wie BauPro-Plan (max. Stehhöhe & Belichtung, höchstes Ortsbild-Risiko), B — 3 Gauben (Kompromiss, je 1 pro Apartment), C — 6 Dachflächenfenster Velux/Roto statt Gauben (~1/10 der Kosten, anzeigefrei, aber keine Stehhöhe am Fenster). Vor Beauftragung: Baubehörde Türnitz / Ortsbildkommission konsultieren.",
+      "scope": { "base": "Dachgeschoss, alle 3 Apartments + ev. Spitzboden", "area_m2_estimate": 200, "units": 3 },
+      "unit": "Variante (A / B / C)",
+      "components": [
+        { "item": "Gauben-Rohbau (Zimmermann + Spengler) pro Stk", "cost_eur": 10000, "note": "BauPro 2022: 7.700 € → +8,8 % Baupreisindex × 1,20 Berg-Zuschlag = ca. 10.000 €/Stk." },
+        { "item": "Gauben-Fenster Holz-Alu 130×130 pro Stk", "cost_eur": 2770, "note": "Material 2.370 € + Einbau 400 €. Passend zur Holz-Alu-Linie der Hauptfenster." },
+        { "item": "Dachflächen-Adaption nach Gauben + Kamin (Variante A pauschal)", "cost_eur": 23500, "note": "BauPro 2022: 18.000 € → 2026 inkl. Berg = 23.500 €. Skaliert anteilig: 5 Gauben = 23,5 k, 3 Gauben = 14 k." },
+        { "item": "Architekt-Einreichung + Statik-Nachweis Sparrenwechsel", "cost_eur": 5000, "note": "Mindestpauschale ~3.500 € auch bei kleinen Varianten." },
+        { "item": "Velux GGL 134×140 inkl. Eindeckrahmen + Einbau (Variante C, pro Stk)", "cost_eur": 1450, "note": "Velux ~800 € + Eindeckrahmen 250 € + Einbau 400 €. In NÖ unter Schwellenwert oft anzeigefrei." }
+      ],
+      "totalCost_eur_estimate": { "low": 8700, "mid": 49000, "high": 89000 },
+      "totalCost_eur_estimate_note": "low = Variante C (6 Velux), mid = Variante B (3 Gauben), high = Variante A (5 Gauben wie BauPro).",
+      "variants": [
+        {
+          "name": "A — 5 Gauben Satteldach 1,60×1,60 (BauPro-Plan)",
+          "totalCost_eur": 89350,
+          "stehhoehe_apartment": "voll",
+          "ortsbild_risk": "hoch",
+          "note": "Rohbau 50.000 + 5 Fenster 13.850 + Dachadaption 23.500 + Einreichung+Statik 5.000. Beste Wohnqualität im DG, aber Bewilligungsrisiko in Schildbachrotte. Vor Planung mit Ortsbildkommission abklären — sonst können bezahlte Pläne wertlos werden."
+        },
+        {
+          "name": "B — 3 Gauben (1 pro Apartment-Schlafzimmer)",
+          "totalCost_eur": 49310,
+          "stehhoehe_apartment": "teilweise",
+          "ortsbild_risk": "mittel",
+          "note": "Rohbau 30.000 + 3 Fenster 8.310 + Dachadaption-anteilig 14.000 + Einreichung 5.000. Realistischer Kompromiss; Schlafzimmer hat Stehhöhe und großes Fenster, Wohnraum bleibt mit Velux belichtet."
+        },
+        {
+          "name": "C — 6 Dachflächenfenster Velux GGL 134×140 (statt Gauben)",
+          "totalCost_eur": 8700,
+          "stehhoehe_apartment": "keine",
+          "ortsbild_risk": "niedrig",
+          "note": "6 × 1.450 € = 8.700 €. Anzeigefrei wenn unter NÖ-Schwellenwert. Belichtung oft besser als Gauben (Lichteinfall von oben), aber kein Aufrechtstehen am Fenster, kein französischer Balkon möglich. Spart gegenüber Variante A ~80.000 €."
+        }
+      ],
+      "priority": 3,
+      "foerdergrad_estimate": 0.0,
+      "foerdergrad_estimate_note": "Gauben werden als architektonische Maßnahme nicht eigenständig gefördert. Indirekt über DG-Ausbau und thermische Sanierung anteilig förderbar (Dämmung der neuen Gaubenwangen zählt zur Sanierung).",
+      "dependencies": ["m-dach-zwsparrend", "m-dg-ausbau-basic", "Baubehörden-Bewilligung Türnitz"],
+      "comment": "Strategische Entscheidung: Will die Gruppe das DG zur Vollnutzung als Wohnraum oder als Schlafzimmer-Etage mit eingeschränkter Stehhöhe? Variante A maximiert die Wohnqualität, Variante C maximiert die Wirtschaftlichkeit. Die Differenz von 80 k zwischen A und C entspricht etwa einem Drittel des Kaufpreises — das ist eine substanzielle Designentscheidung. Bei Vermietung als Premium-Ferienwohnung lohnen sich Gauben oft (Mietpreisaufschlag ~20–30 €/Nacht); bei Eigennutzung sind Velux meist ausreichend."
+    },
+    {
+      "id": "m-dach-eindeckung",
+      "category": "sonst",
+      "name": "Dach-Neueindeckung (falls Sparren ersetzt werden müssen)",
+      "description": "Wenn der Dachstuhl wegen Feuchteschaden (s. Rote Flagge) saniert werden muss, ist die Dachhaut ohnehin zu öffnen und kann neu eingedeckt werden.",
+      "scope": { "base": "Dachfläche", "area_m2_estimate": 280 },
+      "unitCost_eur_per_m2": { "low": 100, "mid": 150, "high": 220 },
+      "totalCost_eur_estimate": { "low": 28000, "mid": 42000, "high": 61600 },
+      "priority": 2,
+      "comment": "Nur ausführen wenn Dachstuhl wirklich geöffnet werden muss. Sonst günstiger: nur oberste Ziegel tauschen bei sichtbarem Schaden."
+    },
+    {
+      "id": "m-balkon",
+      "category": "sonst",
+      "name": "Balkon Südost — Sanierung oder Abriss",
+      "description": "Holzbalkon im DG Ost-Seite inspizieren, ggf. tragende Träger tauschen, Abdichtung erneuern, Geländer.",
+      "totalCost_eur_estimate": { "low": 3000, "mid": 8000, "high": 18000 },
+      "priority": 3,
+      "comment": "Bei DG-Ausbau sinnvoll. Bei Rohdachboden-Belassung: nur Ertüchtigung nach Befund."
+    },
+    {
+      "id": "m-terrasse-sanierung",
+      "category": "sonst",
+      "name": "Terrasse 100 m² sanieren",
+      "description": "Holzterrasse vor Gastraum Südseite. Ggf. Tragwerk, Dielen, Geländer erneuern.",
+      "totalCost_eur_estimate": { "low": 8000, "mid": 15000, "high": 25000 },
+      "priority": 4
+    },
+    {
+      "id": "m-feuchte-dachstuhl",
+      "category": "sonst",
+      "name": "Feuchte-/Schimmel-Sanierung Dachstuhl (wenn Befund)",
+      "description": "Wenn bei Besichtigung Feuchte-/Schimmelbefall festgestellt wird: Schalung abreißen, Sparren prüfen, Dachhaut öffnen, Raumentkernen, trocken legen.",
+      "totalCost_eur_estimate": { "low": 15000, "mid": 40000, "high": 80000 },
+      "priority": 1,
+      "comment": "NUR bei positiver Befundlage. Die Schlussbemerkung vom EA 2017 war explizit eine Warnung."
+    },
+    {
+      "id": "m-heizkoerper-thermostate",
+      "category": "heiz",
+      "name": "Quick-Win: Thermostatventile nachrüsten",
+      "description": "Ersatz der manuellen Regulierungsventile durch elektronische Thermostatköpfe. Einfachste Energiespar-Maßnahme.",
+      "scope": { "base": "Heizkörper", "units": 20 },
+      "unitCost_eur_per_unit": { "low": 60, "mid": 100, "high": 180 },
+      "totalCost_eur_estimate": { "low": 1200, "mid": 2000, "high": 3600 },
+      "priority": 1,
+      "annualRunningCostReduction_eur": 400,
+      "comment": "Sofort umsetzbar. Amortisation 3-5 Jahre."
+    },
+    {
+      "id": "m-heizleitungen-daemmen",
+      "category": "heiz",
+      "name": "Quick-Win: Heizungs-Anbindeleitungen dämmen",
+      "description": "210 m ungedämmte Anbindeleitungen im Keller/EG nachträglich mit Armaflex o.ä. dämmen.",
+      "scope": { "base": "Leitungslänge", "length_m": 210 },
+      "unitCost_eur_per_m": { "low": 10, "mid": 16, "high": 25 },
+      "totalCost_eur_estimate": { "low": 2100, "mid": 3400, "high": 5250 },
+      "priority": 1,
+      "annualRunningCostReduction_eur": 1000,
+      "foerdergrad_estimate": 0.15,
+      "comment": "Amortisation ~3 Jahre. Absolut empfehlenswert."
+    },
+    {
+      "id": "m-hydraulischer-abgleich",
+      "category": "heiz",
+      "name": "Quick-Win: Hydraulischer Abgleich",
+      "description": "Einregelung der Heizung, damit jeder Heizkörper die richtige Wassermenge bekommt. Pflicht bei EA-Förderung.",
+      "totalCost_eur_estimate": { "low": 800, "mid": 1500, "high": 2500 },
+      "priority": 2,
+      "annualRunningCostReduction_eur": 250,
+      "comment": "Oft gefordert als Teil jeder Sanierungsförderung."
+    },
+    {
+      "id": "m-oeltank-entsorgung",
+      "category": "heiz",
+      "name": "Öltank und Ölleitungen entsorgen (bei Heizungstausch)",
+      "description": "Entleerung, Reinigung, Demontage des 6.000 L Öltanks und aller Zuleitungen. Entsorgung nach ÖNORM (verölte Materialien).",
+      "totalCost_eur_estimate": { "low": 2000, "mid": 3500, "high": 6000 },
+      "priority": 1,
+      "dependencies": ["m-heiz-hackschnitzel", "m-heiz-stueckholz", "m-heiz-waermepumpe"],
+      "comment": "Teil jedes Heizungstauschs. Bei m-heiz-hackschnitzel und m-heiz-stueckholz bereits in den Komponenten (3.000 €) enthalten."
+    }
+  ],
+
+  "packagePresets": [
+    {
+      "id": "pkg-minimal",
+      "name": "Paket Minimal — Instandhaltung (Betrieb möglich)",
+      "description": "Nur das Unumgängliche um Gebäude betriebsbereit und genehmigungsrechtlich konform zu machen.",
+      "includes": ["m-strom-verteilung", "m-wasser-quelle-bohrung", "m-klaer-revision", "m-heizkoerper-thermostate", "m-heizleitungen-daemmen", "m-hydraulischer-abgleich"],
+      "totalCost_eur_estimate": { "low": 20100, "mid": 30400, "high": 47850 }
+    },
+    {
+      "id": "pkg-thermisch",
+      "name": "Paket Thermisch — Energetisch sanieren, Öl-weg (Hackschnitzel)",
+      "description": "Vollständige thermische Sanierung + Heizungstausch auf Hackschnitzel. Führt von HWB 188 auf ~60–80 kWh/m²a. Stand April 2026 — ohne Sanierungsbonus-Bund (geschlossen), nur NÖ-Eigenheim + Kesseltausch.",
+      "includes": ["pkg-minimal", "m-dach-zwsparrend", "m-aw-block-aussend-vorhang", "m-aw-massiv-wdvs", "m-kellerdecke", "m-fenstertausch-3fach", "m-heiz-hackschnitzel", "m-oeltank-entsorgung"],
+      "totalCost_eur_estimate": { "low": 150000, "mid": 210000, "high": 290000 },
+      "foerderung_max_eur": 26000,
+      "foerderung_max_eur_note": "Kalibriert 2026: Kesseltausch 8.500 € + NÖ-Eigenheim Barwert bis 18.000 € = ~26 k max. Vorher 45 k war auf Sanierungsbonus + Raus-aus-Öl (beide nicht mehr voll verfügbar) aufgebaut.",
+      "netInvest_eur_estimate": { "low": 124000, "mid": 184000, "high": 264000 },
+      "costBreakdown": { "material_share": 0.48, "labor_share": 0.52, "eigenleistung_potential_share": 0.30, "note": "Mischpaket Hülle + Heizung. Dämmung, Kellerdecke, Blockfassaden-Lattung gut EL-geeignet (~30 % der Arbeit). Kessel-Installation, WDVS-Gerüst, Fenstertausch eher Profi." }
+    },
+    {
+      "id": "pkg-eg-block-minimal",
+      "name": "Paket EG-Block-Minimal — 2 Wohneinheiten à 50 m² + thermische Sanierung nur Blockbohlen",
+      "description": "Kompaktes Ausbau-Szenario fokussiert auf den Blockbohlenteil: 2 separate Wohneinheiten à 50 m² im EG einbauen + thermische Sanierung nur der Holz-Blockhaus-Anteile (Außendämmung Blockwand hinterlüftet, Dachschrägen Blockbau, Fenstertausch). Der Massivbau-Westanbau (WDVS, Kellerdecke) bleibt bewusst AUSSEN VOR — dort passiert nichts. Heizungstausch auf Hackschnitzel inkl. Öltank-Entsorgung. DG bleibt Rohdachboden / Spitzboden unverändert.",
+      "includes": ["m-aw-block-aussend-vorhang", "m-dach-zwsparrend", "m-fenstertausch-3fach", "m-heiz-hackschnitzel", "m-oeltank-entsorgung", "m-wasser-quelle-bohrung", "m-klaer-revision", "m-hydraulischer-abgleich", "m-heizleitungen-daemmen", "m-eg-2wohnungen-50m2"],
+      "totalCost_eur_estimate": { "low": 262000, "mid": 366000, "high": 512000 },
+      "totalCost_eur_estimate_note": "mid = 170 EG-Ausbau + 47,6 Block-Außendämmung + 31,2 Dach + 43,4 Fenstertausch + 30 Hackschnitzel + 3,5 Öltank + 15 Grund-Infrastruktur (Wasser/Kläranlage/Abgleich/Leitungen) + 25 Reserve ≈ 366 k netto ohne Berg-Zuschlag. Mit Berg-Zuschlag 1,20 (950 m) landet der Rechner brutto-näher bei ~440 k.",
+      "foerderung_max_eur": 27000,
+      "foerderung_max_eur_note": "NÖ-Eigenheim Barwert 18 k + Kesseltausch-Pauschale 8,5 k (Hackschnitzel) ≈ 26,5 k → konservativ 27 k. Bundes-Sanierungsbonus nicht mehr verfügbar (geschlossen 02.02.2026). NÖ-Eigenheim nur bei Hauptwohnsitz-Nutzung einer der 2 EG-WE — sonst entfällt dieser Anteil.",
+      "netInvest_eur_estimate": { "low": 235000, "mid": 339000, "high": 485000 },
+      "costBreakdown": { "material_share": 0.52, "labor_share": 0.48, "eigenleistung_potential_share": 0.35, "note": "EG-Ausbau bringt hohes EL-Potenzial (Trockenbau, Fliesen, Parkett, Maler). Block-Außendämmung (hinterlüftete Holzfassade) EL-geeignet für Lattung/Dämmungs-Verlegung (~40 %). Kessel-Installation, Fenstertausch-Montage, WDVS-Profi notwendig." },
+      "comment": "Warum dieses Paket Sinn macht: Der Blockbohlenteil ist bauphysikalisch das kritischere Stück (Holz muss trocken bleiben, Bestandswand U > 1 W/m²K). Der Massivbau-Westanbau hat Ziegel + Putz und ist thermisch weniger dringend zu optimieren. Kosten-Nutzen pro investiertem Euro ist bei Block-Außendämmung am besten. Die 2 WE im EG schaffen sofort nutzbaren/vermietbaren Wohnraum, ohne dass der Dachboden-Ausbau (400 m², ~400 k mid) angegangen werden muss. Risiken: Baubehörde Türnitz muss der WEG-Umwidmung TOP 1 → 2 Einheiten zustimmen (Notar/Vermesser ~3–6 k zusätzlich, in der Summe NICHT enthalten). Förderungen sind nur bei Hauptwohnsitz-Nutzung zugänglich — reine Vermietung schließt NÖ-Eigenheim aus.",
+      "reference": "knowledge/szenarien.md#eg-block-minimal"
+    },
+    {
+      "id": "pkg-wohnen-basic",
+      "name": "Paket Wohnen Basic — EG Gastro erhalten, DG zu 3 Wohnungen ausbauen",
+      "description": "Thermisch saniertes Haus mit EG als Gasthaus/Gemeinschaftsraum und DG als 3 einfache Ferienwohnungen. Hackschnitzel-Heizung, PV.",
+      "includes": ["pkg-thermisch", "m-dg-ausbau-basic", "m-pv-dach"],
+      "totalCost_eur_estimate": { "low": 380000, "mid": 560000, "high": 780000 },
+      "foerderung_max_eur": 36000,
+      "foerderung_max_eur_note": "Kesseltausch 8.500 € + NÖ-Eigenheim 18.000 € + EAG-PV ~5.000 € + NÖ-PV 2.500 € = ~34 k, konservativ 36 k.",
+      "netInvest_eur_estimate": { "low": 344000, "mid": 524000, "high": 744000 },
+      "costBreakdown": { "material_share": 0.48, "labor_share": 0.52, "eigenleistung_potential_share": 0.35, "note": "DG-Ausbau bringt viel EL-Potential (Maler, Trockenbau, Böden). Installation + Kessel Profi." },
+      "comment": "Top 1 Gastraum bleibt Gemeinschaftsküche/-wohnraum. Top 3/4/5 werden zu Ferienwohnungen. Gesamt-Invest inkl. Kauf: ca. 640–1040 k €."
+    },
+    {
+      "id": "pkg-wohnen-premium",
+      "name": "Paket Wohnen Premium — Hochwertiger Ausbau aller Einheiten",
+      "description": "Alpiner Premium-Ausbau mit hochwertigen Materialien, diffusionsoffene Dämmsysteme, komplett neue Haustechnik (Hackschnitzel + optionale Sole-WP). KWL bewusst NICHT enthalten (Gruppen-Entscheidung 2026-04-23) — Almlage mit guter natürlicher Luftqualität, Fenster-/Stoßlüftung ist hier ausreichend.",
+      "includes": ["pkg-thermisch", "m-dg-ausbau-basic", "m-pv-dach", "m-balkon", "m-terrasse-sanierung"],
+      "totalCost_eur_estimate": { "low": 537500, "mid": 767500, "high": 1017500 },
+      "foerderung_max_eur": 29000,
+      "netInvest_eur_estimate": { "low": 508500, "mid": 738500, "high": 988500 },
+      "totalCost_eur_estimate_note": "2026-04-23: KWL/Lüftung mit WRG entfernt (Gruppen-Entscheidung) → -22.500 € mid, -7.000 € Förderung.",
+      "costBreakdown": { "material_share": 0.50, "labor_share": 0.50, "eigenleistung_potential_share": 0.30, "note": "Premium = mehr Material-Anteil (hochwertige Materialien), aber EL weiterhin beim Innenausbau, Terrassen-Belag, Dämmungs-Verlegung möglich." },
+      "comment": "Geeignet als langfristig genutzter Zweitwohnsitz für Gruppen + Vermietung."
+    },
+    {
+      "id": "pkg-gruppe-eigenkalk",
+      "name": "Gruppen-Kalkulation (selbst recherchiert, Material + Arbeit getrennt)",
+      "description": "Die Eigenkalkulation vom 01.02.2026 mit aktivierten Positionen. Stückholz-Kessel, Blockhaus-Außendämmung Holzfaser+Lärche, WDVS EG-West Massiv, Decken-Dämmung, FBH-Boden. Kein Dachboden-Ausbau, keine Wasseraufbereitung, keine Fenster. Siehe data/offers/gruppe-2026.json.",
+      "includes": [],
+      "totalCost_eur_estimate": { "low": 350000, "mid": 406840, "high": 500000 },
+      "foerderung_max_eur": 35000,
+      "netInvest_eur_estimate": { "low": 315000, "mid": 371840, "high": 465000 },
+      "costBreakdown": { "material_share": 0.74, "labor_share": 0.26, "eigenleistung_potential_share": 0.80, "note": "Aus gruppe-2026.json berechnet: 364.840 € Material + 42.000 € ausgewiesene Arbeit. Restliche Arbeit ist in der Tabelle bereits als Eigenleistung angenommen. Slider reguliert, wie viel der ausgewiesenen 42.000 € Arbeit zusätzlich selber gemacht wird." },
+      "source": "gruppe-2026",
+      "comment": "Inkl. Kauf 297.840 € Kauf+NK. Bei Voll-Eigenleistung (Slider 100%) können weitere 42.000 € Arbeits-Kosten entfallen. Achtung: Tabelle ist unvollständig — Fenster, Wassersystem, PV, Dachboden-Ausbau, Reserve nicht aktiviert."
+    },
+    {
+      "id": "pkg-baupro-2026",
+      "name": "BauPro Vollausbau 2026 (+15% auf 2022)",
+      "description": "Schlüsselfertiger Vollumbau zu 10 Wohneinheiten + Seminarraum laut BauPro-Kalkulation vom 04.10.2022. Komplette EG- und DG-Sanierung (FBH, 3-fach-Fenster, Fertigparkett, Sanitär Laufen), Fassaden-WDVS Massivbau, Innendämmung Blockwand, 5 Gauben, Luftwärmepumpe, Wasseraufbereitung neu. Kein Gasthaus mehr. Preise eskaliert um +15% auf 2026. Siehe data/offers/baupro-2022.json. ACHTUNG: Original-BauPro-Variante mit Innendämmung — siehe pkg-baupro-adapted für unsere Variante mit Außendämmung.",
+      "includes": [],
+      "totalCost_eur_estimate": { "low": 1700000, "mid": 1908703, "high": 2150000 },
+      "totalCost_brutto_eur_estimate": { "low": 2040000, "mid": 2290444, "high": 2580000 },
+      "foerderung_max_eur": 60000,
+      "netInvest_eur_estimate": { "low": 1640000, "mid": 1848703, "high": 2090000 },
+      "source": "baupro-2022",
+      "costBreakdown": { "material_share": 0.42, "labor_share": 0.58, "eigenleistung_potential_share": 0.15, "note": "BauPro = schlüsselfertig, 15 % Baunebenkosten Architekt/Fachplaner. EL-Potenzial vor allem bei Innenausbau (10 Bäder, 10 Küchen, Malerarbeiten, Böden). Realistisch 10-15 % Einsparung bei 2+ Jahre aktiver Gruppe." },
+      "comment": "Realistische Obergrenze. 5% geografischer Zuschlag und 15% Baunebenkosten (Architekt + Fachplaner) bereits eingerechnet. Nicht enthalten: PV, Mobiliar, Außenanlagen, Dachstuhl-Feuchte-Sanierung falls nötig, Küchen. Bei Eigenleistung 10-15% Einsparpotenzial auf Innenausbau realistisch."
+    },
+    {
+      "id": "pkg-baupro-adapted",
+      "name": "BauPro 2026 — angepasst: Außendämmung Blockwand statt innen",
+      "description": "BauPro-Vollausbau 2026 mit einer fundamentalen Abweichung: Die Blockbohlen-Wände werden AUSSEN hinterlüftet gedämmt (Holzfaser 22 cm + Lärchenschalung vorgehängt) statt innen (Steinwolle + GKPL). Bauphysikalisch sauber, kein Wohnflächen-Verlust, alte Blockbohlen bleiben konstruktiv geschützt. Mehrkosten gg. BauPro-Original 2026: +18.573 € netto (+22.288 € brutto). Alle anderen Positionen unverändert.",
+      "includes": [],
+      "totalCost_eur_estimate": { "low": 1720000, "mid": 1927276, "high": 2170000 },
+      "totalCost_brutto_eur_estimate": { "low": 2064000, "mid": 2312732, "high": 2604000 },
+      "foerderung_max_eur": 65000,
+      "netInvest_eur_estimate": { "low": 1655000, "mid": 1862276, "high": 2105000 },
+      "source": "baupro-2022",
+      "adaptations": [
+        { "replaces": "BauPro Pos 3 + 8 (Innendämmung 30.600 € 2022 / 35.190 € 2026)", "with": "m-aw-block-aussend-vorhang (46.750 € 2022 / 53.763 € 2026)", "delta_2026_netto_eur": 18573 }
+      ],
+      "costBreakdown": { "material_share": 0.42, "labor_share": 0.58, "eigenleistung_potential_share": 0.18, "note": "Wie BauPro-Original. EL-Potenzial leicht höher, da Außendämmung Holzfaser + Lärchenschalung besser EL-geeignet als innere Steinwolle + GKPL." },
+      "comment": "Das ist unser aktueller Arbeits-Baseline für die Vollsanierung. Alle weiteren Anpassungen (PV, Heizungs-Technologie, Wasseraufbereitung realistisch dimensionieren, Gaubenzahl optimieren) werden darauf aufgesetzt."
+    }
+  ],
+
+  "calculation_rules": {
+    "interpretation": "Ein 'mid'-Wert ist die wahrscheinlichste Kostenerwartung für Mittelklasse-Qualität. 'low' unterstellt Eigenleistung und günstige Anbieter, 'high' eine obere Band-Grenze.",
+    "bergZuschlag_application": "bergZuschlagFactor 1.03 wird pauschal auf alle Brutto-Kosten im Rechner angewendet, wenn 'Berg-Zuschlag aktiv' im Szenario-Builder gesetzt ist. Gruppen-Entscheidung 2026-04-23: Reduziert von 1.20 → 1.03, da Alpin-Aufschläge realistisch erst über konkrete Handwerker-Angebote sichtbar werden und nicht doppelt gerechnet werden sollen. 1.03 dient nur als minimaler Logistik-Puffer. Bei Heizkessel, PV und Dachdeckung ggf. im konkreten Angebotsvergleich höhere Alpin-Aufschläge erwarten.",
+    "foerderung_caveats": "Förderungen sind an konkrete Verfahren und Fristen gebunden. Ausreichender Vorlauf (3–6 Monate) für Antragstellung einplanen. Manche Förderungen erfordern bestimmte Reihenfolge (z. B. Dämmung VOR Heizungstausch). Bundes-Sanierungsbonus ist seit 02.02.2026 GESCHLOSSEN — im Rechner werden aktuell nur NÖ-Eigenheim + Kesseltausch + EAG-PV berücksichtigt.",
+    "price_base_2026": "Alle Kosten sind auf April 2026 kalibriert (Baukostenindex Basis 2025 = 100). Für eine Kostenschätzung im Jahr 2027+ ist ein Index-Aufschlag von ~+2–3 % p.a. zu erwarten. Für 2022-basierte Angebote (BauPro): kumulierter Indexanstieg Okt 2022 → Apr 2026 ist +8,8 % laut Statistik Austria. Unsere BauPro-Eskalation mit +15 % enthält ~6 % Puffer für Regional-/Auftrags-Aufschläge."
+  }
 }

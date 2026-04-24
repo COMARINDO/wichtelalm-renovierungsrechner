@@ -19,7 +19,8 @@
   },
   "buildingData": {
     "buildYearFromCertificate": 1992,
-    "altitude_m": 461,
+    "altitude_m": 950,
+    "altitude_m_note": "Korrigiert 2026-04-23. Der Energieausweis 2017 bezieht sich vermutlich auf Talklima Türnitz. Auf 950 m sind Norm-Außentemperatur (-18 bis -20 °C statt -15,8) und Heizgradtage (~4.000+ statt 3.766) ungünstiger, entsprechend auch HWB und Heizlast.",
     "grossFloorArea_m2": 376.27,
     "referenceArea_m2": 301,
     "grossVolume_m3": 1234.43,
@@ -254,7 +255,7 @@
     "annualOilForHotWater_kWh": 8106,
     "annualOilForHotWater_L": 827,
     "annualCO2_kg": 30936,
-    "notes": "Verlust durch Anlage 38%. Bei Umstieg auf Wärmepumpe (JAZ 3,5) oder Pellets (η 0,88) drastische Primärenergie- und CO2-Reduktion möglich."
+    "notes": "Verlust durch Anlage 38%. Bei Umstieg auf Sole-Wärmepumpe (JAZ realistisch 3,5 nach Dämmung — Luft-WP auf 950 m nur JAZ ≤ 2,5) oder Hackschnitzel (η 0,85) drastische Primärenergie- und CO2-Reduktion möglich. Pellets entfällt (Gruppen-Entscheidung 2026-04-23)."
   },
   "energyCostEstimate": {
     "$note": "Achtung: Volllast-Berechnung laut Ausweis für Gaststätte ganzjährig 20°C. Reale Kosten bei Wohnnutzung deutlich geringer.",

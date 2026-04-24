@@ -24,33 +24,47 @@ Ziel: verschiedene Sanierungsszenarien durchspielen, Kosten vergleichen und auf 
 │
 ├── knowledge/             # Aus Dokumenten extrahiertes Wissen (Notizen, Zusammenfassungen)
 │
-├── app/                   # Next.js App (wird nach Dokumenten-Studium angelegt)
+├── src/                   # Next.js App (App Router, TypeScript)
+│   ├── app/               # Seiten: /, /immobilie, /raeume, /massnahmen, /szenario, /flaggen, /recht
+│   ├── components/        # UI-Komponenten (Sidebar, KPI-Karten, ...)
+│   └── lib/               # data.ts (JSON-Loader), utils.ts (Formatierung)
 │
+├── scripts/               # Utility-Skripte (z.B. Plan-Extraktion)
 └── PLAN.md                # Entwicklungsplan und Phasen
+```
+
+## Starten
+
+```bash
+npm install
+npm run dev        # Dev-Server auf http://localhost:3000
+npm run build
+npm start
 ```
 
 ## Workflow
 
 1. **Upload:** Dokumente in die passenden `docs/*`-Unterordner legen
 2. **Studium:** Agent extrahiert und strukturiert Daten nach `data/`
-3. **App-Entwicklung:** Next.js-App greift auf `data/` zu
-4. **Szenarien:** In der App oder direkt in `data/scenarios/` pflegen
+3. **App-Entwicklung:** Next.js-App liest direkt aus `data/*.json`
+4. **Szenarien:** Im Szenario-Rechner der App durchspielen oder als JSON in `data/scenarios/` speichern
 
-## Tech-Stack (geplant)
+## Tech-Stack
 
-- Next.js 15 (App Router) + TypeScript
-- Tailwind CSS + shadcn/ui
-- Zustand (State), LocalStorage/Dexie (Persistenz der User-Edits)
-- Recharts (Visualisierung)
-- react-pdf / jsPDF (Export)
+- Next.js 15 (App Router) + React 19 + TypeScript
+- Tailwind CSS 3 mit Wichtel-Farbpalette
+- lucide-react (Icons)
+- Recharts (Visualisierung, für spätere Diagramme)
 
 ## Status
 
 - [x] Projektstruktur angelegt
-- [ ] Dokumente hochgeladen und studiert
-- [ ] Datenmodell befüllt
-- [ ] Next.js-App initialisiert
-- [ ] MVP: Dashboard + Immobilien-Seite + Maßnahmen-Katalog
-- [ ] Szenarien-Editor + Vergleich
-- [ ] Finanzierung / Gruppenaufteilung
-- [ ] PDF-Export
+- [x] Dokumente hochgeladen und studiert (Grundbuch, Exposé, Energieausweis, Pläne)
+- [x] Datenmodell befüllt (`data/property.json`, `rooms.json`, `components.json`, `measures.json`, `energetik.json`)
+- [x] Wissensbasis angelegt (`knowledge/`)
+- [x] Next.js-App initialisiert
+- [x] MVP: Dashboard + Immobilie + Räume + Maßnahmen-Katalog + Szenario-Rechner + Rote Flaggen + Rechtliches
+- [ ] Szenarien speichern & vergleichen
+- [ ] Eigentümer-/Gruppen-Aufteilung (Kostensplit pro Person)
+- [ ] Interaktive Grundrisse (klickbare Räume)
+- [ ] PDF-Export pro Szenario

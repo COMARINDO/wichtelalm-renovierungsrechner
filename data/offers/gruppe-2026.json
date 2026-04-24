@@ -1,0 +1,165 @@
+{
+  "$schema": "Eigene Kostenaufstellung der Gruppe vom 01.02.2026 (sebastianstrasser). Recherchierte Material-Preise, teils auch Arbeit separat — mit der Absicht, bei ausgewählten Positionen selbst Hand anzulegen. Auf 2026-Preisbasis (aktuell). Siehe auch docs/berechnungen/Kostenaufstellung_Wichtelalm_01.02.2026.numbers.",
+  "document": {
+    "type": "Selbst zusammengestellte Kostenaufstellung",
+    "title": "Kostenaufstellung Wichtelalm",
+    "dateCreated": "2026-02-01",
+    "author": "Gruppe / Sebastian Strasser",
+    "source": "docs/berechnungen/Kostenaufstellung_Wichtelalm_01.02.2026.numbers"
+  },
+  "sections": {
+    "kauf": {
+      "label": "Kauf und Kaufnebenkosten",
+      "items": [
+        { "id": "kauf-kaufpreis",     "active": true, "posten": "Kaufpreis",                    "beschreibung": "Immobilie",                 "material_eur": 240000, "labor_eur": 0, "note": "Basis" },
+        { "id": "kauf-grest",         "active": true, "posten": "Grunderwerbsteuer",            "beschreibung": "3,5 % vom Kaufpreis",        "material_eur": 8400,   "labor_eur": 0 },
+        { "id": "kauf-gb",            "active": true, "posten": "Grundbuch-Eintragungsgebühr",  "beschreibung": "1,1 % vom Kaufpreis",        "material_eur": 2640,   "labor_eur": 0 },
+        { "id": "kauf-notar",         "active": true, "posten": "Notar / Treuhänder",           "beschreibung": "1 % vom Kaufpreis",          "material_eur": 2400,   "labor_eur": 0 },
+        { "id": "kauf-makler",        "active": true, "posten": "Maklerprovision",              "beschreibung": "3 % vom Kaufpreis",          "material_eur": 7200,   "labor_eur": 0 },
+        { "id": "kauf-sonstiges",     "active": true, "posten": "Weitere Kaufnebenkosten",      "beschreibung": "3 % vom Kaufpreis",          "material_eur": 7200,   "labor_eur": 0 },
+        { "id": "kauf-garage",        "active": true, "posten": "Garage (EIBL-Lifte)",          "beschreibung": "Zusätzlicher Ankauf der Garage von EIBL Lifte",  "material_eur": 20000, "labor_eur": 0, "note": "Preis angenommen — verhandelbar" },
+        { "id": "kauf-weggem",        "active": true, "posten": "Weggemeinschaft / Einkauf",    "beschreibung": "Einkauf in Güterweg-Genossenschaft", "material_eur": 10000, "labor_eur": 0, "note": "Preis angenommen" }
+      ]
+    },
+    "heizung": {
+      "label": "Heizung",
+      "items": [
+        { "id": "heiz-stueckholz-neu",    "active": true,  "posten": "Stückholzkessel 40 kW neu",      "beschreibung": "Bsp. Fröling S4 / Hargassner Smart-HV",              "material_eur": 10000, "labor_eur": 3000, "note": "Neu inkl. Installation. Auf 950 m Seehöhe Heizlast ~45 kW → 40 kW Kessel sinnvoll. Preise aktualisiert 2026-04-23 (Marktstand)." },
+        { "id": "heiz-stueckholz-gebr",   "active": false, "posten": "Stückholzkessel gebraucht",      "beschreibung": "Alternative zu neu",                                  "material_eur": 2500,  "labor_eur": 2000, "note": "Sparvariante — Gewährleistung fraglich" },
+        { "id": "heiz-hackschnitzel",     "active": false, "posten": "Hackschnitzel-Kessel 30 kW komplett", "beschreibung": "Hargassner / ETA / Fröling inkl. Austragung + Lagerraum", "material_eur": 22000, "labor_eur": 6000, "note": "Alternative zu Stückholz — automatische Beschickung. Benötigt 30–50 m³ Lagerraum für Hackgut. Kesseltausch-Förderung 8.500 €." },
+        { "id": "heiz-puffer",            "active": true,  "posten": "Pufferspeicher 3.000 l",          "beschreibung": "Großer Puffer wegen Batch-Betrieb Stückholz",         "material_eur": 3500,  "labor_eur": 800, "note": "Für 40 kW Stückholzkessel mind. 3.000 l empfohlen (75 l/kW)" },
+        { "id": "heiz-oeltank-weg",       "active": true,  "posten": "Öltank-Entsorgung + Kamin-Adapter", "beschreibung": "6.000 l Tank ausbauen, Kamin neu saniert",          "material_eur": 1500,  "labor_eur": 2500, "note": "Voraussetzung für Kesseltausch-Förderung" },
+        { "id": "heiz-wp-sole",           "active": false, "posten": "Sole-Wasser-Wärmepumpe mit Tiefenbohrung", "beschreibung": "Nur sinnvoll NACH thermischer Sanierung",          "material_eur": 28000, "labor_eur": 10000, "note": "Auf 950 m nur Sole-WP tragfähig (Luft-WP JAZ ≤ 2,5). Tiefenbohrung 2×100 m ~15.000 €. Kesseltausch-Förderung 12.500 €." }
+      ]
+    },
+    "bad": {
+      "label": "Bad / Sanitär",
+      "items": [
+        { "id": "bad-eg",  "active": false, "posten": "2 Duschen/Badezimmer im EG", "beschreibung": "Erdgeschoss", "material_eur": 5000, "labor_eur": 0 }
+      ]
+    },
+    "technik": {
+      "label": "Technik",
+      "items": [
+        { "id": "tech-pv", "active": false, "posten": "PV-Anlage 10 kWp", "beschreibung": "Material", "material_eur": 6000, "labor_eur": 0 }
+      ]
+    },
+    "therm": {
+      "label": "Thermische Sanierung",
+      "items": [
+        { "id": "therm-block-ausfassade", "active": true,  "posten": "Dämmung Blockhaus Außenfassade", "beschreibung": "170 m² Außenwand, Holzfaser + Lärchenschalung, U-Wert 0,2 W/m²K", "material_eur": 17000, "labor_eur": 17000, "area_m2": 170, "uValue_target": 0.20, "eigenleistung_geeignet": true, "note": "Material 100 €/m², Arbeit 100 €/m² — 50/50" },
+        { "id": "therm-zwdecke-ost",      "active": true,  "posten": "Zwischendecke Block Ost",         "beschreibung": "156 m², 18 cm Mineralwolle, U 0,24, 25 €/m²",     "material_eur": 4500, "labor_eur": 0, "area_m2": 156, "uValue_target": 0.24, "eigenleistung_geeignet": true, "note": "Arbeit komplett Eigenleistung eingerechnet (ca. 4.500 € bei Beauftragung)" },
+        { "id": "therm-zwdecke-west",     "active": true,  "posten": "Zwischendecke Block West",        "beschreibung": "196 m², 18 cm Mineralwolle, U 0,24, 25 €/m²",     "material_eur": 5000, "labor_eur": 0, "area_m2": 196, "uValue_target": 0.24, "eigenleistung_geeignet": true, "note": "Arbeit komplett Eigenleistung eingerechnet (ca. 5.500 € bei Beauftragung)" },
+        { "id": "therm-egwest-wdvs",      "active": true,  "posten": "EG West Massiv-Fassade WDVS",     "beschreibung": "250 m², 18 cm EPS + Putz, U 0,2",                 "material_eur": 15000, "labor_eur": 25000, "area_m2": 250, "uValue_target": 0.20, "eigenleistung_geeignet": false, "note": "WDVS eher Profi wg. Gerüst, Sicherheit; Material 60 €/m², Arbeit 100 €/m²" },
+        { "id": "therm-blockfussboden",   "active": true,  "posten": "Blockhaus Fußboden",              "beschreibung": "150 m² Aufdoppeln + FBH + Parkett",               "material_eur": 15000, "labor_eur": 0, "area_m2": 150, "eigenleistung_geeignet": true, "note": "Arbeit Eigenleistung; FBH-Verlegung Profi empfohlen (~6.000 € extra)" },
+        { "id": "therm-dachschraege",     "active": false, "posten": "Dachschrägen-Dämmung",            "beschreibung": "450 m² 18 cm Mineralwolle + Rigips",              "material_eur": 15000, "labor_eur": 0, "area_m2": 450, "uValue_target": 0.24, "eigenleistung_geeignet": true }
+      ]
+    },
+    "fenster": {
+      "label": "Fenster & Türen — Holz-Alu außen, teilweise bodentief",
+      "sectionNote": "Entscheidung 2026-04-23 (präzisiert): Innen Holz (Lärche), außen Alu pulverbeschichtet. Bei ausgewählten Fenstern wird die BRÜSTUNG entfernt, sodass das Fenster bis zum Boden reicht. Die Oberkante (Sturz) bleibt unverändert — kein Sturz-Einbau, keine Statik-Prüfung. Dadurch ist der Aufpreis deutlich geringer als bei einer echten Vergrößerung.",
+      "items": [
+        { "id": "fn-block-bodentief", "active": false, "posten": "Block: 5 Fenster bodentief verlängern (Oberkante bleibt)",  "beschreibung": "Aus 5× 120/120 werden 120/210. Holz-Alu Uw 0,85, 2,52 m²/Stk × 1400 €/m² ≈ 3.528 €/Stk Material. Brüstung (ca. 90 cm) entfernt, neue Schwelle.", "material_eur": 17640, "labor_eur": 9000, "qty": 5, "area_m2_neu": 12.60, "note": "1.800 €/Stk Aufpreis bodentief × 5" },
+        { "id": "fn-block-300",       "active": false, "posten": "Block: Fenster 300×120 (unverändert)",                      "beschreibung": "2 Stk Holz-Alu, je 3,6 m² × 1400 = 5.040 €/Stk",                                                              "material_eur": 10080, "labor_eur": 0,    "qty": 2, "area_m2_neu": 7.20,  "note": "1:1 Tausch" },
+        { "id": "tr-block",           "active": false, "posten": "Block: Außentüren 100×210",                                 "beschreibung": "2 Stk Holz-Alu, je 2,1 m² × 1600 = 3.360 €/Stk",                                                              "material_eur": 6720,  "labor_eur": 0,    "qty": 2, "area_m2_neu": 4.20 },
+        { "id": "fn-egw-bodentief",   "active": false, "posten": "EG-West: 2 Fenster bodentief (Wohn-/Gastraum)",             "beschreibung": "Aus 2× 100/100 werden 100/200 (Oberkante bleibt bei ~200). Holz-Alu, je 2,0 m² × 1400 = 2.800 €/Stk.",         "material_eur": 5600,  "labor_eur": 3600, "qty": 2, "area_m2_neu": 4.00,  "note": "1.800 €/Stk Aufpreis × 2" },
+        { "id": "fn-egw-100",         "active": false, "posten": "EG-West: restliches Fenster 100×100 (unverändert)",         "beschreibung": "1 Stk Holz-Alu Uw 0,85",                                                                                    "material_eur": 1400,  "labor_eur": 0,    "qty": 1, "area_m2_neu": 1.00 },
+        { "id": "fn-egw-140",         "active": false, "posten": "EG-West: 140×130 + 120×130",                                "beschreibung": "3 + 1 Stk Holz-Alu",                                                                                        "material_eur": 10050, "labor_eur": 0,    "qty": 4, "area_m2_neu": 7.38 },
+        { "id": "fn-egw-wc",          "active": false, "posten": "EG-West: WC-Fenster 60×60 + 60×90 (klein)",                 "beschreibung": "3 + 1 Stk, kleine Fenster je ~900 €/Stk Holz-Alu",                                                          "material_eur": 3800,  "labor_eur": 0,    "qty": 4, "area_m2_neu": 1.62 },
+        { "id": "tr-egw-160",         "active": false, "posten": "EG-West: Haustür 160×220",                                  "beschreibung": "1 Stk Holz-Alu Haustür",                                                                                    "material_eur": 5000,  "labor_eur": 0,    "qty": 1, "area_m2_neu": 3.52 },
+        { "id": "fn-einbau-arbeit",   "active": false, "posten": "Fenster/Türen Einbau Arbeit (20 Öffnungen)",                "beschreibung": "Einbau inkl. Abdichtung, Schwellen-Detail bei den bodentiefen. ~10 h/Stk Ø.",                                "material_eur": 0,     "labor_eur": 20000, "eigenleistung_geeignet": false, "note": "200 h × 100 €/h Fachbetrieb — Gewährleistung Schlagregendichtheit und luftdichter Anschluss." },
+        { "id": "fn-block-einbau",    "active": false, "posten": "Block: Einbau Arbeit (nur Block-Öffnungen)",                "beschreibung": "Anteil Fachbetrieb für 7 Öffnungen (5 bodentief + 2× groß + 2 Außentüren), Richtwert 90 h × 100 €/h.",       "material_eur": 0,     "labor_eur": 9000,  "eigenleistung_geeignet": false, "note": "Skaliert von 20 Öffnungen / 200 h — nur Blockhaus." },
+        { "id": "fn-dg-block-wind",   "active": false, "posten": "DG Block: 1 Fenster Holz-Alu neu",                          "beschreibung": "Erneuerung des Block-Stockwerksfensters im DG (Uw 0,85), ohne West-Massiv.",                               "material_eur": 2800,  "labor_eur": 1200,  "eigenleistung_geeignet": false, "note": "Richtwert — nach Vermessung anpassen." }
+      ],
+      "subtotals": {
+        "material_eur": 60290,
+        "labor_eur": 32600,
+        "total_eur": 92890,
+        "note": "Vollausbau Fenstertausch inkl. 7 bodentief verlängerte Fenster (ohne Sturz-Einbau, ohne Statik). Gegenüber vorheriger Schätzung mit Sturz (~103 k) nun ~10 k günstiger. Gegenüber Variante 'Kunststoff 1:1' (~27 k) ist es trotzdem ~3,4× so teuer."
+      }
+    },
+    "wasser": {
+      "label": "Wassersystem",
+      "items": [
+        { "id": "wa-tank",   "active": false, "posten": "Wassertank 50.000 l",      "beschreibung": "Ersatz der bestehenden Tanks",  "material_eur": 13000, "labor_eur": 0 },
+        { "id": "wa-uv",     "active": false, "posten": "UV + Filteranlage 2500 l/h", "beschreibung": "Mehrstufenfilter + UV-Desinfektion", "material_eur": 2500, "labor_eur": 0 },
+        { "id": "wa-hww",    "active": false, "posten": "Hauswasserwerk",           "beschreibung": "Pumpe + Druckkessel",           "material_eur": 2000, "labor_eur": 0 }
+      ]
+    },
+    "innenausbau": {
+      "label": "Innenausbau",
+      "items": [
+        { "id": "in-zwwand",  "active": false, "posten": "Zwischenwände 100 m²",      "beschreibung": "Metallständer + GKPL",      "material_eur": 10000, "labor_eur": 0, "note": "Material + Arbeit gemeinsam" },
+        { "id": "in-sanitaer", "active": false, "posten": "Neue Sanitärräume",         "beschreibung": "offen",                      "material_eur": 0, "labor_eur": 0 }
+      ]
+    },
+    "dachboden": {
+      "label": "Dachboden-Ausbau",
+      "items": [
+        { "id": "db-vollausbau", "active": false, "posten": "Dachboden-Ausbau komplett", "beschreibung": "1.000 €/m² × 400 m² Richtwert", "material_eur": 400000, "labor_eur": 0, "area_m2": 400, "note": "Pauschal-Richtwert, später präzisieren" }
+      ]
+    },
+    "gauben": {
+      "label": "Gauben (DG-Belichtung & Stehhöhe)",
+      "sectionNote": "BauPro hatte 5 neue Satteldach-Gauben 1,60 × 1,60 m geplant (38.500 € Rohbau 2022 + 18.000 € Dachflächen-Adaption nach Einbau). Entscheidung Gruppe noch offen — drei Varianten zur Auswahl: A (5 Gauben wie BauPro, max. Stehhöhe + Belichtung), B (3 Gauben als Kompromiss, je 1 pro Apartment-Schlafzimmer), C (keine Gauben — nur Dachflächenfenster Velux/Roto, ~1/8 der Kosten, aber weniger Stehhöhe und Wohnqualität). Preise 2026: BauPro-Basis × 1,088 (Baupreisindex 2022→2026 +8,8 %) × 1,20 (Berg-Zuschlag 950 m) = +30,5 %. WICHTIG vor Beauftragung: Baubehörde Türnitz / Ortsbildschutz Schildbachrotte konsultieren — Almhütte mit kleinen Fenstern ist die Bestandsoptik, große Gauben sind ggf. nicht genehmigungsfähig.",
+      "items": [
+        { "id": "gauben-5-rohbau",        "active": false, "posten": "Variante A: 5 Gauben Satteldach 1,60×1,60 m — Zimmermann + Spengler",      "beschreibung": "BauPro-Variante. Pro Gaube: Zimmermann ~8.500 € + Spengler/Dachdecker ~1.570 € (2022-Preise eskaliert auf 2026 inkl. Berg-Zuschlag).",       "material_eur": 25000, "labor_eur": 25000, "qty": 5, "eigenleistung_geeignet": false, "note": "Nur Rohbau ohne Fenster. 50.000 € total = 10.000 €/Gaube." },
+        { "id": "gauben-5-fenster",       "active": false, "posten": "Variante A: 5 Gauben-Fenster Holz-Alu 130×130",                              "beschreibung": "Passend zur Holz-Alu-Linie aus Sektion 'fenster'. 1,69 m²/Stk × 1.400 €/m² = 2.370 €/Stk Material + Einbau 400 €/Stk.",            "material_eur": 11850, "labor_eur": 2000, "qty": 5, "note": "Bei Beauftragung gemeinsam mit Hauptfenster-Tausch ev. -10 % Sammelrabatt möglich." },
+        { "id": "gauben-5-dachadaption",  "active": false, "posten": "Variante A: Dachflächen-Adaption nach Gauben + Kamin-Einbau",                "beschreibung": "BauPro-Pauschale 18.000 € (2022) eskaliert auf 2026 inkl. Berg-Zuschlag = 23.500 €. Ziegel umlegen, Lattung anpassen, Anschlüsse abdichten.", "material_eur": 8500, "labor_eur": 15000, "note": "Anteilig zu Gauben-Anzahl skalierbar. Bei 3 Gauben ~14.000 €, bei 5 Gauben 23.500 €." },
+        { "id": "gauben-5-einreichung",   "active": false, "posten": "Variante A: Architekt-Einreichung + Statik 5 Gauben",                        "beschreibung": "Bauanzeige/Bewilligung Gemeinde Türnitz, Statiknachweis Sparrenwechsel, Energieausweis-Update.",                                "material_eur": 0, "labor_eur": 5000, "note": "Auch bei kleineren Varianten ähnlicher Aufwand (Mindestpauschale ~3.500 €)." },
+        { "id": "gauben-3-rohbau",        "active": false, "posten": "Variante B: 3 Gauben (Kompromiss — 1 pro Apartment-Schlafzimmer)",            "beschreibung": "Reduziert von 5 auf 3 Gauben. Pro Gaube wie oben ~10.000 €.",                                                                  "material_eur": 15000, "labor_eur": 15000, "qty": 3, "eigenleistung_geeignet": false, "note": "Variante B + B-Fenster + Dachadaption-anteilig + Einreichung = ca. 49.000 € total." },
+        { "id": "gauben-3-fenster",       "active": false, "posten": "Variante B: 3 Gauben-Fenster Holz-Alu",                                      "beschreibung": "Wie Variante A, nur 3 Stk.",                                                                                                  "material_eur": 7110,  "labor_eur": 1200, "qty": 3 },
+        { "id": "gauben-alternative-velux", "active": false, "posten": "Variante C: 6 Dachflächenfenster Velux GGL 134×140 (statt Gauben)",         "beschreibung": "Günstige Alternative ohne Bauanzeige (in NÖ unter 0,5 m² Aufschlag meist anzeigefrei). Pro Fenster ~800 € Velux + 250 € Eindeckrahmen + 400 € Einbau = ~1.450 €.", "material_eur": 6300,  "labor_eur": 2400, "qty": 6, "eigenleistung_geeignet": true, "note": "Stehhöhe in Schräge bleibt eingeschränkt; Belichtung ist hervorragend (oft besser als Gauben). Total ~8.700 € statt 89.000 € → spart ~80 k. Trade-off: weniger Wohnfläche-Gefühl im DG, kein Aufstehen am Fenster möglich, kein Balkonzugang." },
+        { "id": "gauben-velux-4-block", "active": false, "posten": "4 Dachflächenfenster Velux (nur Block-DG / Schräge)",                        "beschreibung": "Wie Velux-Variante C, aber 4 Stück — typisch für kompakten Block-Dachgeschoss-Ausbau.",                      "material_eur": 4200,  "labor_eur": 1600, "qty": 4, "eigenleistung_geeignet": true, "note": "Kosten = 6er-Variante × 4/6 (~5.800 €)." }
+      ],
+      "varianten_summary": {
+        "A_5_gauben_baupro": { "total_eur": 89350, "stehhoehe_apartment": "voll", "ortsbild_risk": "hoch", "note": "Rohbau 50.000 + Fenster 13.850 + Dachadaption 23.500 + Einreichung 5.000" },
+        "B_3_gauben_kompromiss": { "total_eur": 49310, "stehhoehe_apartment": "teilweise", "ortsbild_risk": "mittel", "note": "Rohbau 30.000 + Fenster 8.310 + Dachadaption-anteilig 14.000 + Einreichung 5.000 / Annahme: Dachadaption skaliert linear mit Gauben-Anzahl" },
+        "C_velux_dachflaechenfenster": { "total_eur": 8700, "stehhoehe_apartment": "keine", "ortsbild_risk": "niedrig", "note": "6 × Velux GGL inkl. Eindeckrahmen + Einbau. Anzeigefrei wenn unter Schwellenwert." }
+      }
+    },
+    "reserve": {
+      "label": "Reserve",
+      "items": [
+        { "id": "res-puffer", "active": false, "posten": "Puffer / Risikoreserve", "beschreibung": "10-20 % der Bausumme", "material_eur": 30000, "labor_eur": 0 }
+      ]
+    }
+  },
+  "totals_active_2026": {
+    "kauf_eur": 297840,
+    "sanierung_eur": 109000,
+    "sanierung_material_eur": 67000,
+    "sanierung_labor_eur": 42000,
+    "grand_total_eur": 406840,
+    "note": "Nur aktivierte Positionen. Große Lücken: PV, Fenstertausch komplett, Wassersystem, Innenausbau, Dachschrägen-Dämmung, Dachboden-Ausbau, Reserve. Bei Vollausbau steigt die Summe deutlich."
+  },
+  "totals_all_2026": {
+    "kauf_eur": 297840,
+    "sanierung_eur": 680690,
+    "note": "Aktualisiert 2026-04-23: Heizung neu kalibriert (+10,8 k, Stückholz 35→40 kW + Puffer 2.000→3.000 l + Öltank-Entsorgung als eigener Posten + WP-Sole-Alternative). Hackschnitzel-Alternative hinzugefügt (inaktiv). Kein Pellets mehr. 950 m Seehöhe macht größere Kessel-Auslegung nötig. Summe inkl. inaktiver Positionen: Dachboden-Ausbau 400.000 €, Fenster-Vollpaket Holz-Alu 92.890 € (bodentief ohne Sturz), Reserve 30.000 €."
+  },
+  "vergleich_baupro_2026": {
+    "baupro_adapted_netto_eur": 1956365,
+    "gruppe_total_all_active_eur": 968530,
+    "differenz_eur": 987835,
+    "differenz_begruendung": [
+      "BauPro: 10 Wohneinheiten + Seminarraum, schlüsselfertig, alles neu. Gruppe (derzeit): Bestand erhalten + energetische Optimierung, Stückholz 40 kW statt Luft-WP, keine Luxus-Sanitär, kein neuer Grundriss.",
+      "BauPro inkl. 15 % Architekt/Fachplaner + 5 % Berg-Zuschlag (bei uns aktualisiert auf 20 % wegen 950 m Seehöhe). Gruppe rechnet ohne Planung.",
+      "BauPro: 10× neues Bad + Küche + Türen + FBH-Vollausstattung. Gruppe: Teile Bestand bleibt, einfachere Ausstattung.",
+      "BauPro: Wasseraufbereitung 120k + Luftwärmepumpe 65k + 5 Gauben 38k Rohbau (+18k Dachadaption). Gruppe: Stückholz+Puffer+Öltank 21,3k, Wasser 17,5k, Gauben in 3 Varianten zur Auswahl A/B/C (89k / 49k / 8,7k) — alle inaktiv, Entscheidung steht aus.",
+      "BauPro: Innendämmung Block 30,6k → wir haben Außendämmung 46,8k. Gruppe-Tabelle hat die Blockhaus-Außenwand bereits eingeplant mit 34k (Material+Arbeit je 17k) — das ist 12k unter unserem mid-Wert (46,8k), vermutlich nur Eckdaten-Schätzung."
+    ]
+  },
+  "annahmen_und_risiken": [
+    "Garage 20.000 € ist eine Annahme — der tatsächliche Verkaufspreis von EIBL Lifte ist nicht ausgehandelt. Realistisch 15-40k je nach Verhandlung.",
+    "Weggemeinschaft 10.000 € ist eine Annahme — der Einkauf in die Güterweg-Genossenschaft ist noch zu prüfen (Satzung, Einkaufspreis).",
+    "Stückholz 40 kW: Holz-Versorgung vor Ort (Alm hat Wald?) — klären. Pellets entfällt als Option (Gruppen-Entscheidung 2026-04-23: Lieferlogistik bergauf auf 950 m im Winter zu unsicher). Hackschnitzel als Alternative aktivierbar (~28k inkl. Lagerraum und Austragung), Wärmepumpe nur Sole-WP tragfähig und nur nach thermischer Sanierung.",
+    "Dämmung Decken-Zwischendecke Ost/West: Arbeit ist nicht enthalten (Eigenleistung angenommen). Bei Beauftragung ca. 4.500 + 5.500 € extra.",
+    "Fenster-Tausch ist komplett inaktiv — die Bestandsfenster sind laut EA 'gut gewartet'. Bei thermischer Sanierung aber sinnvoll. Vollpaket Holz-Alu außen + 7 bodentief verlängerte Fenster (Oberkante bleibt) = 92.890 € (Material 60,3 k + Arbeit 32,6 k).",
+    "Keine Reserve aktiv — bei Altbau mit Feuchteschaden Dachstuhl ist 10-20 % Puffer dringend nötig.",
+    "Kein Architekt / Fachplaner in der Liste — bei Vollsanierung über 100k fast immer nötig (Einreichung, Förderabwicklung).",
+    "Keine Kläranlage / Abwasser in der Liste — muss in Schildbachrotte geklärt werden.",
+    "PV 6.000 € nur Material — Montage + Wechselrichter + Speicher kommen dazu → realistisch 15-25k für 10 kWp inkl. Speicher, gefördert 5-7k.",
+    "Gauben sind ortsbild-relevant. Schildbachrotte und Almhütten-Bereich Eibl haben einen für Niederösterreich strengen Ortsbildschutz — vor Planung Gespräch mit Baubehörde Türnitz und ggf. Ortsbildkommission. Risiko: 5 große Satteldach-Gauben werden u. U. NICHT bewilligt; Variante C (Dachflächenfenster) hat dieses Risiko nicht."
+  ]
+}
